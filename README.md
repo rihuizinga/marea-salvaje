@@ -1,2 +1,36 @@
-# marea-salvaje
-Turn-based multiplayer card game
+# Marea Salvaje
+
+A simple card battle game for the browser, in English and Spanish. Play cards at three places over six turns, and win two of the three places by having more power there.
+
+- 49 cards and 23 places. Each card shows icons for what it does (⚡ when played, ∞ always, ⌛ end of turn), and many cards have an opposite card. 20 cards are earnable: upgrade cards to raise your **collection level**, or climb a **tier**, to unlock them.
+- A game lasts six turns (seven at Endless tide), and one place is revealed each turn, left to right. Each player can have up to 4 cards at a place.
+- **Snap** doubles the cubes at stake at the end of the turn, and each player can snap once. The last turn doubles them again. **Retreat** ends the game and you lose only the current cubes.
+- Cubes set your tier, from Recruit to Legend, and each new tier gives you a card and coins. Wins earn coins and boosts. Spend them to upgrade a card's look: frame break, 3D depth, animated, shine and gold.
+- **Friends**: everyone gets a 6-letter friend code. You can add a friend by code or share link, or after an online game. Then you can challenge friends who have the game open, and see a leaderboard of you and your friends. Friend info travels directly between players through PeerJS, so this leaderboard covers only your friends. A worldwide leaderboard would need a server.
+- **Play a friend online**: one player creates a game and shares the 5-letter code or the invite link. Players connect directly with each other through PeerJS (`peerjs.min.js`, MIT licence, see `PEERJS-LICENSE`), using its free public connection service. No server of your own is needed.
+- Sounds are made in the browser, so there are no sound files. Vibration works on Android, and on iPhone with iOS 18 or later. Both can be turned off on the home screen.
+
+There's no build step. Progress is saved in each player's browser.
+
+## Put it on GitHub Pages (account: rihuizinga)
+
+1. Sign in to github.com as **rihuizinga**.
+2. Go to https://github.com/new, name the repository `marea-salvaje`, set it to **Public**, and click **Create repository**.
+3. On the new repo page, click **uploading an existing file**. Drag in `index.html`, `peerjs.min.js`, `PEERJS-LICENSE`, `README.md` and `.nojekyll`, then click **Commit changes**.
+   (`.nojekyll` is hidden on Mac and Windows. You can skip it, because the site works without it.)
+4. Open **Settings → Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**, then click **Save**.
+5. After a minute or two the game is live at **https://rihuizinga.github.io/marea-salvaje/**
+
+### Or with the command line
+
+```bash
+cd marea-salvaje
+git init -b main
+git add .
+git commit -m "Marea Salvaje card game"
+git remote add origin https://github.com/rihuizinga/marea-salvaje.git
+git push -u origin main
+```
+Then do step 4 above.
+
+Check that git is signed in as rihuizinga and not a work account: `git config user.email` sets the commit author, and the push uses whatever GitHub login your computer has saved.
