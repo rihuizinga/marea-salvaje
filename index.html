@@ -1837,7 +1837,7 @@ function msTrack(){
   const m=msSync(),S=msStats(),out=[];let fin=0;
   for(const s of['d','w'])m[s+'l'].forEach(x=>{const t=msT(x.k);if(!t)return;const goal=msGoal(t,s),a=Math.min(goal,x.n),add=t.th?(S.alw>=msTh(t,s)?1:0):S[x.k]||0;if(x.c||a>=goal||!add)return;
     x.n=Math.min(goal,x.n+add);out.push({t:msText(x,s),a,b:x.n,goal,s});if(x.n>=goal)fin++});
-  persist();if(fin)setTimeout(()=>toast(tr('ms_complete')),2200);return out}
+  persist();return out}
 let msTab='d',msArm=null;
 function msUI(){
   const m=msSync(),s=msTab,L=m[s+'l'],now=new Date();
@@ -2318,7 +2318,7 @@ $('#cmb').addEventListener('click',async e=>{
   if(e.target.id==='upg'&&canUp(cmId)){
     const s=save.cards[cmId],n=need(cmId);s.bo-=n.b;save.coins-=n.c;s.lv++;persist();preview=null;
     e.target.disabled=true;upFx($('#bigc .card'));fx('upgrade');
-    await sleep(RM?50:640);cmMsg=tr('newlook',{l:LV[lang][s.lv-1]});cmUI();if(colLv()>save.claimed)setTimeout(()=>toast(tr('rwready')),RM?0:900);if(!RM)$('#bigc .card')?.animate([{filter:'brightness(2.4)',transform:'scale(1.05)'},{filter:'none',transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)'});
+    await sleep(RM?50:640);cmMsg=tr('newlook',{l:LV[lang][s.lv-1]});cmUI();if(!RM)$('#bigc .card')?.animate([{filter:'brightness(2.4)',transform:'scale(1.05)'},{filter:'none',transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)'});
   }
 });
 // full-screen rewards after a game, with a Claim button
@@ -2344,7 +2344,7 @@ $('#grc').addEventListener('click',()=>{
   if(!local||local.claimed)return;local.claimed=true;
   $('#gr').classList.add('claim');fx('unlock');burst();
   setTimeout(()=>{$('#gr').classList.remove('on','claim');if(cur==='over')overUI();
-    if(local.tup)toast(tr('rwready'))},RM?50:900);
+    },RM?50:900);
 });
 function overUI(){
   if(!g||!g.res||!local)return;
