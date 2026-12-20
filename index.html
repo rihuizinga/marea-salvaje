@@ -877,9 +877,9 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .d3 .ach{--z:22cqw}
 .an .ach img{animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.025) translateY(-.6%)}}
-.anm{position:absolute;left:5%;width:90%;bottom:2.5cqw;z-index:4;pointer-events:none;filter:drop-shadow(0 1cqw 1.2cqw #000);transform:translateZ(30cqw)}
+.anm{position:absolute;left:4%;width:92%;height:36cqw;object-fit:contain;object-position:50% 100%;bottom:2.5cqw;z-index:4;pointer-events:none;filter:drop-shadow(0 1cqw 1.2cqw #000);transform:translateZ(30cqw)}
 .nmd.art .n{display:none}
-.tx .tnm{display:block;width:88%;margin:-14cqw auto 1cqw;filter:drop-shadow(0 1cqw 1.5cqw #000)}
+.tx .tnm{display:block;width:84%;height:30cqw;object-fit:contain;margin:-22cqw auto 1cqw;filter:drop-shadow(0 1cqw 1.5cqw #000)}
 .art.full .tx{padding-top:0}
 /* the text box always sits in front of the character, also in 3D */
 .ach{z-index:2}.art .tx{z-index:6}.art .c,.art .p{z-index:7}.art.d3 .tx{transform:translateZ(34cqw)}
@@ -1404,7 +1404,7 @@ const looks=lv=>[lv>=2&&'fb',lv>=3&&'d3',lv>=4&&'an',lv>=6&&'gd'].filter(Boolean
 
 // illustrated cards: art/<id>-bg.webp, art/<id>-ch.webp (see-through), art/<id>-nm.webp (name logo)
 // w,h = size of the character picture; f = where the face is (x, y as a share of the picture) and how much of the width a profile picture shows
-const ART={fox:{w:567,h:620,f:[.6,.17,.42]},petrel:{w:620,h:411,f:[.5,.2,.34]},ghostship:{w:554,h:620,f:[.6,.13,.42]},crab:{w:535,h:620,f:[.43,.16,.44]},moth:{w:529,h:620,f:[.43,.14,.4]}};
+const ART={fox:{w:567,h:620,f:[.6,.17,.42]},petrel:{w:376,h:620,f:[.42,.54,.42]},ghostship:{w:554,h:620,f:[.6,.13,.42]},crab:{w:414,h:620,f:[.54,.46,.4]},moth:{w:410,h:620,f:[.59,.24,.4]},wisp:{w:387,h:620,f:[.44,.78,.42]},mole:{w:393,h:620,f:[.6,.28,.46]}};
 const AP=(id,k)=>`art/${id}-${k}.webp`;
 
 function cardH(id,o={}){
