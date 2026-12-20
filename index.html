@@ -2421,19 +2421,23 @@ async function hostGame(onReady,reuse){
     if(!opened&&!reuse)return nstat('neterr',1);
     if(me.destroyed)setTimeout(()=>{if(!net&&peer===me&&myCode===code)hostGame(null,code)},1500);
     else if(me.disconnected)setTimeout(()=>{try{if(!net&&peer===me)me.reconnect()}catch(e){}},1000)}});
-  peer.on('connection',c=>{if(net){c.close();return}const w=wire(c);c.on('open',()=>{net=w})});
+  peer.on('connection',c=>{if(net){c.close();return}const w=wire(c);c.on('open',()=>{if(net){try{c.close()}catch(e){}return}net=w})});
 }
 async function joinGame(code){
   code=(code||'').trim().toUpperCase();if(code.length!==5)return nstat('badcode',1);
   closeNet();waitT0=0;joinT0=Date.now();nstat('connecting');
   if(LOCAL){chan=new BroadcastChannel('tw-'+code);chan.onmessage=e=>onMsg(e.data);net={send:m=>chan.postMessage(m),close:()=>chan?.close()};ME='a';mode='online';net.send(hello('hello'));return}
   try{await loadPeer();peer=new Peer()}catch(e){return nstat('neterr',1)}
-  let tries=0;const me=peer;
-  const go=()=>{if(peer!==me||net)return;const c=peer.connect('tidewild-'+code,{reliable:true,serialization:'json'});const w=wire(c);c.on('open',()=>{if(net)return;net=w;ME='a';mode='online';nstat('');net.send(hello('hello'))})};
+  let tries=0,att=0,conn=null;const me=peer;
+  // the host's game may be paused (e.g. they are still in WhatsApp): an unanswered try is dropped and tried again
+  const go=()=>{if(peer!==me||net||me.destroyed)return;const a=++att;try{conn?.close()}catch(e){}
+    const c=conn=peer.connect('tidewild-'+code,{reliable:true,serialization:'json'});const w=wire(c);c.on('open',()=>{if(net)return;net=w;ME='a';mode='online';nstat('');net.send(hello('hello'))});
+    setTimeout(()=>{if(a!==att||net||peer!==me)return;if(++tries>60)return nstat('nogame',1);nstat('waithost');if(me.disconnected){try{me.reconnect()}catch(e){}setTimeout(go,1500)}else go()},8000)};
+  joinRetry=()=>{if(peer===me&&!net)go()};
   peer.on('open',go);
   peer.on('disconnected',()=>{if(!net&&peer===me&&!me.destroyed)setTimeout(()=>{try{me.reconnect()}catch(e){}},1000)});
   peer.on('error',err=>{if(g&&mode==='online')return;
-    if(err.type==='peer-unavailable'&&tries<60){tries++;nstat('waithost');setTimeout(go,3000)}
+    if(err.type==='peer-unavailable'&&tries<60){tries++;nstat('waithost');const a=att;setTimeout(()=>{if(a===att)go()},3000)}
     else if(err.type!=='peer-unavailable'&&err.type!=='network'&&err.type!=='server-error'&&err.type!=='socket-error'&&err.type!=='socket-closed')nstat('neterr',1)
     else if(err.type==='peer-unavailable')nstat('nogame',1)});
 }
@@ -2442,7 +2446,9 @@ $('#onl').addEventListener('click',e=>{
   if(e.target.id==='jn')joinGame($('#jc').value);
   if(e.target.id==='copy'){const u=location.origin+location.pathname+'?join='+myCode;if(navigator.share)return navigator.share({title:'Marea Salvaje',text:tr('invtxt',{c:myCode}),url:u}).catch(()=>{});navigator.clipboard?.writeText(u).then(()=>{e.target.textContent=tr('copied')}).catch(()=>{e.target.textContent=myCode})}
 });
+let joinRetry=null;
 document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&!LOCAL&&!net&&joinT0&&joinRetry)return joinRetry();
   if(document.visibilityState!=='visible'||LOCAL||net||cur!=='onl'||!myCode||!$('#mkbox .code'))return;
   if(!peer||peer.destroyed)hostGame(null,myCode);else if(peer.disconnected){try{peer.reconnect()}catch(e){hostGame(null,myCode)}}
 });
