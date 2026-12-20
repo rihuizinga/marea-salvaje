@@ -73,7 +73,7 @@ footer .btn{width:100%;max-width:200px}
 #end::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:#3a240070;transform-origin:left;transform:scaleX(var(--t,0));transition:transform .25s linear}
 #end.hurry{animation:hurry .5s ease-in-out infinite alternate;background:linear-gradient(#fff38a,#ffc21a)}
 @keyframes hurry{to{transform:scale(1.06)}}
-html.gyro .d3 .tilt:not(.live) .abg,.tilt.fing .abg{inset:auto;width:114%;height:114%;max-width:none;left:calc(-7% - var(--px,0) * 5cqw);top:calc(-7% + var(--py,0) * 5cqw)}
+html.gyro .art.d3 .tilt:not(.live) .fr .abg,.art .tilt.fing .fr .abg{inset:auto;width:114%;height:114%;max-width:none;left:calc(-7% - var(--px,0) * 5cqw);top:calc(-7% + var(--py,0) * 5cqw)}
 .card .tilt.fing{animation:none!important;transform:rotateX(var(--gx,0deg)) rotateY(var(--gy,0deg))!important;transition:none!important}
 .card .tilt.fing.fback{transition:transform .35s cubic-bezier(.2,1.4,.4,1)!important}
 #bigc .card,#fan .card,.zc .card{touch-action:none;cursor:grab}
@@ -2004,7 +2004,7 @@ swipeNav($('#zoom'),zNav);
 // turn a big card with your finger (or mouse); it springs back when you let go
 (()=>{let d=null;
   const sel='.zc .card,#bigc .card,#fan .card';
-  const set=(t,rx,ry)=>{t.style.setProperty('--gx',rx.toFixed(1)+'deg');t.style.setProperty('--gy',ry.toFixed(1)+'deg');t.style.setProperty('--px',(ry/18).toFixed(3));t.style.setProperty('--py',(rx/18).toFixed(3))};
+  const set=(t,rx,ry)=>{t.style.setProperty('--gx',rx.toFixed(1)+'deg');t.style.setProperty('--gy',ry.toFixed(1)+'deg');t.style.setProperty('--px',(ry/28).toFixed(3));t.style.setProperty('--py',(rx/28).toFixed(3))};
   document.addEventListener('pointerdown',e=>{const c=e.target.closest(sel);if(!c||e.button>0)return;const t=c.querySelector('.tilt');if(!t)return;
     d={t,x:e.clientX,y:e.clientY,t0:Date.now(),id:e.pointerId,mv:false,go:c.closest('#zoom')?zNav:c.closest('#cm')?cmNav:null};t.classList.remove('fback');t.classList.add('fing');set(t,0,0)});
   document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>8)d.mv=true;
