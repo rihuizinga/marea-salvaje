@@ -879,6 +879,8 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .nmd.art .n{display:none}
 .tx .tnm{display:block;width:88%;margin:-14cqw auto 1cqw;filter:drop-shadow(0 1cqw 1.5cqw #000)}
 .art.full .tx{padding-top:0}
+/* the text box always sits in front of the character, also in 3D */
+.ach{z-index:2}.art .tx{z-index:6}.art.d3 .tx{transform:translateZ(34cqw)}
 @media(prefers-reduced-motion:reduce){.an .ach img{animation:none}}
 .n{font-size:max(7px,13cqw)!important;padding-top:4cqw}.card:not(.nmd):not(.full) .n{font-size:max(6px,12cqw)!important}
 </style>
