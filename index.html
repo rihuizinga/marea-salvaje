@@ -211,7 +211,7 @@ body.vres #retreat,body.vres #end,body.vres #energy,body.vres #cube{visibility:h
 .gains span{background:#ffffff14;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
 .code{font:400 46px/1.1 'Bebas Neue',sans-serif;color:var(--gold);letter-spacing:.08em;margin:10px 0 6px}
 #nst,.ost{text-align:center;font-weight:800;min-height:24px;margin-top:16px}
-#nst.err{color:#ff9b8a}#onl.joining .steps{display:none}.jbox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:30px auto 0;padding:22px 18px;max-width:420px;border-radius:16px;background:#ffffff10}.jbox small{font:400 22px/1 'Bebas Neue',sans-serif;letter-spacing:.08em;color:var(--sand)}.jbox span{font-weight:700;color:#dfe6f5;max-width:320px}.jbox .btn{margin-top:12px;min-width:160px}
+#nst.err{color:#ff9b8a}#nst .ecode{display:block;margin-top:6px;font:600 12px system-ui,sans-serif;color:var(--mut)}#onl.joining .steps{display:none}.jbox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:30px auto 0;padding:22px 18px;max-width:420px;border-radius:16px;background:#ffffff10}.jbox small{font:400 22px/1 'Bebas Neue',sans-serif;letter-spacing:.08em;color:var(--sand)}.jbox span{font-weight:700;color:#dfe6f5;max-width:320px}.jbox .btn{margin-top:12px;min-width:160px}
 @media(max-width:480px){#board{gap:5px}.col{padding:2px}.loc b{font-size:14px}.loc{margin:52px 0;padding:5px 3px}.loc small{font-size:11px;line-height:1.12}#board .col{--cw:max(26px,min(calc((100cqw - 16px)/6 - 8px),calc((100cqh - 236px)/5)))}.hx{width:52px;height:58px;margin-left:-26px}.hx.t{top:-50px}.hx.b{bottom:-50px}.hx span{width:45px;height:50px;font-size:26px}footer .btn{padding:0 10px;font-size:15px}}
 
 /* no-scroll screens */
@@ -1108,7 +1108,7 @@ oltitle:'Play a friend',ollead:'You each play on your own phone or computer. One
 artnote:'Online play needs the GitHub Pages version of the game. It does not work inside this preview.',
 create:'Create a game',createsub:'Get a code to send to your friend.',createB:'Create game',join:'Join a game',joinsub:'Type the code your friend sent you.',joinB:'Join',
 setting:'Setting up…',sendcode:'Send this code to your friend:',copy:'Copy invite link',copied:'Copied!',waiting:'Waiting for your friend to join…',connecting:'Connecting…',
-nogame:'No game found with that code.',neterr:'Could not connect. Check your internet and try again.',gamebusy:'That game already started with someone else.',lostconn:'Your friend left the game.',badcode:'Type the 5-letter code.'},
+nogame:'No game found with that code.',neterr:'Could not reach the game server. Try again in a moment.',gamebusy:'That game already started with someone else.',lostconn:'Your friend left the game.',badcode:'Type the 5-letter code.'},
 es:{joiningc:'Uniéndote a la partida {c}',cancel:'Cancelar',gamebusy:'Esa partida ya empezó con otra persona.',artonly:'Solo cartas con arte',m_big20:'Gana un lugar con 20+ de poder',m_big20n:'Gana un lugar con 20+ de poder ({n}×)',m_solo:'Gana un lugar con solo 1 carta tuya',m_solon:'Gana {n} lugares con solo 1 carta tuya',m_low10:'Gana un lugar con 10 de poder como máximo',m_low10n:'Gana {n} lugares con 10 de poder como máximo',m_full:'Gana un lugar donde tengas 4 cartas',m_fulln:'Gana {n} lugares donde tengas 4 cartas',m_close:'Gana un lugar por solo 1 de poder',m_closen:'Gana {n} lugares por solo 1 de poder',m_alwg:'Juega {t} cartas “Siempre” en una partida',m_alwgn:'Juega {t} cartas “Siempre” en una partida ({n}×)',m_whenp:'Juega {n} cartas “Al jugarla”',m_destroy:'Juega {n} cartas que destruyen',m_move:'Juega {n} cartas que mueven',m_cheapw:'Gana una partida usando solo cartas de coste 3 o menos',m_cheapwn:'Gana {n} partidas usando solo cartas de coste 3 o menos',m_bigg:'Juega 3 cartas de coste 5+ en una partida',m_biggn:'Juega 3 cartas de coste 5+ en una partida ({n}×)',ms:'Misiones',ms_d:'Diarias',ms_w:'Semanales',ms_dleft:'Nuevas misiones en {h} h',ms_wleft:'Nuevas misiones en {d} d {h} h',ms_swap:'Cambiar',ms_swapq:'¿Cambiar esta misión? (1 gratis por {p})',ms_day:'día',ms_week:'semana',ms_noswap:'Cambio gratis usado. Otro {p}.',ms_tom:'mañana',ms_nextw:'la próxima semana',ms_done:'Hecha',ms_bonus_d:'Completa las 3 misiones diarias',ms_bonus_w:'Completa las 5 misiones semanales',ms_bonusw_rw:'Carta nueva',ms_prog:'Misiones',ms_complete:'¡Misión completada! Recógela en Recompensas › Misiones',ms_new:'¡Cambiada!',m_games:'Juega {n} partidas',m_games1:'Juega una partida',m_wins:'Gana {n} partidas',m_wins1:'Gana una partida',m_cards:'Juega {n} cartas',m_big:'Juega {n} cartas de coste 5 o más',m_cheap:'Juega {n} cartas de coste 1 o 2',m_locs:'Gana {n} lugares',m_big10:'Gana un lugar con 10+ de poder ({n}×)',m_big101:'Gana un lugar con 10+ de poder',m_sweep:'Gana los 3 lugares en una partida',m_sweepn:'Gana los 3 lugares en una partida ({n}×)',m_snapwin:'Haz Snap y gana una partida',m_snapwinn:'Haz Snap y gana {n} partidas',m_cubes:'Gana {n} cubos',m_power:'Suma {n} de poder total en los lugares',m_online:'Juega {n} partidas online',m_online1:'Juega una partida online',f_reset:'Borrar filtros',viewb:'Ver tablero',backres:'Resultados',shop:'Tienda',sh_packs:'Sobres',sh_cards:'Cartas',sh_avs:'Imágenes de perfil',sh_new:'Nuevas ofertas en {h} h',sh_see:'¿Qué hay dentro?',sh_buy:'Comprar',sh_sure:'¿Seguro?',sh_poor:'No tienes monedas suficientes',sh_none:'¡Las tienes todas!',sh_inside:'Una carta al azar de estas {n}',sh_odds:'{p}% cada una',sh_dupe:'Ya es tuya: +{n} mejoras',sh_isnew:'NUEVA',sh_bought:'¡Comprado!',pk1:'Sobre marea',pk2:'Sobre abismo',pk3:'Sobre leyenda',pk1s:'Cartas baratas (1-2 de energía)',pk2s:'Cartas medias (3-4 de energía)',pk3s:'Cartas grandes (5-6 de energía)',sh_open:'Abrir por {n}',rwready:'¡Premio listo! Recógelo en Recompensas',claim:'Recoger',claimall:'Recoger todo ({n})',rwfree:'{n} por recoger',rwfirst:'Recoge primero el premio anterior',start:'Inicio',rwwait:'¡Nivel de colección {n}! Cierra esta carta para recibir tu premio',settings:'Ajustes',vibr:'Vibración',langl:'Idioma',howto:'Cómo se juega',gotit:'Entendido',dkcount:'Mazo <em>{n}/12</em>',dkadd:'Añade {n} más para jugar',dkhint:'Arrastra una carta aquí o toca +',dkhas:'Ya está en tu mazo',dkfullswap:'Mazo lleno: suéltala sobre una carta para cambiarla',dkswap:'Entra {a}, sale {b}',dkin:'{c} añadida',dkout:'{c} quitada',dklock:'Bloqueada: consíguela en Premios',f_all:'Todas',f_out:'Fuera del mazo',f_in:'En el mazo',f_up:'Mejorables',f_lock:'Bloqueadas',f_anyc:'Cualquier coste',f_ab:'Habilidad',f_sort:'Orden',ab_all:'Todas',ab_play:'Al jugarla',ab_always:'Siempre',ab_end:'Fin de turno',ab_destroy:'Destruir',ab_move:'Mover',ab_energy:'Energía',ab_cards:'Robar y descartar',ab_boost:'Dar poder',ab_weaken:'Debilitar',ab_none:'Sin habilidad',so_cost:'Coste: menor',so_costd:'Coste: mayor',so_pow:'Poder',so_name:'Nombre',so_lv:'Nivel',so_up:'Mejorables primero',nomatch:'Ninguna carta coincide',deckleft:'Mazo: {n} cartas',claim:'Reclamar',navcards:'Cartas',firstrev:'Revela primero este turno',avtitle:'Imagen de perfil',avpick:'Toca una imagen para usarla.',avinuse:'En uso',avuse:'Usar esta imagen',avfree:'Gratis',avcardhow:'Desbloquea la carta {c} para usar esta imagen.',avtrack:'Se desbloquea en el nivel de colección {n}.',avtierhow:'Se desbloquea al conseguir la carta por llegar a {t}.',avcount:'{a} de {b} desbloqueadas',done:'Listo',waithost:'Esperando a tu amigo… Si está enviando la invitación en otra app, se conecta en cuanto vuelva al juego.',backon:'Has vuelto. Tu código sigue funcionando.',shareinv:'Enviar invitación',stayhere:'Puedes ir a WhatsApp para enviarla. Vuelve aquí y la partida empieza cuando tu amigo se una.',invtxt:'¡Juega a Marea Salvaje conmigo! Código: {c}',avpic:'Imagen de perfil',willget:'Recompensa en el nivel de colección {n}',willtier:'Recompensa al llegar a {t}',got:'Conseguida',grwin:'¡Bonus de victoria!',grplay:'Por jugar',neverseen:'Nunca vista antes',yourcard:'Tu carta',theircard:'Carta rival',rttitle:'Recompensas',rtcol:'Colección',rttier:'Rangos',rthow:'cada mejora de carta = +1 nivel',nextup:'SIGUIENTE',cubesw:'cubos',rw_tier:'Nueva carta + {n} monedas',rw_boost:'+{n} impulsos para una carta',seeall:'Ver todas',moved:'{c} se ha movido. Ya no puede moverse más.',hidloc:'Lugar oculto',revon:'Se revela en el turno {n}',vs:'Carta opuesta: {c}',home:'Inicio',friends:'Amigos',fcode:'Tu código de amigo',sharelink:'Compartir',fadd:'Añadir',fph:'CÓDIGO',challenge:'Retar',onl:'conectado',offl:'desconectado',chk:'comprobando…',nofriends:'Aún no tienes amigos. Comparte tu código, o añade a alguien tras una partida online.',added:'¡Amigo añadido!',already:'Ya es tu amigo.',selfcode:'Ese es tu propio código.',badfcode:'Los códigos de amigo tienen 6 letras.',invfrom:'¡te reta!',accept:'Jugar',declined:'{n} no puede jugar ahora.',invsent:'Invitación enviada. Esperando a tu amigo…',addfriend:'Añadir amigo',friendadded:'¡{n} te ha añadido como amigo!',lbtab:'Clasificación',fltab:'Amigos',frnote:'Los amigos y el juego online necesitan la versión de GitHub Pages.',sharetxt:'¡Añádeme como amigo en Marea Salvaje!',remove:'Quitar',tierup:'¡Subes a {t}!',tonext:'{a}/{b} cubos para {t}',maxtier:'¡Rango máximo!',collv:'Nivel de colección {n}',nextrw:'próxima recompensa:',rw_card:'Nueva carta: {c}',rw_avatar:'¡Nueva imagen de perfil!',newcard:'¡Nueva carta!',reward:'Recompensa',great:'¡Genial!',locked:'Bloqueada',lockhow:'Consigue esta carta mejorando cartas (recompensas de nivel de colección) o subiendo de rango.',sound:'Sonido',vib:'Vibración',turnb:'Turno {n}',lastb:'Último turno',colreward:'Nivel de colección {n}',turnS:'Turno {n}/{m}',leaveq:'Toca tu nombre otra vez para salir de esta partida online.',you:'Tú',cpu:'Ordenador',friend:'Amigo online',avlbl:'Cambiar imagen',namelbl:'Tu nombre',menu:'Menú',leave:'Salir',turn:'Turno {n} de {m}',final:'Final: {n}',snap:'Snap ×2',snapped:'Snap hecho',retreat:'Retirarse',end:'Terminar turno',endlast:'Último turno',energy:'energía',
 oppcards:'Cartas del rival',friendcards:'Cartas de tu amigo',yourcards:'Tus cartas',
 tagline:'Una batalla de cartas rápida para todos. Juega cartas en tres lugares. Tras seis turnos, gana quien tenga más poder en dos de ellos.',
@@ -1140,7 +1140,7 @@ oltitle:'Juega con un amigo',ollead:'Cada uno juega en su propio móvil u ordena
 artnote:'El juego online necesita la versión de GitHub Pages. No funciona dentro de esta vista previa.',
 create:'Crear partida',createsub:'Consigue un código para enviar a tu amigo.',createB:'Crear partida',join:'Unirse a una partida',joinsub:'Escribe el código que te envió tu amigo.',joinB:'Unirse',
 setting:'Preparando…',sendcode:'Envía este código a tu amigo:',copy:'Copiar enlace',copied:'¡Copiado!',waiting:'Esperando a que tu amigo se una…',connecting:'Conectando…',
-nogame:'No hay ninguna partida con ese código.',neterr:'No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.',lostconn:'Tu amigo ha salido de la partida.',badcode:'Escribe el código de 5 letras.'}
+nogame:'No hay ninguna partida con ese código.',neterr:'No se pudo conectar con el servidor del juego. Inténtalo de nuevo en un momento.',lostconn:'Tu amigo ha salido de la partida.',badcode:'Escribe el código de 5 letras.'}
 };
 let lang='en';try{lang=localStorage.getItem('tidewild-lang')||(/^es/i.test(navigator.language)?'es':'en')}catch(e){}
 const LI=()=>lang==='es'?1:0;
@@ -2391,6 +2391,7 @@ const LOCAL=new URLSearchParams(location.search).has('local');
 if(window.claude&&!LOCAL)$('#artnote').hidden=false;
 let nk='',waitT0=0,joinT0=0;
 const mmss=t=>{const s=Math.max(0,Math.floor((Date.now()-t)/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function netFail(why){nstat('neterr',1);if(why)$('#nst').insertAdjacentHTML('beforeend',`<small class="ecode">(${String(why).replace(/[^\w -]/g,'')})</small>`)}
 function nstat(k,err){nk=k||'';const e=$('#nst');e.textContent=k?tr(k):'';e.classList.toggle('err',!!err);waitTick()}
 // how long you have been waiting: in the code box when you host, under the status when you join
 function waitTick(){
@@ -2425,36 +2426,41 @@ function route(w,m){
   if(live()){if(m.fid&&m.fid===remote.fid){const old=net;net=w;clearTimeout(graceT);netGone=false;try{old?.send({t:'moved'});setTimeout(()=>old?.close(),400)}catch(e){}sendState();render()}else{w.send({t:'busy'});setTimeout(()=>w.close(),600)}return}
   const old=net;net=w;try{if(old&&old!==w)old.close()}catch(e){}onMsg(m);
 }
-async function hostGame(onReady,reuse){
+async function hostGame(onReady,reuse,att=0){
   closeNet();const code=reuse||mkCode();if(!reuse){nstat('setting');waitT0=0}joinT0=0;
   const ready=()=>{myCode=code;waitT0=Date.now();$('#mkbox').innerHTML=`<div class="mkrow"><div class="code">${code}</div><button class="btn" id="copy" type="button">${tr(navigator.share?'shareinv':'copy')}</button></div><p class="wt"><span class="spin"></span>${tr('waiting')}<b id="wtm">0:00</b></p><p class="mkhint">${tr('stayhere')}</p>`;nstat('');onReady?.(code)};
   if(LOCAL){chan=new BroadcastChannel('tw-'+code);chan.onmessage=e=>{if(!net)net={send:m=>chan.postMessage(m),close:()=>chan?.close()};onMsg(e.data)};return ready()}
-  try{await loadPeer();peer=new Peer('tidewild-'+code)}catch(e){return nstat('neterr',1)}
-  let opened=false;const me=peer;peer.on('open',()=>{if(opened){if(cur==='onl'&&!net)nstat('');return}opened=true;if(reuse){myCode=code;nstat('backon');return}ready()});
+  try{await loadPeer();peer=new Peer('tidewild-'+code)}catch(e){return netFail('script')}
+  let opened=false;const me=peer;
+  const retry=why=>{if(peer!==me||opened)return;try{me.destroy()}catch(e){}if(att<3)setTimeout(()=>{if(peer===me&&cur==='onl')hostGame(onReady,reuse,att+1)},1500*(att+1));else if(!reuse)netFail(why)};
+  setTimeout(()=>retry('timeout'),10000);peer.on('open',()=>{if(opened){if(cur==='onl'&&!net)nstat('');return}opened=true;if(reuse){myCode=code;nstat('backon');return}ready()});
   peer.on('disconnected',()=>{if(!net&&peer&&!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},500)});
   peer.on('error',err=>{if(err.type==='unavailable-id'){if(reuse)setTimeout(()=>{if(!net&&myCode===code&&cur==='onl')hostGame(null,code)},3000);else hostGame(onReady)}else if(!net){
     // only a failed setup is an error; a hiccup while waiting (e.g. after switching apps) just reconnects quietly
-    if(!opened&&!reuse)return nstat('neterr',1);
+    if(!opened)return retry(err.type);
     if(me.destroyed)setTimeout(()=>{if(!net&&peer===me&&myCode===code)hostGame(null,code)},1500);
     else if(me.disconnected)setTimeout(()=>{try{if(!net&&peer===me)me.reconnect()}catch(e){}},1000)}});
   peer.on('connection',c=>{const w=wire(c);c.on('open',()=>{if(!net)net=w})});
 }
-async function joinGame(code,again){
+async function joinGame(code,again,sat=0){
   code=(code||'').trim().toUpperCase();if(code.length!==5)return nstat('badcode',1);
   closeNet();waitT0=0;lastJoin=code;if(!again){joinT0=Date.now();nstat('connecting')}
   if(LOCAL){chan=new BroadcastChannel('tw-'+code);chan.onmessage=e=>onMsg(e.data);net={send:m=>chan.postMessage(m),close:()=>chan?.close()};ME='a';mode='online';net.send(hello('hello'));return}
-  try{await loadPeer();peer=new Peer()}catch(e){return nstat('neterr',1)}
-  let tries=0,att=0,conn=null;const me=peer;
+  try{await loadPeer();peer=new Peer()}catch(e){return netFail('script')}
+  let tries=0,att=0,conn=null,up=false;const me=peer;
+  const sretry=why=>{if(peer!==me||up||net)return;try{me.destroy()}catch(e){}if(sat<3)setTimeout(()=>{if(peer===me&&!net)joinGame(code,1,sat+1)},1500*(sat+1));else{joinT0=0;netFail(why)}};
+  setTimeout(()=>sretry('timeout'),10000);
   // the host's game may be paused (e.g. they are still in WhatsApp): an unanswered try is dropped and tried again
   const go=()=>{if(peer!==me||net||me.destroyed)return;const a=++att;try{conn?.close()}catch(e){}
     const c=conn=peer.connect('tidewild-'+code,{reliable:true,serialization:'json'});const w=wire(c);c.on('open',()=>{if(net)return;net=w;ME='a';mode='online';nstat('');net.send(hello('hello'))});
     setTimeout(()=>{if(a!==att||net||peer!==me)return;if(++tries>60)return nstat('nogame',1);nstat('waithost');if(me.disconnected){try{me.reconnect()}catch(e){}setTimeout(go,1500)}else go()},8000)};
   joinRetry=()=>{if(peer===me&&!net)go()};
-  peer.on('open',go);
+  peer.on('open',()=>{up=true;go()});
   peer.on('disconnected',()=>{if(!net&&peer===me&&!me.destroyed)setTimeout(()=>{try{me.reconnect()}catch(e){}},1000)});
   peer.on('error',err=>{if(g&&mode==='online')return;
+    if(!up&&err.type!=='peer-unavailable')return sretry(err.type);
     if(err.type==='peer-unavailable'&&tries<60){tries++;nstat('waithost');const a=att;setTimeout(()=>{if(a===att)go()},3000)}
-    else if(err.type!=='peer-unavailable'&&err.type!=='network'&&err.type!=='server-error'&&err.type!=='socket-error'&&err.type!=='socket-closed')nstat('neterr',1)
+    else if(err.type!=='peer-unavailable'&&err.type!=='network'&&err.type!=='server-error'&&err.type!=='socket-error'&&err.type!=='socket-closed'){joinT0=0;netFail(err.type)}
     else if(err.type==='peer-unavailable')nstat('nogame',1)});
 }
 $('#onl').addEventListener('click',e=>{
