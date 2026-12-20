@@ -126,6 +126,8 @@ html.gyro .d3 .tilt:not(.live){animation:none;transform:rotateX(var(--gx,0deg)) 
 .zoom{position:fixed;inset:0;z-index:35;background:#030e10eb;display:none;overflow:hidden}
 .zoom.on{display:flex}
 .zb{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;width:100%;max-width:520px}
+.znav{position:absolute;top:calc(50% - 32px);z-index:40;width:44px;height:64px;border:0;border-radius:14px;background:#ffffff1a;color:#fff;font:900 34px/1 system-ui;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.znav:active{background:#ffffff33}.znav.l{left:4px}.znav.r{right:4px}.znav[hidden]{display:none}
+#cm .mbox{position:relative}
 .zc{width:min(78vw,calc(58dvh*.8),340px);margin-top:min(6dvh,40px);touch-action:none}
 .nsb{display:none;margin:0 auto;padding:6px 18px 4px;font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,4dvh,30px);letter-spacing:.08em;color:#1a1200;background:linear-gradient(90deg,#ffc233,#fff1a8,#ffc233);background-size:200% 100%;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);animation:nsShine 1.6s linear infinite,zIn .4s cubic-bezier(.2,1.3,.3,1);box-shadow:0 0 24px #ffc23388}
 .zoom.ns .nsb{display:block}.zoom.ns .zc{margin-top:8px}.zoom.ns .zc .card{box-shadow:0 0 0 2px #ffc233,0 0 40px #ffc233aa}
@@ -1772,7 +1774,9 @@ function canPut(li,x,from){
 }
 function movePending(k,li){const f=findMine(k);if(!f||!f.x.pend)return;unplay(k);play(k,li)}
 // full-screen card
-function zoom(x,li,src){view(x.id);
+let zList=null,zIdx=0;
+const navH=(i,n)=>n>1?`<button type="button" class="znav l" data-nav="-1" aria-label="Previous" ${i<=0?'hidden':''}>‹</button><button type="button" class="znav r" data-nav="1" aria-label="Next" ${i>=n-1?'hidden':''}>›</button>`:'';
+function zoom(x,li,src){view(x.id);if(src!=='hand')zList=null;
   const d=DEF[x.id],p=li!=null&&x.rev?pw(li,x):d.p+x.b,live=g&&g.phase==='play'&&!waiting;
   let acts='';
   if(src==='pend'&&live)acts=`<button class="btn alt" type="button" id="ztake">${tr('takeback')}</button>`;
@@ -1782,7 +1786,7 @@ function zoom(x,li,src){view(x.id);
 
    ${src&&src.startsWith('info:')?`<p class="zh zi">${src.slice(5)}</p>`:''}
    ${src==='hand'&&live?`<p class="zh">${tr(d.c>g.en[ME]?'noen2':'dragtip')}</p>`:''}
-   <div class="zacts">${acts}<button class="btn alt" type="button" id="zx">${tr('close')}</button></div>`;
+   <div class="zacts">${acts}<button class="btn alt" type="button" id="zx">${tr('close')}</button></div>${zList?navH(zIdx,zList.length):''}`;
   $('#zoom').dataset.k=x.k;$('#zoom').classList.add('on');tiltOn($('#zb .zc .card'));
   $('#zx').focus();
 }
@@ -1805,16 +1809,28 @@ function seenWait(x,li){
   }));
   return nsChain;
 }
+function zNav(d){if(!zList||!$('#zoom').classList.contains('on'))return;const i=zIdx+d;if(i<0||i>=zList.length)return;zIdx=i;zoom(zList[i],null,'hand');slideIn('#zb .zc',d)}
+function slideIn(sel,d){const el=$(sel);if(el&&!RM)el.animate([{transform:`translateX(${d*60}%) rotate(${d*4}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1)'})}
+function swipeNav(el,go){let s=null;
+  el.addEventListener('touchstart',e=>{s=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+  el.addEventListener('touchend',e=>{if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;s=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){noTap=Date.now()+350;go(dx<0?1:-1)}},{passive:true});
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')s={x:e.clientX,y:e.clientY,m:1}});
+  el.addEventListener('pointerup',e=>{if(!s||!s.m)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;s=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.2){noTap=Date.now()+350;go(dx<0?1:-1)}});
+}
+swipeNav($('#zoom'),zNav);
 $('#zoom').addEventListener('click',e=>{
+  if(Date.now()<noTap)return;
+  const nv=e.target.closest('[data-nav]');if(nv)return zNav(+nv.dataset.nav);
   const k=+$('#zoom').dataset.k,b=e.target.closest('[data-play]');
   if(b){unzoom();return play(k,+b.dataset.play)}
   if(e.target.id==='ztake'){unzoom();return unplay(k)}
   if(e.target.id==='zx'||e.target.id==='zoom'||e.target.id==='zb')unzoom();
 });
-addEventListener('keydown',e=>{if(e.key==='Escape')unzoom()});
+addEventListener('keydown',e=>{if(e.key==='Escape')unzoom();if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const d=e.key==='ArrowLeft'?-1:1;if($('#zoom').classList.contains('on'))zNav(d);else if($('#cm').classList.contains('on'))cmNav(d)}});
 $('#hand').addEventListener('click',e=>{
   const b=e.target.closest('.hc');if(!b||noClick||!g)return;
-  const x=g.hand[ME].find(y=>y.k===+b.dataset.k);if(x)zoom(x,null,'hand');
+  const x=g.hand[ME].find(y=>y.k===+b.dataset.k);if(x){zList=g.hand[ME].slice();zIdx=zList.indexOf(x);zoom(x,null,'hand')}
 });
 $('#board').addEventListener('click',e=>{
   if(noClick)return;
@@ -2082,23 +2098,26 @@ function ddEnd(cancel){if(!dd)return;clearTimeout(dd.t);const d=dd;dd=null;if(!d
   else if(!h.deck)deckRm(d.id)}
 addEventListener('pointerup',e=>{if(e.pointerType==='mouse')ddEnd(false)});
 $('#cgrid').addEventListener('click',e=>{if(Date.now()<noTap)return;const b=e.target.closest('.gi');if(!b)return;
-  if(e.target.closest('.qa'))return deckAdd(b.dataset.id);openCard(b.dataset.id)});
+  if(e.target.closest('.qa'))return deckAdd(b.dataset.id);openCard(b.dataset.id,$$('#cgrid .gi').map(e=>e.dataset.id))});
 $('#dks').addEventListener('click',e=>{if(Date.now()<noTap)return;const b=e.target.closest('.dks');if(!b)return;
-  if(!b.dataset.id)return ctoast(tr('dkhint'));if(e.target.closest('.qa'))return deckRm(b.dataset.id);openCard(b.dataset.id)});
-let cmId=null,preview=null,cmMsg='';
-function openCard(id){view(id);cmId=id;preview=null;cmMsg='';$('#cm').classList.add('on');cmUI()}
+  if(!b.dataset.id)return ctoast(tr('dkhint'));if(e.target.closest('.qa'))return deckRm(b.dataset.id);openCard(b.dataset.id,$$('#dks .dks[data-id]').map(e=>e.dataset.id))});
+let cmId=null,preview=null,cmMsg='',cmList=null;
+function cmNav(d){if(!cmList||!$('#cm').classList.contains('on'))return;const i=cmList.indexOf(cmId)+d;if(i<0||i>=cmList.length)return;view(cmList[i]);cmId=cmList[i];preview=null;cmMsg='';cmUI();slideIn('#bigc .card',d)}
+swipeNav($('#cm'),cmNav);
+$('#cm').addEventListener('click',e=>{const nv=e.target.closest('[data-nav]');if(nv){e.stopPropagation();cmNav(+nv.dataset.nav)}else if(Date.now()<noTap)e.stopPropagation()},true);
+function openCard(id,list){cmList=list||null;view(id);cmId=id;preview=null;cmMsg='';$('#cm').classList.add('on');cmUI()}
 function cmUI(){
   const id=cmId,d=DEF[id],s=save.cards[id],n=need(id),lv=preview||s.lv,inD=save.deck.includes(id);
   const vs='';
   if(locked(id)){$('#cmb').innerHTML=`<div class="cmc"><div class="big lkd" id="bigc">${cardH(id,{lv:1,name:1})}<svg class="lk" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#ffc233" stroke="#05060c" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#ffc233" stroke-width="3" fill="none"/><circle cx="12" cy="16" r="2" fill="#05060c"/></svg></div>
    <p class="cmt">${tx(id)}</p>
-   <p class="lockhow">${tr('lockhow')}</p></div><div class="cmbt"><div class="row"><button class="btn alt" id="cmx" type="button">${tr('close')}</button></div></div>`;return}
+   <p class="lockhow">${tr('lockhow')}</p></div><div class="cmbt"><div class="row"><button class="btn alt" id="cmx" type="button">${tr('close')}</button></div></div>${cmList?navH(cmList.indexOf(id),cmList.length):''}`;return}
   $('#cmb').innerHTML=`<div class="cmc"><div class="big" id="bigc">${cardH(id,{lv,name:1})}</div>
    <p class="cmt">${tx(id)}</p>
    <div class="toast">${cmMsg}</div></div>
    <div class="cmbt">${n?`<button class="btn upb" id="upg" type="button" ${canUp(id)?'':'disabled'}>${canUp(id)?UPS:''}${tr('upB')}<span class="ucost"><span class="${s.bo>=n.b?'ok':''}">${BOI}${s.bo}/${n.b}</span><span class="${save.coins>=n.c?'ok':''}"><i class="ci"></i>${n.c}</span></span></button>`
    :`<p class="ready">${tr('fullup')}</p>`}
-   <div class="row"><button class="btn alt" id="cmx" type="button">${tr('close')}</button><button class="btn ${inD?'alt':''}" id="dk" type="button">${tr(inD?'remove':'add')}</button></div></div>`;
+   <div class="row"><button class="btn alt" id="cmx" type="button">${tr('close')}</button><button class="btn ${inD?'alt':''}" id="dk" type="button">${tr(inD?'remove':'add')}</button></div></div>${cmList?navH(cmList.indexOf(id),cmList.length):''}`;
   tiltOn($('#bigc .card'));
 }
 function tiltOn(card){
