@@ -131,6 +131,7 @@ html.gyro .d3 .tilt:not(.live){animation:none;transform:rotateX(var(--gx,0deg)) 
 .zoom.ns .nsb{display:block}.zoom.ns .zc{margin-top:8px}.zoom.ns .zc .card{box-shadow:0 0 0 2px #ffc233,0 0 40px #ffc233aa}
 .nsw{margin:0;text-align:center;font-weight:800;font-size:14px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
 @keyframes nsShine{to{background-position:-200% 0}}
+.ztx{margin:6px auto 0;max-width:340px;text-align:center;font-weight:700;font-size:18px;line-height:1.3;color:#fff;text-shadow:0 1px 3px #000}
 .zh{margin:0;color:var(--mut);font-weight:800;text-align:center;font-size:15px}
 .zacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .full .ch{top:3%;height:62%}
@@ -824,7 +825,9 @@ body.ddout #cgrid{outline:2px dashed #ff6a5a80;outline-offset:-2px}#cgrid.over{b
 #cm .mbox,#rw .mbox{height:100%;box-sizing:border-box;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
 .cmc,.rwc{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #cm .big{flex:none!important;width:100%;height:auto;margin:0 0 6px;container-type:normal}
-#cm .big .card{width:min(62vw,44dvh,260px)!important}
+#cm .big .card{width:min(74vw,50dvh,320px)!important}
+#cm .big{margin-top:auto!important}
+#cm .cmt{font-size:19px;font-weight:700;line-height:1.3;color:#fff;text-align:center;margin:14px 18px auto!important;text-shadow:0 1px 3px #000}
 #cm .cmc h3{margin-top:4px}
 .cmbt,#rw .mbox>.row{flex:none;display:flex;flex-direction:column;gap:8px;padding-top:12px}
 #rw .mbox>.row{align-items:center}#rw .mbox>.row .btn{width:min(100%,320px);margin:0}
@@ -1774,7 +1777,7 @@ function zoom(x,li,src){view(x.id);
   let acts='';
   if(src==='pend'&&live)acts=`<button class="btn alt" type="button" id="ztake">${tr('takeback')}</button>`;
   const ns=src==='new';$('#zoom').classList.toggle('ns',ns);
-  $('#zb').innerHTML=`${ns?`<p class="nsb">${tr('neverseen')}</p>`:''}<div class="zc">${cardH(x.id,{lv:x.lv,pow:p,pc:p>d.p?'up':p<d.p?'dn':'',full:1,cls:x.s!==ME?'op':''})}</div>
+  $('#zb').innerHTML=`${ns?`<p class="nsb">${tr('neverseen')}</p>`:''}<div class="zc">${cardH(x.id,{lv:x.lv,pow:p,pc:p>d.p?'up':p<d.p?'dn':'',name:1,cls:x.s!==ME?'op':''})}</div><p class="ztx">${tx(x.id)}</p>
    ${ns?`<p class="nsw">${tr(x.s===ME?'yourcard':'theircard')}</p>`:''}
    ${VS[x.id]?`<p class="vs">${tr('vs',{c:nm(VS[x.id])})}</p>`:''}
    ${src&&src.startsWith('info:')?`<p class="zh zi">${src.slice(5)}</p>`:''}
@@ -2087,9 +2090,11 @@ function openCard(id){view(id);cmId=id;preview=null;cmMsg='';$('#cm').classList.
 function cmUI(){
   const id=cmId,d=DEF[id],s=save.cards[id],n=need(id),lv=preview||s.lv,inD=save.deck.includes(id);
   const vs=VS[id]?`<p class="vs">${tr('vs',{c:nm(VS[id])})}</p>`:'';
-  if(locked(id)){$('#cmb').innerHTML=`<div class="cmc"><div class="big lkd" id="bigc">${cardH(id,{lv:1,full:1})}<svg class="lk" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#ffc233" stroke="#05060c" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#ffc233" stroke-width="3" fill="none"/><circle cx="12" cy="16" r="2" fill="#05060c"/></svg></div>
+  if(locked(id)){$('#cmb').innerHTML=`<div class="cmc"><div class="big lkd" id="bigc">${cardH(id,{lv:1,name:1})}<svg class="lk" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#ffc233" stroke="#05060c" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#ffc233" stroke-width="3" fill="none"/><circle cx="12" cy="16" r="2" fill="#05060c"/></svg></div>
+   <p class="cmt">${tx(id)}</p>
    <p class="lockhow">${tr('lockhow')}</p></div><div class="cmbt"><div class="row"><button class="btn alt" id="cmx" type="button">${tr('close')}</button></div></div>`;return}
-  $('#cmb').innerHTML=`<div class="cmc"><div class="big" id="bigc">${cardH(id,{lv,full:1})}</div>
+  $('#cmb').innerHTML=`<div class="cmc"><div class="big" id="bigc">${cardH(id,{lv,name:1})}</div>
+   <p class="cmt">${tx(id)}</p>
    <div class="toast">${cmMsg}</div></div>
    <div class="cmbt">${n?`<button class="btn upb" id="upg" type="button" ${canUp(id)?'':'disabled'}>${canUp(id)?UPS:''}${tr('upB')}<span class="ucost"><span class="${s.bo>=n.b?'ok':''}">${BOI}${s.bo}/${n.b}</span><span class="${save.coins>=n.c?'ok':''}"><i class="ci"></i>${n.c}</span></span></button>`
    :`<p class="ready">${tr('fullup')}</p>`}
@@ -2301,7 +2306,7 @@ function grant(r){
   save.coins+=r.n;return{type:'coins',n:r.n};
 }
 const rwText=r=>r.type==='card'?tr('rw_card',{c:nm(r.id)}):r.type==='avatar'?tr('rw_avatar'):r.type==='boost'?tr('boosts',{c:nm(r.id),n:r.n}):tr('coinsg',{n:r.n});
-const rwIcon=r=>r.type==='card'?cardH(r.id,{lv:1,full:1}):r.type==='avatar'?`<span class="av big">${avH(r.id)}</span>`:r.type==='boost'?cardH(r.id,{lv:save.cards[r.id].lv}):`<span class="coin big"></span>`;
+const rwIcon=r=>r.type==='card'?cardH(r.id,{lv:1,name:1}):r.type==='avatar'?`<span class="av big">${avH(r.id)}</span>`:r.type==='boost'?cardH(r.id,{lv:save.cards[r.id].lv}):`<span class="coin big"></span>`;
 const nextRw=()=>{const r=rewardFor(save.claimed+1);return r.type==='card'&&!NEWC.some(locked)?{type:'coins',n:80}:r};
 let rwQ=[];
 function showRewards(list,title){if(!list.length)return;rwQ.push(...list.map(r=>({...r,title})));if(!$('#rw').classList.contains('on'))nextReward()}
