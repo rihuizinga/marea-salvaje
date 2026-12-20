@@ -2414,9 +2414,13 @@ async function hostGame(onReady,reuse){
   const ready=()=>{myCode=code;waitT0=Date.now();$('#mkbox').innerHTML=`<div class="mkrow"><div class="code">${code}</div><button class="btn" id="copy" type="button">${tr(navigator.share?'shareinv':'copy')}</button></div><p class="wt"><span class="spin"></span>${tr('waiting')}<b id="wtm">0:00</b></p><p class="mkhint">${tr('stayhere')}</p>`;nstat('');onReady?.(code)};
   if(LOCAL){chan=new BroadcastChannel('tw-'+code);chan.onmessage=e=>{if(!net)net={send:m=>chan.postMessage(m),close:()=>chan?.close()};onMsg(e.data)};return ready()}
   try{await loadPeer();peer=new Peer('tidewild-'+code)}catch(e){return nstat('neterr',1)}
-  let opened=false;peer.on('open',()=>{if(opened)return;opened=true;if(reuse){myCode=code;nstat('backon');return}ready()});
+  let opened=false;const me=peer;peer.on('open',()=>{if(opened){if(cur==='onl'&&!net)nstat('');return}opened=true;if(reuse){myCode=code;nstat('backon');return}ready()});
   peer.on('disconnected',()=>{if(!net&&peer&&!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},500)});
-  peer.on('error',err=>{if(err.type==='unavailable-id'){if(reuse)setTimeout(()=>{if(!net&&myCode===code&&cur==='onl')hostGame(null,code)},3000);else hostGame(onReady)}else if(!net&&!reuse)nstat('neterr',1)});
+  peer.on('error',err=>{if(err.type==='unavailable-id'){if(reuse)setTimeout(()=>{if(!net&&myCode===code&&cur==='onl')hostGame(null,code)},3000);else hostGame(onReady)}else if(!net){
+    // only a failed setup is an error; a hiccup while waiting (e.g. after switching apps) just reconnects quietly
+    if(!opened&&!reuse)return nstat('neterr',1);
+    if(me.destroyed)setTimeout(()=>{if(!net&&peer===me&&myCode===code)hostGame(null,code)},1500);
+    else if(me.disconnected)setTimeout(()=>{try{if(!net&&peer===me)me.reconnect()}catch(e){}},1000)}});
   peer.on('connection',c=>{if(net){c.close();return}const w=wire(c);c.on('open',()=>{net=w})});
 }
 async function joinGame(code){
