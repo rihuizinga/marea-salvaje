@@ -73,6 +73,7 @@ footer .btn{width:100%;max-width:200px}
 #end::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:#3a240070;transform-origin:left;transform:scaleX(var(--t,0));transition:transform .25s linear}
 #end.hurry{animation:hurry .5s ease-in-out infinite alternate;background:linear-gradient(#fff38a,#ffc21a)}
 @keyframes hurry{to{transform:scale(1.06)}}
+html.gyro .d3 .tilt:not(.live) .abg{transform:translate(calc(var(--px,0) * -5cqw),calc(var(--py,0) * 5cqw)) scale(1.14);transition:transform .12s linear}
 html.gyro .d3 .tilt:not(.live){animation:none;transform:rotateX(var(--gx,0deg)) rotateY(var(--gy,0deg));transition:transform .12s linear}
 #energy{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a9fc0,#0a4458 70%);border:3px solid #bff4ff;box-sizing:border-box;color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 3px 0 #0b4a55,0 0 18px #3fd0ff66;line-height:1}
 #energy b{font:400 30px 'Bebas Neue',sans-serif;color:#fff;text-shadow:0 2px 0 #03222c,0 0 6px #03222c}
@@ -3099,7 +3100,7 @@ function onOri(e){
   if(e.beta==null||e.gamma==null)return;
   if(gb===null)gb=e.beta;gb+=(e.beta-gb)*.01;
   const cl=v=>Math.max(-18,Math.min(18,v));gx=cl((e.beta-gb)*.8);gy=cl(e.gamma*.8);
-  if(!gf)gf=requestAnimationFrame(()=>{gf=0;const r=document.documentElement;r.style.setProperty('--gx',(-gx).toFixed(1)+'deg');r.style.setProperty('--gy',gy.toFixed(1)+'deg');r.classList.add('gyro')});
+  if(!gf)gf=requestAnimationFrame(()=>{gf=0;const r=document.documentElement;r.style.setProperty('--gx',(-gx).toFixed(1)+'deg');r.style.setProperty('--gy',gy.toFixed(1)+'deg');r.style.setProperty('--px',(gy/18).toFixed(3));r.style.setProperty('--py',(-gx/18).toFixed(3));r.classList.add('gyro')});
 }
 // Android and most browsers send tilt straight away; iPhone asks once, on the first tap
 if(!RM&&window.DeviceOrientationEvent)addEventListener('deviceorientation',onOri);
