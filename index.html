@@ -871,6 +871,8 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .ach img{position:absolute;left:50%;bottom:3.2cqw;height:88%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 1.5cqw 2cqw #000c);-webkit-user-drag:none}
 .ach.wide img{height:auto;width:112%;bottom:12%}
 .fb .ach{clip-path:inset(-60% -40% 3.2cqw -40%)}
+/* small cards (hand, board, deck, grid) only break out at the top, so the art never covers a neighbour's energy or points */
+.fb:not(.full) .ach{clip-path:inset(-60% 0 3.2cqw 0)}
 .fb .ach img{height:104%}.fb .ach.wide img{width:132%;bottom:16%}
 .d3 .ach{--z:22cqw}
 .an .ach img{animation:breathe 3.2s ease-in-out infinite}
