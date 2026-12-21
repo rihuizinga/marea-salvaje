@@ -815,7 +815,7 @@ body.ddout #cgrid{outline:2px dashed #ff6a5a80;outline-offset:-2px}#cgrid.over{b
 .fch .rst{background:#ff5a5a22;border-color:#ff8a7a;color:#ffd0c8}
 .fch button{min-height:38px!important}
 .fch .sep{flex:none;width:1px;background:#ffffff25;margin:5px 2px}
-.fsel{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fsel{display:grid;grid-template-columns:1fr 1fr;gap:6px}#fth{grid-column:1/-1}.thi{position:absolute;top:1.5cqw;left:50%;transform:translateX(-50%) translateZ(30cqw);font-size:11cqw;line-height:1;z-index:9;filter:drop-shadow(0 .8cqw 1cqw #000);pointer-events:none}.zth{text-align:center;margin:6px 0 -4px}.thc{display:inline-block;padding:3px 10px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff2a;font-size:13px;font-weight:700;letter-spacing:.02em}.c.cdn{color:#7dffb0}.c.cup{color:#ff9a8a}.soon{grid-column:1/-1;margin-top:14px;padding:12px;border-radius:14px;background:#ffffff08;border:1px dashed #ffffff30}.soon h3{margin:0 0 8px;font-size:15px;opacity:.85}.sr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;padding:8px 0;border-top:1px solid #ffffff14}.sr .sc,.sr .sp2{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:800;font-size:14px}.sr .sc{background:#2a7bd8}.sr .sp2{background:#e8692a;border-radius:6px}.sr .thc{grid-column:1/-1;justify-self:start;font-size:12px}.sr p{grid-column:1/-1;margin:0;font-size:13px;opacity:.8}
 .fsel label{position:relative;display:flex;align-items:center;gap:6px;background:#ffffff0a;border:1px solid #ffffff2a;border-radius:99px;padding:0 26px 0 12px;min-height:36px;font-size:12px;color:var(--mut);font-weight:800;white-space:nowrap}
 .fsel label::after{content:'';position:absolute;right:12px;top:50%;width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .fsel select{flex:1;min-width:0;width:100%;background:transparent;border:0;color:var(--ink);font:800 16px system-ui,sans-serif;-webkit-appearance:none;appearance:none;padding:0;cursor:pointer;text-overflow:ellipsis}
@@ -993,7 +993,7 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
   <div class="top"><h2 data-t="mytitle"></h2><span class="coins" id="ccoins"></span><button class="ghost" id="cback" type="button" data-t="back"></button></div>
   <button class="track tbtn" id="track" type="button"></button>
   <section id="dkw"><div class="dkh"><b id="dkline"></b><span id="dkhint"></span></div><div id="dks"></div></section>
-  <div id="cfl"><div class="fch" id="fst"></div><div class="fsel"><button type="button" class="fsb" id="fab"></button><button type="button" class="fsb" id="fso"></button></div></div>
+  <div id="cfl"><div class="fch" id="fst"></div><div class="fsel"><button type="button" class="fsb" id="fab"></button><button type="button" class="fsb" id="fso"></button><button type="button" class="fsb" id="fth"></button></div></div>
   <div class="grid" id="cgrid"></div>
   <div id="ctoast" role="status"></div>
 </div></div>
@@ -1175,11 +1175,11 @@ knight:{n:['Moss knight','Caballero musgo'],c:2,p:2,t:['Always: your other cards
  art:`<path d="M30 50Q30 22 50 20Q70 22 70 50V86H30Z" fill="#c4ced2"/><rect x="34" y="44" width="32" height="8" rx="3" fill="#1b1b22"/><path d="M50 20Q58 8 70 12Q62 18 56 24" fill="#6fb04f"/><path d="M26 58Q18 70 22 86H44V58Z" fill="#4c8a3a"/><circle cx="33" cy="70" r="4" fill="#a9df7f"/>`},
 frog:{n:['Pond frog','Rana del estanque'],c:2,p:2,t:['When played: adds a 2-power tadpole to another place.','Al jugarla: añade un renacuajo de 2 de poder en otro lugar.'],col:['#b8e88a','#2f7a5a'],
  art:`<ellipse cx="50" cy="66" rx="28" ry="22" fill="#5fbf4a"/><circle cx="34" cy="42" r="11" fill="#5fbf4a"/><circle cx="66" cy="42" r="11" fill="#5fbf4a"/><circle cx="34" cy="42" r="6" fill="#fff"/><circle cx="66" cy="42" r="6" fill="#fff"/><circle cx="34" cy="43" r="3" fill="#1b1b22"/><circle cx="66" cy="43" r="3" fill="#1b1b22"/><path d="M36 60Q50 70 64 60" stroke="#1b1b22" stroke-width="2.5" fill="none"/><ellipse cx="50" cy="76" rx="16" ry="9" fill="#d8f5a8"/><path d="M20 88q8-6 14 0M66 88q8-6 14 0" stroke="#3f9a3a" stroke-width="5" fill="none" stroke-linecap="round"/>`},
-owl:{n:['Night owl','Búho nocturno'],c:2,p:2,t:['When played: the strongest enemy card here gets −3 power.','Al jugarla: la carta rival más fuerte de aquí pierde 3 de poder.'],col:['#a6b8d8','#2f3a5a'],
+owl:{n:['Night owl','Búho nocturno'],c:2,p:2,t:['When played: all hidden places are revealed now. +1 power for each one.','Al jugarla: todos los lugares ocultos se revelan ya. +1 de poder por cada uno.'],col:['#a6b8d8','#2f3a5a'],
  art:`<path d="M28 30L36 42 22 40ZM72 30L64 42 78 40Z" fill="#7a5a3a"/><ellipse cx="50" cy="60" rx="26" ry="30" fill="#9a7450"/><ellipse cx="50" cy="70" rx="16" ry="18" fill="#e8d4b0"/><circle cx="39" cy="48" r="10" fill="#fff4d0"/><circle cx="61" cy="48" r="10" fill="#fff4d0"/><circle cx="39" cy="48" r="5" fill="#1b1b22"/><circle cx="61" cy="48" r="5" fill="#1b1b22"/><path d="M46 56L50 64 54 56Z" fill="#ffb35c"/>`},
 bee:{n:['Honey bee','Abeja melera'],c:2,p:1,t:['When played: steals 1 power from each enemy card here.','Al jugarla: roba 1 de poder a cada carta rival de aquí.'],col:['#ffe27a','#d99a1a'],
  art:`<ellipse cx="32" cy="36" rx="15" ry="10" fill="#ffffffc0"/><ellipse cx="68" cy="36" rx="15" ry="10" fill="#ffffffc0"/><ellipse cx="50" cy="64" rx="24" ry="22" fill="#ffc83a"/><path d="M28 64H72M30 76H70" stroke="#2a2a22" stroke-width="7"/><path d="M44 44Q40 28 34 24M56 44Q60 28 66 24" stroke="#2a2a22" stroke-width="2.5" fill="none"/>${E(50,52,8,2.6)}`},
-witch:{n:['Bramble witch','Bruja zarza'],c:3,p:3,t:['Always: enemy cards here have −1 power.','Siempre: las cartas rivales aquí tienen −1 de poder.'],col:['#b5d66a','#3e5a2a'],
+witch:{n:['Bramble witch','Bruja zarza'],c:3,p:3,t:['When played: this place turns into a random place.','Al jugarla: este lugar se convierte en un lugar al azar.'],col:['#b5d66a','#3e5a2a'],
  art:`<path d="M50 4L70 38H30Z" fill="#2b3a1e"/><rect x="22" y="36" width="56" height="6" rx="3" fill="#2b3a1e"/><circle cx="50" cy="55" r="14" fill="#a7d38a"/>${E(50,55,5,2.2)}<path d="M32 76Q50 64 68 76V88H32Z" fill="#4a6b2c"/><path d="M16 58Q24 70 18 84M84 58Q76 70 82 84" stroke="#6b4a2a" stroke-width="3" fill="none"/><circle cx="16" cy="58" r="4" fill="#e05a7a"/><circle cx="84" cy="58" r="4" fill="#e05a7a"/>`},
 heron:{n:['Storm heron','Garza tormenta'],c:3,p:3,t:['When played: +3 power if it is your only card here.','Al jugarla: +3 de poder si es tu única carta aquí.'],col:['#cfe4ff','#5b7fb3'],
  art:`<path d="M54 90V64M46 90V64" stroke="#ffb35c" stroke-width="3"/><ellipse cx="50" cy="58" rx="22" ry="14" fill="#f4f7ff"/><path d="M58 52Q66 32 58 24" stroke="#f4f7ff" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="58" cy="22" r="8" fill="#f4f7ff"/><path d="M65 21L88 25 65 26Z" fill="#ffb35c"/><circle cx="59" cy="20" r="2.2" fill="#1b1b22"/><path d="M28 54Q14 40 34 46Z" fill="#b8c8e8"/><path d="M30 8l-6 12h8l-6 12" stroke="#ffe27a" stroke-width="3" fill="none"/>`},
@@ -1291,6 +1291,46 @@ whalesong:{n:['Old whale song','Canto de ballena'],c:5,p:8,t:['When played: the 
  art:`<circle cx="80" cy="18" r="8" fill="#fff4c0"/><path d="M8 66Q14 36 52 38Q84 40 88 60Q80 76 50 76Q20 76 8 66z" fill="#3a5a9a"/><path d="M8 66Q2 54 -2 50M8 66Q0 72 -4 80" stroke="#3a5a9a" stroke-width="8" stroke-linecap="round"/><path d="M30 70Q50 80 76 66" fill="#9ab8e0"/>${E(70,54,4,2)}<path d="M40 30q6-8 0-14M52 28q8-10 0-20M64 30q6-8 0-14" stroke="#c8b8ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 30l2-6 2 6M30 22l2-6 2 6" stroke="#ffd34a" stroke-width="2" fill="none"/><path d="M0 88Q25 82 50 88T100 88V100H0z" fill="#1c3a6a"/>`},
 ghostship:{n:['Ghost ship','Barco fantasma'],c:6,p:0,t:['Always: +3 power for each card destroyed this game.','Siempre: +3 de poder por cada carta destruida en esta partida.'],
  art:`<path d="M0 0h100v100H0z" fill="#0a1830" opacity=".4"/><circle cx="20" cy="20" r="9" fill="#e8f8ff" opacity=".85"/><path d="M14 66h72l-10 16H24z" fill="#5a6a7a" opacity=".85"/><path d="M50 14v52" stroke="#5a6a7a" stroke-width="3"/><path d="M52 18q22 6 22 22H52zM52 44q18 4 18 18H52z" fill="#c8f0ff" opacity=".55"/><path d="M48 22q-20 6-20 20h20zM48 46q-16 4-16 16h16z" fill="#c8f0ff" opacity=".35"/><path d="M52 18l2 6M64 28l-3 5M60 52l-2 4" stroke="#0a1830" stroke-width="1.6"/>${E(50,74,8,2.6)}<path d="M0 84Q20 78 40 84T80 84T100 84V100H0z" fill="#1c6a7a" opacity=".7"/><g fill="#e8f8ff" opacity=".8"><circle cx="82" cy="30" r="5"/><rect x="78" y="34" width="8" height="5" rx="1"/></g><g fill="#0a1830"><circle cx="80.5" cy="30" r="1.2"/><circle cx="83.5" cy="30" r="1.2"/></g>`},
+bat:{n:['Vampire bat','Murciélago vampiro'],c:1,p:1,t:['Always: +2 power whenever a card here is destroyed.','Siempre: +2 de poder cada vez que se destruye una carta aquí.'],art:''},
+hound:{n:['Grave hound','Sabueso de tumba'],c:2,p:2,t:['When destroyed: destroys the weakest enemy card here.','Al ser destruida: destruye la carta rival más débil de aquí.'],art:''},
+raven:{n:['Night raven','Cuervo nocturno'],c:3,p:3,t:['When played: your last destroyed card comes back to your hand.','Al jugarla: tu última carta destruida vuelve a tu mano.'],art:''},
+countess:{n:['Blood countess','Condesa de sangre'],c:4,p:4,t:['When played: destroys your weakest other card here and takes its power.','Al jugarla: destruye tu otra carta más débil de aquí y se queda con su poder.'],art:''},
+merchant:{n:['Desert merchant','Mercader del desierto'],c:2,p:2,t:['When played: a random card in your hand costs 1 less.','Al jugarla: una carta al azar de tu mano cuesta 1 menos.'],art:''},
+sphinx:{n:['Sun sphinx','Esfinge solar'],c:4,p:4,t:['End of turn: +1 power for each energy you didn’t use.','Fin del turno: +1 de poder por cada energía que no usaste.'],art:''},
+colossus:{n:['Sun colossus','Coloso solar'],c:6,p:10,t:['Costs 1 less for each place you are winning.','Cuesta 1 menos por cada lugar que vas ganando.'],art:''},
+lsprite:{n:['Lightning sprite','Duende del rayo'],c:0,p:1,t:['When played: +1 power for each other card you played this turn.','Al jugarla: +1 de poder por cada otra carta que jugaste este turno.'],art:''},
+rod:{n:['Lightning rod','Pararrayos'],c:2,p:3,t:['When played: the next card you play this turn gets +2 power.','Al jugarla: la siguiente carta que juegues este turno gana +2 de poder.'],art:''},
+stormcaller:{n:['Storm caller','Llamatormentas'],c:3,p:2,t:['When played: +2 power for each other card you played this turn.','Al jugarla: +2 de poder por cada otra carta que jugaste este turno.'],art:''},
+thunderbird:{n:['Thunderbird','Pájaro trueno'],c:5,p:6,t:['When played: +3 power if you used all your energy this turn.','Al jugarla: +3 de poder si usaste toda tu energía este turno.'],art:''},
+wsprite:{n:['Wind sprite','Duende del viento'],c:1,p:2,t:['When played: moves another of your cards here to another place.','Al jugarla: mueve otra de tus cartas de aquí a otro lugar.'],art:''},
+glider:{n:['Cloud glider','Planeador de nubes'],c:2,p:3,t:['Once per game, after it is revealed, you can drag it to another place.','Una vez por partida, después de revelarse, puedes arrastrarla a otro lugar.'],art:''},
+hawk:{n:['Gust hawk','Halcón de ráfaga'],c:3,p:3,t:['End of turn: if you are losing here, it jumps to another place (once).','Fin del turno: si vas perdiendo aquí, salta a otro lugar (una vez).'],art:''},
+monkey:{n:['Cyclone monkey','Mono ciclón'],c:3,p:3,t:['When played: pushes the strongest enemy card here to another place.','Al jugarla: empuja la carta rival más fuerte de aquí a otro lugar.'],art:''},
+djinn:{n:['Tornado djinn','Genio tornado'],c:5,p:5,t:['When played: two random enemy cards at different places swap places.','Al jugarla: dos cartas rivales al azar de lugares distintos se intercambian.'],art:''},
+toad:{n:['Spore toad','Sapo de esporas'],c:2,p:1,t:['When destroyed: adds two 1-power spores here.','Al ser destruida: añade dos esporas de 1 de poder aquí.'],art:''},
+ivy:{n:['Ivy sprite','Duende de hiedra'],c:3,p:2,t:['When played: fills your empty spots here with 1-power vines.','Al jugarla: llena tus huecos libres de aquí con enredaderas de 1 de poder.'],art:''},
+elder:{n:['Mushroom elder','Anciano hongo'],c:4,p:3,t:['End of turn: your 1-power cards here get +1 power.','Fin del turno: tus cartas de 1 de poder de aquí ganan +1 de poder.'],art:''},
+hare:{n:['Snow hare','Liebre de nieve'],c:1,p:2,t:['When played: the next enemy card played here gets −2 power.','Al jugarla: la siguiente carta rival jugada aquí pierde 2 de poder.'],art:''},
+gguard:{n:['Glacier guard','Guardián del glaciar'],c:3,p:3,t:['Always: your other cards here can’t lose power.','Siempre: tus otras cartas de aquí no pueden perder poder.'],art:''},
+wolf:{n:['Frost wolf','Lobo de escarcha'],c:3,p:3,t:['When played: the strongest enemy card here is frozen and can’t gain power.','Al jugarla: la carta rival más fuerte de aquí se congela y no puede ganar poder.'],art:''},
+apprentice:{n:['Apprentice witch','Bruja aprendiz'],c:1,p:2,t:['When played: the next hidden place turns into a random place.','Al jugarla: el siguiente lugar oculto se convierte en un lugar al azar.'],art:''},
+hex:{n:['Hex witch','Bruja del maleficio'],c:2,p:2,t:['When played: this place loses its effect.','Al jugarla: este lugar pierde su efecto.'],art:''},
+mirrorwitch:{n:['Mirror witch','Bruja espejo'],c:3,p:3,t:['When played: another place becomes a copy of this place.','Al jugarla: otro lugar se convierte en una copia de este.'],art:''},
+portal:{n:['Portal mage','Mago del portal'],c:4,p:4,t:['When played: this place and another place swap their effects.','Al jugarla: este lugar y otro intercambian sus efectos.'],art:''},
+sage:{n:['Silence sage','Sabio del silencio'],c:4,p:5,t:['When played: “Always” abilities here stop working.','Al jugarla: las habilidades “Siempre” de aquí dejan de funcionar.'],art:''},
+coven:{n:['Coven mother','Madre del aquelarre'],c:5,p:6,t:['Always: +2 power for each place that changed this game.','Siempre: +2 de poder por cada lugar que cambió en esta partida.'],art:''},
+stargazer:{n:['Stargazer','Observador de estrellas'],c:2,p:2,t:['When played: shows you the next card in your deck, and it gets +2 power.','Al jugarla: te muestra la siguiente carta de tu mazo, y gana +2 de poder.'],art:''},
+teller:{n:['Fortune teller','Adivina'],c:2,p:2,t:['When played: takes the strongest of the top 3 cards of your deck into your hand.','Al jugarla: pone en tu mano la más fuerte de las 3 cartas de arriba de tu mazo.'],art:''},
+eye:{n:['All-seeing eye','Ojo que todo lo ve'],c:5,p:5,t:['When played: shows you the enemy’s hand. +1 power for each card in it.','Al jugarla: te muestra la mano rival. +1 de poder por cada carta en ella.'],art:''},
+squire:{n:['Squire','Escudero'],c:1,p:2,t:['When played: throws away the cheapest card in your hand, then you draw 2 cards.','Al jugarla: tira la carta más barata de tu mano y luego robas 2 cartas.'],art:''},
+cursed:{n:['Cursed blade','Espada maldita'],c:2,p:4,t:['When it is thrown away: it goes into play at a random place instead.','Cuando la tiras: entra en juego en un lugar al azar.'],art:''},
+rogue:{n:['Shadow rogue','Pícaro de las sombras'],c:2,p:2,t:['When played: the enemy throws away the most expensive card in their hand.','Al jugarla: el rival tira la carta más cara de su mano.'],art:''},
+dancer:{n:['Blade dancer','Bailarina de espadas'],c:3,p:2,t:['Always: +2 power for each card you threw away this game.','Siempre: +2 de poder por cada carta que tiraste en esta partida.'],art:''},
+saint:{n:['Sword saint','Santo de la espada'],c:6,p:8,t:['Costs 1 less for each card you threw away this game.','Cuesta 1 menos por cada carta que tiraste en esta partida.'],art:''},
+spore:{tok:1,n:['Spore','Espora'],c:0,p:1,t:['Made by Spore toad.','Creada por el Sapo de esporas.'],col:['#d8f0c0','#4a7a3a'],
+ art:`<path d="M30 62Q50 30 70 62Z" fill="#c84a3a"/><circle cx="42" cy="52" r="3" fill="#fff"/><circle cx="56" cy="48" r="2.5" fill="#fff"/><rect x="45" y="62" width="10" height="16" rx="3" fill="#f0e6d0"/>`},
+vine:{tok:1,n:['Vine','Enredadera'],c:0,p:1,t:['Made by Ivy sprite.','Creada por el Duende de hiedra.'],col:['#d8f0c0','#2f6a3a'],
+ art:`<path d="M50 85Q35 65 50 50T50 18" fill="none" stroke="#3a8a3a" stroke-width="5"/><path d="M50 60q-14-4-16-14q12 0 16 14zM50 40q14-4 16-14q-12 0-16 14z" fill="#5fbf4f"/>`},
 tad:{tok:1,n:['Tadpole','Renacuajo'],c:0,p:2,t:['Made by Pond frog.','Creado por la Rana del estanque.'],col:['#bfe8ff','#2f7a9a'],
  art:`<ellipse cx="44" cy="60" rx="18" ry="16" fill="#3a4a3a"/><path d="M60 60Q80 46 90 64Q78 62 62 68Z" fill="#3a4a3a"/>${E(40,56,6,2.4)}`}
 };
@@ -1338,7 +1378,7 @@ seer:`${STAR(14,44)}${STAR(88,50)}${STAR(22,24)}${STAR(80,28)}${BX(14,70,'+1',UP
 };
 
 /* ---------- ability icons: what a card does, at a glance ---------- */
-const G={abyss:['play','destroy','allies','+3','self'],bonecrab:['destroy','move','self','+2'],wreckgull:['play','draw','edeck'],mirrorjelly:['play','copy','ally'],riptide:['play','+2','hand'],captain:['always','+1','self','per','enemy'],moonjelly:['play','repeat'],hermit:['always','shield','allies'],wisp:['play','+1','energy'],mole:['play','draw'],moth:['play','copy','enemy1','self'],crab:['always','shield','self'],sprout:['end','+1','self'],fox:['play','destroy','enemy1'],knight:['always','+1','allies'],frog:['play','spawn'],owl:['play','−3','enemy1'],bee:['play','−1','enemies','+1','self','per'],witch:['always','−1','enemies'],heron:['play','+3','self'],tortoise:['always','+1','self','per'],golem:['play','destroy'],eagle:['play','+3','self'],bell:['end','−1','enemies'],ox:['play','−2','enemies','cheap'],lion:['play','+2','self','per','ally'],troll:['play','−1','allies'],drake:['play','−1','enemies','destroy'],oak:['end','+1','allies'],phoenix:['play','+4','ally'],seer:['play','+1','allall'],whale:['play','−2','all'],
+const G={bat:['always','+2','self','per','destroy'],hound:['destroy','destroy','enemy1'],raven:['play','destroy','hand'],countess:['play','destroy','ally','self'],merchant:['play','hand','−1','energy'],sphinx:['end','+1','self','per','energy'],colossus:['−1','energy','per'],lsprite:['play','+1','self','per','ally'],rod:['play','+2','next'],stormcaller:['play','+2','self','per','ally'],thunderbird:['play','+3','self','if','energy'],wsprite:['play','move','ally'],glider:['1×','move','self'],hawk:['end','jump','self'],monkey:['play','move','enemy1'],djinn:['play','move','enemies'],toad:['destroy','spawn'],ivy:['play','spawn'],elder:['end','+1','allies'],hare:['play','−2','eplay'],gguard:['always','shield','allies'],wolf:['play','✕','enemy1'],apprentice:['play','newloc','next'],hex:['play','✕','here'],mirrorwitch:['play','copy','newloc'],portal:['play','newloc','move'],sage:['play','noalways'],coven:['always','+2','self','per','newloc'],stargazer:['play','eye','top','+2'],teller:['play','top','hand'],eye:['play','eye','ehand','+1'],squire:['play','discard','hand','draw'],cursed:['discard','spawn','self'],rogue:['play','discard','ehand'],dancer:['always','+2','self','per','discard'],saint:['−1','energy','per','discard'],abyss:['play','destroy','allies','+3','self'],bonecrab:['destroy','move','self','+2'],wreckgull:['play','draw','edeck'],mirrorjelly:['play','copy','ally'],riptide:['play','+2','hand'],captain:['always','+1','self','per','enemy'],moonjelly:['play','repeat'],hermit:['always','shield','allies'],wisp:['play','+1','energy'],mole:['play','draw'],moth:['play','copy','enemy1','self'],crab:['always','shield','self'],sprout:['end','+1','self'],fox:['play','destroy','enemy1'],knight:['always','+1','allies'],frog:['play','spawn'],owl:['play','eye','+1'],bee:['play','−1','enemies','+1','self','per'],witch:['play','newloc'],heron:['play','+3','self'],tortoise:['always','+1','self','per'],golem:['play','destroy'],eagle:['play','+3','self'],bell:['end','−1','enemies'],ox:['play','−2','enemies','cheap'],lion:['play','+2','self','per','ally'],troll:['play','−1','allies'],drake:['play','−1','enemies','destroy'],oak:['end','+1','allies'],phoenix:['play','+4','ally'],seer:['play','+1','allall'],whale:['play','−2','all'],
 hopper:['play','+3','hand'],eel:['play','−3','enemy1'],guardian:['play','+3','hand'],shark:['play','destroy','enemy'],fog:['always','noplay'],echo:['end','−1','self'],nest:['play','+1','deck'],leech:['play','−1','edeck'],diver:['play','+2','hand'],gull:['play','−2','ehand'],caller:['play','×2','next'],squid:['play','½','enemy1'],parrot:['play','copy'],otter:['play','discard','ehand'],siren:['play','+3','top'],drum:['play','−1','allies'],lurker:['play','+3','self','if','eplay'],ray:['end','+2','self','if','eplay'],starfish:['always','×2','always'],piper:['play','+1','hand'],anemone:['play','×2','next','here'],kraken:['play','×2','allies'],angler:['play','+2','self','per','eplay'],clam:['play','+2','self','−2','eplay'],keeper:['play','draw','+1'],bottle:['play','hand','cost1'],undertow:['play','ally','hand','+3'],pearl:['end','+1','hand'],petrel:['play','move','enemy1'],twincrab:['play','copy','hand'],whalesong:['play','eplay','✕','here'],ghostship:['always','+3','self','per','destroy']};
 const GN='#3ee07a',GR='#ff4d4d',K='#05060c';
 const cI=(x,f,inner='',y=3)=>`<rect x="${x}" y="${y}" width="10" height="14" rx="1.6" fill="${f}" stroke="${K}" stroke-width="1.3"/>${inner}`;
@@ -1405,13 +1445,16 @@ const AVS=[...AVB,...NEWC];
 const BOTS=['Marina','Coral','Bruma','Perla','Brisa','Nácar','Ancla','Rocío','Delfín','Ola'];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function artCardH(id,o,d,lv,sc,A){
-  return `<div class="card art ${looks(lv)} ${o.full?'full':''} ${o.name?'nmd':''} ${o.fd?'fd':''} ${o.cls||''}" ${o.k?`data-k="${o.k}"`:''} style="--c1:${sc.g[0]};--c2:${sc.g[1]}"><div class="tilt">${o.fd?`<div class="fbk ${o.fd}">${o.fd==='mine'?`<b>${nm(id)}</b>`:''}</div>`:''}<div class="fr"><img class="abg" src="${AP(id,'bg')}" alt="" draggable="false" decoding="async">${lv>=5?'<div class="sh"><i></i></div>':''}</div><div class="ach ${A.w>A.h?'wide':''}"><img style="--k:${A.k||1};aspect-ratio:${A.w}/${A.h}" width="${A.w}" height="${A.h}" src="${AP(id,'ch')}" alt="" draggable="false" decoding="async"></div>${lv>=6?'<b class="sp s1"></b><b class="sp s2"></b><b class="sp s3"></b>':''}<span class="c">${d.c}</span><span class="p ${o.pc||''}">${o.pow??d.p}</span>${o.full?`<span class="tx"><img class="tnm${GLO[id]?' glo':''}" style="--gl:${GLO[id]||''}" src="${AP(id,'nm')}" alt="${nm(id)}" draggable="false"><span>${tx(id)}</span></span>`:`<img class="anm${GLO[id]?' glo':''}" style="--gl:${GLO[id]||''}" src="${AP(id,'nm')}" alt="${nm(id)}" draggable="false">`}</div></div>`;
+  return `<div class="card art ${looks(lv)} ${o.full?'full':''} ${o.name?'nmd':''} ${o.fd?'fd':''} ${o.cls||''}" ${o.k?`data-k="${o.k}"`:''} style="--c1:${sc.g[0]};--c2:${sc.g[1]}"><div class="tilt">${o.fd?`<div class="fbk ${o.fd}">${o.fd==='mine'?`<b>${nm(id)}</b>`:''}</div>`:''}<div class="fr"><img class="abg" src="${AP(id,'bg')}" alt="" draggable="false" decoding="async">${lv>=5?'<div class="sh"><i></i></div>':''}</div><div class="ach ${A.w>A.h?'wide':''}"><img style="--k:${A.k||1};aspect-ratio:${A.w}/${A.h}" width="${A.w}" height="${A.h}" src="${AP(id,'ch')}" alt="" draggable="false" decoding="async"></div>${lv>=6?'<b class="sp s1"></b><b class="sp s2"></b><b class="sp s3"></b>':''}${o.name&&THC[id]?`<span class="thi">${THM[THC[id]][0]}</span>`:''}<span class="c${o.cost!=null&&o.cost!==d.c?(o.cost<d.c?' cdn':' cup'):''}">${o.cost??d.c}</span><span class="p ${o.pc||''}">${o.pow??d.p}</span>${o.full?`<span class="tx"><img class="tnm${GLO[id]?' glo':''}" style="--gl:${GLO[id]||''}" src="${AP(id,'nm')}" alt="${nm(id)}" draggable="false"><span>${tx(id)}</span></span>`:`<img class="anm${GLO[id]?' glo':''}" style="--gl:${GLO[id]||''}" src="${AP(id,'nm')}" alt="${nm(id)}" draggable="false">`}</div></div>`;
 }
 
 const AVF={eel:[.57,.2,.5],abyss:[.6,.2,.45],crab:[.45,.27,.45],phoenix:[.43,.22,.45],wisp:[.41,.33,.45],mirrorjelly:[.53,.27,.55],guardian:[.51,.23,.42],shark:[.39,.21,.38],diver:[.57,.44,.5],gull:[.5,.25,.45],squid:[.47,.25,.42],parrot:[.55,.15,.45],otter:[.47,.17,.4],echo:[.43,.23,.45]};
 const avH=id=>{id=AVS.includes(id)?id:'fox';const sc=SC[SCN[id]]||SC.sky,A=ART[id];if(A){const F=AVF[id]||[A.f[0],A.f[1],A.f[2],46],W=100/F[2],H=W*A.h/A.w;return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><image href="${AP(id,'bg')}" x="-10" y="-30" width="120" height="150" preserveAspectRatio="xMidYMid slice"/><image href="${AP(id,'ch')}" x="${(50-F[0]*W).toFixed(1)}" y="${((F[3]||50)-F[1]*H).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}"/></svg>`}return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="avg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc.g[0]}"/><stop offset="1" stop-color="${sc.g[1]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#avg)"/><g transform="translate(5 10) scale(.9)">${DEF[id].art}</g></svg>`};
 const cleanName=n=>String(n||'').replace(/\s+/g,' ').trim().slice(0,12);
 const DECK0=['wisp','mole','moth','fox','knight','witch','heron','tortoise','bell','ox','drake','seer'];
+const THM={fish:['🐟','Fish','Peces',1],shell:['🦀','Shellfish','Mariscos',1],jelly:['🪼','Jellies','Medusas',1],mammal:['🐋','Sea mammals','Mamíferos marinos',1],bird:['🐦','Seabirds','Aves marinas',1],mer:['🧜','Merfolk','Gente del mar',1],abyss:['🌑','Abyss','Abismo',1],blood:['🩸','Blood','Sangre'],sun:['☀️','Sun','Sol'],bolt:['⚡','Lightning','Rayo'],wind:['🌪️','Wind','Viento'],wild:['🌿','Wild','Salvaje'],frost:['❄️','Frost','Escarcha'],magic:['🔮','Magic','Magia'],sight:['👁️','Sight','Visión'],blade:['⚔️','Blades','Espadas']};
+const THC={};'shark angler lurker ray eel captain'.split(' ').forEach(i=>THC[i]='fish');'crab bonecrab twincrab clam hermit'.split(' ').forEach(i=>THC[i]='shell');'mirrorjelly kraken anemone squid moonjelly starfish'.split(' ').forEach(i=>THC[i]='jelly');'seal nest echo drum whalesong whale'.split(' ').forEach(i=>THC[i]='mammal');'gull wreckgull petrel parrot otter'.split(' ').forEach(i=>THC[i]='bird');'diver piper caller siren guardian riptide undertow keeper hopper pearl bottle'.split(' ').forEach(i=>THC[i]='mer');'abyss leviathan ghostship golem leech'.split(' ').forEach(i=>THC[i]='abyss');'fox drake bat hound raven countess'.split(' ').forEach(i=>THC[i]='blood');'wisp phoenix seer merchant sphinx colossus'.split(' ').forEach(i=>THC[i]='sun');'lion lsprite rod stormcaller thunderbird'.split(' ').forEach(i=>THC[i]='bolt');'eagle heron wsprite glider hawk monkey djinn'.split(' ').forEach(i=>THC[i]='wind');'sprout oak knight frog bee mole toad ivy elder'.split(' ').forEach(i=>THC[i]='wild');'ox bell troll tortoise hare gguard wolf'.split(' ').forEach(i=>THC[i]='frost');'witch fog apprentice hex mirrorwitch portal sage coven'.split(' ').forEach(i=>THC[i]='magic');'owl moth stargazer teller eye'.split(' ').forEach(i=>THC[i]='sight');'squire cursed rogue dancer saint'.split(' ').forEach(i=>THC[i]='blade');
+const thOf=id=>THM[THC[id]],thName=k=>THM[k]?(THM[k][3]?(LI()?'Marea':'Tide')+' · ':'')+THM[k][LI()?2:1]:'',thH=id=>{const k=THC[id];return k?`<span class="thc">${THM[k][3]?'🌊':''}${THM[k][0]} ${thName(k)}</span>`:''};
 const nm=id=>DEF[id].n[0],tx=id=>DEF[id].t[LI()];
 
 /* ---------- places ---------- */
@@ -1481,7 +1524,7 @@ const AP=(id,k)=>`art/${id}-${k}.webp`;
 function cardH(id,o={}){
   const d=DEF[id],lv=o.lv||1,sc=SC[SCN[id]]||SC.sky,A=ART[id];
   if(A)return artCardH(id,o,d,lv,sc,A);
-  return `<div class="card ${looks(lv)} ${o.full?'full':''} ${o.name?'nmd':''} ${o.fd?'fd':''} ${o.cls||''}" ${o.k?`data-k="${o.k}"`:''} style="--c1:${sc.g[0]};--c2:${sc.g[1]}"><div class="tilt">${o.fd?`<div class="fbk ${o.fd}">${o.fd==='mine'?`<b>${nm(id)}</b>`:''}</div>`:''}<div class="fr"><svg class="bg" viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice">${sc.d}${sc.f}<ellipse cx="50" cy="104" rx="28" ry="5" fill="#00000040"/><rect width="100" height="125" fill="url(#vig)"/></svg></div><div class="ch"><svg viewBox="0 0 100 100"><g filter="url(#ink)"><g class="bob">${d.art}${FX[id]||''}</g></g></svg></div>${lv>=5?'<div class="sh"><i></i></div>':''}${lv>=6?'<b class="sp s1"></b><b class="sp s2"></b><b class="sp s3"></b>':''}<span class="c">${d.c}</span><span class="p ${o.pc||''}">${o.pow??d.p}</span>${o.full?`<span class="tx"><b>${nm(id)}</b><span>${tx(id)}</span></span>`:`<span class="n">${nm(id)}</span>`}</div></div>`;
+  return `<div class="card ${looks(lv)} ${o.full?'full':''} ${o.name?'nmd':''} ${o.fd?'fd':''} ${o.cls||''}" ${o.k?`data-k="${o.k}"`:''} style="--c1:${sc.g[0]};--c2:${sc.g[1]}"><div class="tilt">${o.fd?`<div class="fbk ${o.fd}">${o.fd==='mine'?`<b>${nm(id)}</b>`:''}</div>`:''}<div class="fr"><svg class="bg" viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice">${sc.d}${sc.f}<ellipse cx="50" cy="104" rx="28" ry="5" fill="#00000040"/><rect width="100" height="125" fill="url(#vig)"/></svg></div><div class="ch"><svg viewBox="0 0 100 100"><g filter="url(#ink)"><g class="bob">${d.art}${FX[id]||''}</g></g></svg></div>${lv>=5?'<div class="sh"><i></i></div>':''}${lv>=6?'<b class="sp s1"></b><b class="sp s2"></b><b class="sp s3"></b>':''}<span class="c${o.cost!=null&&o.cost!==d.c?(o.cost<d.c?' cdn':' cup'):''}">${o.cost??d.c}</span><span class="p ${o.pc||''}">${o.pow??d.p}</span>${o.full?`<span class="tx"><b>${nm(id)}</b><span>${tx(id)}</span></span>`:`<span class="n">${nm(id)}</span>`}</div></div>`;
 }
 const backH=k=>`<div class="card back op" ${k?`data-k="${k}"`:''}><div class="tilt"><div class="fr"></div></div></div>`;
 
@@ -1508,15 +1551,17 @@ function pw(li,x){
     if(x.id==='bee')p+=(mine.length-1)*fm;
     if(x.id==='tortoise')p+=(mine.length-1+opp.length)*fm;
     if(x.id==='captain')p+=opp.length*fm;
-    for(const y of opp)if(y.id==='witch')neg+=fo;}
+    if(x.id==='coven')p+=2*(g.chg||0)*fm;
+    if(x.id==='dancer')p+=2*((g.dsc||{})[x.s]||0)*fm;
+  }
   if(x.id==='ghostship'&&!g.locs[li].sil)p+=3*(g.dest||0)*(mine.some(y=>y.id==='starfish')?2:1);
-  if(x.id!=='crab'&&!(!g.locs[li].sil&&mine.some(y=>y!==x&&y.id==='keeper')))p-=neg;
+  if(x.id!=='crab'&&!(!g.locs[li].sil&&mine.some(y=>y!==x&&y.id==='gguard')))p-=neg;
   return p;
 }
 const tot=(li,s)=>rv(li,s).reduce((a,y)=>a+pw(li,y),0)+(lid(li)==='cave'&&rv(li,s).length<rv(li,O(s)).length?3:0)+(lid(li)==='arena'&&rv(li,s).length>=cap(li)?100:0);
 const allowed=(li,id,s)=>{const L=lid(li),k=s&&g.lock&&g.lock[s];return !(L==='ruins'&&DEF[id].c>3)&&!(L==='glacier'&&g.turn>4)&&!(k&&k.li===li&&k.t===g.turn)};
-function kept(x){return false;for(let i=0;i<3;i++){const A=g.locs[i].cards[x.s];if(A.includes(x))return x.rev&&!g.locs[i].sil&&A.some(y=>y!==x&&y.rev&&y.id==='keeper')}return false}
-function buff(x,n){if(n<0&&(x.id==='crab'||kept(x)))return;x.b+=n}
+function kept(x){if(!g||!g.locs)return false;for(let i=0;i<3;i++){const A=g.locs[i].cards[x.s];if(A.includes(x))return x.rev&&!g.locs[i].sil&&A.some(y=>y!==x&&y.rev&&y.id==='gguard')}return false}
+function buff(x,n){if(n<0&&(x.id==='crab'||kept(x)))return;if(n>0&&x.fz)return;x.b+=n}
 function draw(s){if(g.deck[s].length&&g.hand[s].length<7)g.hand[s].push(g.deck[s].pop())}
 // who reveals first: winning more places; if tied, more points in total; if still tied, the coin flip made at the start of the turn
 function firstSide(){const l=leads();if(l.p!==l.a)return l.p>l.a?'p':'a';
@@ -1528,7 +1573,14 @@ const strongest=(li,s)=>rv(li,s).reduce((m,y)=>!m||pw(li,y)>pw(li,m)?y:m,null);
 const ePlayed=(li,s)=>g.queue.filter(q=>q.s!==s&&q.li===li);
 function moveTo(x,from,to){const A=g.locs[from].cards[x.s];A.splice(A.indexOf(x),1);g.locs[to].cards[x.s].push(x)}
 // remove a card from play by destroying it (counted for Bone crab)
-function kill(y,li){const A=g.locs[li].cards[y.s],i=A.indexOf(y);if(i<0)return false;A.splice(i,1);g.dest=(g.dest||0)+1;g.fxq.push('destroy');if(y.id==='bonecrab'&&!y.bk){const o=[0,1,2].filter(j=>j!==li&&g.locs[j].cards[y.s].length<cap(j));if(o.length){y.bk=1;y.b=(y.b||0)+2;g.locs[rnd(o)].cards[y.s].push(y)}}return true}
+function kill(y,li){const A=g.locs[li].cards[y.s],i=A.indexOf(y);if(i<0)return false;A.splice(i,1);g.dest=(g.dest||0)+1;g.fxq.push('destroy');g.lost=g.lost||{};if(!DEF[y.id].tok&&!y.cp)g.lost[y.s]={id:y.id,lv:y.lv};
+  if(!g.locs[li].sil)['p','a'].forEach(sd=>rv(li,sd).forEach(z=>{if(z.id==='bat')z.b+=2}));
+  if(y.id==='hound'&&!protectedAt(li,O(y.s))){const t=rv(li,O(y.s)).reduce((m,z)=>!m||pw(li,z)<pw(li,m)?z:m,null);if(t)kill(t,li)}
+  if(y.id==='toad')for(let n=0;n<2&&A.length<cap(li);n++)A.push({k:g.uid++,id:'spore',s:y.s,b:0,rev:true,lv:y.lv});
+  if(y.id==='bonecrab'&&!y.bk){const o=[0,1,2].filter(j=>j!==li&&g.locs[j].cards[y.s].length<cap(j));if(o.length){y.bk=1;y.b=(y.b||0)+2;g.locs[rnd(o)].cards[y.s].push(y)}}return true}
+function toss(s,y){const h=g.hand[s],i=h.indexOf(y);if(i<0)return;h.splice(i,1);g.dsc=g.dsc||{p:0,a:0};g.dsc[s]++;if(y.id==='cursed'){const o=[0,1,2].filter(j=>g.locs[j].cards[s].length<cap(j)&&allowed(j,y.id));if(o.length){delete y.pend;y.rev=true;g.locs[rnd(o)].cards[s].push(y);g.fxq.push('place')}}}
+function newPlace(li){const used=g.locs.map(L=>L.id),o=Object.keys(LOC).filter(id=>!used.includes(id)&&id!=='endless');if(o.length){g.locs[li].id=rnd(o);g.locs[li].sil=false;g.chg=(g.chg||0)+1}}
+const cst=(x,s)=>{s=s||x.s;let c=DEF[x.id].c+(x.cm||0);if(g&&g.locs){if(x.id==='colossus')c-=leads()[s];if(x.id==='saint')c-=((g.dsc||{})[s]||0)}return Math.max(0,c)};
 const protectedAt=(li,s)=>!g.locs[li].sil&&rv(li,s).some(y=>y.id==='hermit');
 const blockedOR=(li,x)=>!g.locs[li].sil&&['p','a'].some(s=>rv(li,s).some(y=>y.id==='fog'&&y!==x));
 const OR={
@@ -1536,7 +1588,7 @@ const OR={
  moth:(x,li)=>{const t=strongest(li,O(x.s));if(!t)return;const v=Math.min(6,pw(li,t)),c=pw(li,x);if(v>c)x.b+=v-c},
  heron:(x,li)=>{if(rv(li,x.s).length===1)x.b+=3},
  frog:(x,li)=>{const o=[0,1,2].filter(i=>i!==li&&g.locs[i].cards[x.s].length<cap(i));if(o.length)g.locs[rnd(o)].cards[x.s].push({k:g.uid++,id:'tad',s:x.s,b:0,rev:true,lv:x.lv})},
- owl:(x,li)=>{const t=strongest(li,O(x.s));if(t)buff(t,-3)},
+ owl:(x,li)=>{if(g.allRev)return;const n=[0,1,2].filter(i=>!(g.turn>i)).length;g.allRev=1;x.b+=n},
  bee:(x,li)=>{let n=0;rv(li,O(x.s)).forEach(y=>{if(y.id==='crab'||kept(y))return;buff(y,-1);n++});x.b+=n},
  golem:(x,li)=>{let t=null;['p','a'].forEach(sd=>{if(protectedAt(li,sd))return;rv(li,sd).forEach(y=>{if(y!==x&&(!t||pw(li,y)<pw(li,t)))t=y})});if(t)kill(t,li)},
  eagle:(x,li)=>{if(tot(li,O(x.s))>tot(li,x.s))x.b+=3},
@@ -1560,7 +1612,7 @@ const OR={
  caller:x=>{g.dbl=g.dbl||{p:0,a:0};g.dbl[x.s]=1},
  squid:(x,li)=>{const t=strongest(li,O(x.s));if(!t)return;const v=pw(li,t);if(v>0)buff(t,-(v-Math.floor(v/2)))},
  parrot:(x,li)=>{const q=g.queue.find(q=>q.s!==x.s&&q.li===li);const y=q&&g.locs[li].cards[q.s].find(c=>c.k===q.k);if(y&&g.hand[x.s].length<7)g.hand[x.s].push({k:g.uid++,id:y.id,s:x.s,b:0,rev:false,lv:x.lv})},
- otter:x=>{const h=g.hand[O(x.s)];if(h.length){h.splice(Math.floor(Math.random()*h.length),1);g.dsc=g.dsc||{p:0,a:0};g.dsc[O(x.s)]++}},
+ otter:x=>{const h=g.hand[O(x.s)];if(h.length)toss(O(x.s),rnd(h))},
  abyss:(x,li)=>{if(protectedAt(li,x.s))return;rv(li,x.s).filter(y=>y!==x).forEach(y=>{if(kill(y,li))x.b+=3})},
  wreckgull:x=>{const d=g.deck[O(x.s)];if(d.length&&g.hand[x.s].length<7){const y=d.pop();g.hand[x.s].push({k:g.uid++,id:y.id,s:x.s,b:y.b||0,rev:false,lv:x.lv})}},
  mirrorjelly:(x,li)=>{const t=rv(li,x.s).filter(y=>y!==x).reduce((m,y)=>!m||pw(li,y)>pw(li,m)?y:m,null);if(!t)return;
@@ -1581,6 +1633,31 @@ const OR={
  undertow:(x,li)=>{const o=rv(li,x.s).filter(y=>y!==x),h=g.hand[x.s];if(!o.length||h.length>=7)return;const t=rnd(o),A=g.locs[li].cards[x.s];A.splice(A.indexOf(t),1);h.push({k:g.uid++,id:t.id,s:x.s,b:3,rev:false,lv:t.lv});g.fxq.push('move')},
  twincrab:x=>{if(g.hand[x.s].length<7)g.hand[x.s].push({k:g.uid++,id:'twincrab',s:x.s,b:0,rev:false,lv:x.lv})},
  whalesong:(x,li)=>{g.lock=g.lock||{};g.lock[O(x.s)]={li,t:g.turn+1}},
+ witch:(x,li)=>newPlace(li),
+ bat:()=>{},
+ raven:x=>{const l=(g.lost||{})[x.s];if(l&&g.hand[x.s].length<7){g.hand[x.s].push({k:g.uid++,id:l.id,s:x.s,b:0,rev:false,lv:l.lv});g.lost[x.s]=null}},
+ countess:(x,li)=>{if(protectedAt(li,x.s))return;const t=rv(li,x.s).filter(y=>y!==x).reduce((m,y)=>!m||pw(li,y)<pw(li,m)?y:m,null);if(!t)return;const v=Math.max(0,pw(li,t));if(kill(t,li))x.b+=v},
+ merchant:x=>{const h=g.hand[x.s].filter(y=>cst(y)>0);if(h.length){const y=rnd(h);y.cm=(y.cm||0)-1}},
+ lsprite:x=>{x.b+=g.queue.filter(q=>q.s===x.s&&q.k!==x.k&&!q.mv).length},
+ stormcaller:x=>{x.b+=2*g.queue.filter(q=>q.s===x.s&&q.k!==x.k&&!q.mv).length},
+ rod:x=>{g.rod=g.rod||{};g.rod[x.s]=1},
+ thunderbird:x=>{if(!g.en[x.s])x.b+=3},
+ wsprite:(x,li)=>{const o=rv(li,x.s).filter(y=>y!==x);if(!o.length)return;const t=rnd(o),to=[0,1,2].filter(i=>i!==li&&g.locs[i].cards[x.s].length<cap(i)&&allowed(i,t.id));if(to.length){moveTo(t,li,rnd(to));g.fxq.push('move')}},
+ monkey:(x,li)=>{const t=strongest(li,O(x.s));if(!t)return;const o=[0,1,2].filter(i=>i!==li&&g.locs[i].cards[t.s].length<cap(i));if(o.length){moveTo(t,li,rnd(o));g.fxq.push('move')}},
+ djinn:x=>{const e=O(x.s),c=[];[0,1,2].forEach(i=>rv(i,e).forEach(y=>c.push([y,i])));const a=c.length?rnd(c):null;if(!a)return;const b2=c.filter(q=>q[1]!==a[1]);if(!b2.length)return;const b=rnd(b2),A=g.locs[a[1]].cards[e],B=g.locs[b[1]].cards[e];A[A.indexOf(a[0])]=b[0];B[B.indexOf(b[0])]=a[0];g.fxq.push('move')},
+ ivy:(x,li)=>{const A=g.locs[li].cards[x.s];while(A.length<cap(li))A.push({k:g.uid++,id:'vine',s:x.s,b:0,rev:true,lv:x.lv})},
+ hare:(x,li)=>{g.trap=g.trap||{p:{},a:{}};const e=O(x.s);g.trap[e][li]=(g.trap[e][li]||0)+2},
+ wolf:(x,li)=>{const t=strongest(li,O(x.s));if(t)t.fz=1},
+ apprentice:()=>{if(g.allRev||g.turn>2)return;newPlace(g.turn)},
+ hex:(x,li)=>{g.locs[li].id='meadow';g.locs[li].sil=false;g.chg=(g.chg||0)+1},
+ mirrorwitch:(x,li)=>{const j=rnd([0,1,2].filter(i=>i!==li));g.locs[j].id=g.locs[li].id;g.chg=(g.chg||0)+1},
+ portal:(x,li)=>{const j=rnd([0,1,2].filter(i=>i!==li)),a=g.locs[li].id;g.locs[li].id=g.locs[j].id;g.locs[j].id=a;g.chg=(g.chg||0)+2},
+ sage:(x,li)=>{g.locs[li].sil=true},
+ stargazer:x=>{const d=g.deck[x.s];if(!d.length)return;const y=d[d.length-1];y.b+=2;if(x.s===ME){const id=y.id;say(()=>(LI()?'Tu siguiente carta: ':'Your next card: ')+nm(id))}},
+ teller:x=>{const d=g.deck[x.s];if(!d.length||g.hand[x.s].length>=7)return;const t=d.slice(-3).reduce((m,y)=>!m||DEF[y.id].p+y.b>DEF[m.id].p+m.b?y:m,null);d.splice(d.indexOf(t),1);g.hand[x.s].push(t)},
+ eye:x=>{const h=g.hand[O(x.s)];x.b+=h.length;if(x.s===ME&&h.length){const l=h.map(y=>nm(y.id)).join(', ');say(()=>(LI()?'Mano rival: ':'Enemy hand: ')+l)}},
+ squire:x=>{const h=g.hand[x.s];if(h.length){const m=Math.min(...h.map(y=>DEF[y.id].c));toss(x.s,rnd(h.filter(y=>DEF[y.id].c===m)))}draw(x.s);draw(x.s)},
+ rogue:x=>{const h=g.hand[O(x.s)];if(!h.length)return;const m=Math.max(...h.map(y=>DEF[y.id].c));toss(O(x.s),rnd(h.filter(y=>DEF[y.id].c===m)))},
  clam:(x,li)=>{const q=ePlayed(li,x.s);if(!q.length)return;x.b+=2;const y=g.locs[li].cards[O(x.s)].find(c=>c.k===q[0].k);if(y)buff(y,-2)}
 };
 
@@ -1624,11 +1701,11 @@ function flushDraw(){if(g&&g.pdraw){g.pdraw=0;draw('p');draw('a')}}
 const keep=()=>{stable=JSON.parse(JSON.stringify(g))};
 function place(k,li,silent){if(g.pdraw&&!silent)return false;
   const x=g.hand[ME].find(y=>y.k===k);if(!x)return;
-  const L=g.locs[li],c=DEF[x.id].c;
+  const L=g.locs[li],c=cst(x,ME);
   if(L.cards[ME].length>=cap(li)){if(!silent){const p=L.id;say(()=>tr('noroom',{p:lnm(p)}))}return false}
   if(!allowed(li,x.id,ME)){if(!silent){const p=L.id,id=x.id;say(()=>tr('noplay',{c:nm(id),p:lnm(p)}))}return false}
   if(c>g.en[ME]){if(!silent){const e=g.en[ME],id=x.id;say(()=>tr('nocost',{c:nm(id),n:c,e}))}return false}
-  g.hand[ME].splice(g.hand[ME].indexOf(x),1);x.pend=true;L.cards[ME].push(x);g.queue.push({k,s:ME,li});g.en[ME]-=c;return true;
+  g.hand[ME].splice(g.hand[ME].indexOf(x),1);x.pend=true;L.cards[ME].push(x);g.queue.push({k,s:ME,li});g.en[ME]-=c;x.paid=c;return true;
 }
 function play(k,li){if(g?.pdraw)return;
   if(!g||g.phase!=='play'||waiting)return;
@@ -1640,13 +1717,13 @@ function play(k,li){if(g?.pdraw)return;
   render();
 }
 function unplay(k){
-  for(const L of g.locs){const x=L.cards[ME].find(y=>y.k===k&&y.pend);if(x){L.cards[ME].splice(L.cards[ME].indexOf(x),1);g.hand[ME].push(x);delete x.pend;g.en[ME]+=DEF[x.id].c;g.queue=g.queue.filter(q=>q.k!==k);const id=x.id;say(()=>tr('backc',{c:nm(id)}));return render()}}
+  for(const L of g.locs){const x=L.cards[ME].find(y=>y.k===k&&y.pend);if(x){L.cards[ME].splice(L.cards[ME].indexOf(x),1);g.hand[ME].push(x);delete x.pend;g.en[ME]+=x.paid??DEF[x.id].c;g.queue=g.queue.filter(q=>q.k!==k);const id=x.id;say(()=>tr('backc',{c:nm(id)}));return render()}}
 }
 function aiTurn(){
   let e=g.en.a;const add=[0,0,0];
   const h=g.hand.a.slice().sort((a,b)=>DEF[b.id].c-DEF[a.id].c+(Math.random()-.5)*1.6);
   for(const x of h){
-    const d=DEF[x.id];if(d.c>e)continue;let best=-1,bs=-1e9;
+    const d=DEF[x.id],xc=cst(x,'a');if(xc>e)continue;let best=-1,bs=-1e9;
     for(let li=0;li<3;li++){
       const L=g.locs[li];if(L.cards.a.length>=cap(li)||!allowed(li,x.id,'a'))continue;
       const diff=tot(li,'a')+add[li]-tot(li,'p');
@@ -1670,17 +1747,30 @@ function aiTurn(){
       if(x.id==='undertow')s+=rv(li,'a').length?1:-4;
       if(x.id==='golem'){const w=[...rv(li,'a'),...rv(li,'p')].sort((u,v)=>pw(li,u)-pw(li,v))[0];s+=!w?-3:w.s==='p'?3:-4}
       if(x.id==='echo')s+=g.turn>=maxT()-1?2:0;
+      if(['lsprite','stormcaller'].includes(x.id))s+=g.queue.filter(q=>q.s==='a').length*1.5;
+      if(x.id==='thunderbird')s+=e-xc===0?3:0;
+      if(x.id==='countess')s+=rv(li,'a').length?2:-4;
+      if(x.id==='raven')s+=(g.lost||{}).a?2:-3;
+      if(x.id==='ivy')s+=(cap(li)-L.cards.a.length-1)*1.2;
+      if(x.id==='elder')s+=rv(li,'a').filter(y=>pw(li,y)===1).length*1.5;
+      if(['gguard','wsprite','sage'].includes(x.id))s+=rv(li,'a').length?1:-1;
+      if(x.id==='coven')s+=(g.chg||0)*1.5;
+      if(x.id==='owl')s+=g.allRev?-1:2;
+      if(x.id==='dancer')s+=((g.dsc||{}).a||0)*1.5;
+      if(x.id==='squire')s+=g.hand.a.length>2?1:-2;
+      if(['merchant','stargazer','teller','eye','rogue','hare'].includes(x.id))s+=1;
       if(x.id==='whalesong')s+=L.cards.p.length<cap(li)?2:0;
       if(x.id==='petrel')s+=L.cards.p.length<cap(li)?1:-4;
       if(x.id==='pearl')s+=(maxT()-g.turn)*.5;
       if(x.id==='moonjelly')s+=rv(li,'a').some(y=>OR[y.id])?3:-4;
       if(x.id==='ghostship')s+=(g.dest||0)*2-2;
       if(['lurker','angler','clam','ray'].includes(x.id))s+=L.cards.p.length?2:-1;
-      if(['witch','drake','owl','bee','fox','whale','shark','squid','eel','parrot'].includes(x.id))s+=rv(li,'p').length*1.5;
+      if(['drake','bee','fox','whale','shark','squid','eel','parrot','monkey','wolf'].includes(x.id))s+=rv(li,'p').length*1.5;
       if(s>bs){bs=s;best=li}
     }
-    if(best>=0){g.hand.a.splice(g.hand.a.indexOf(x),1);x.pend=true;g.locs[best].cards.a.push(x);g.queue.push({k:x.k,s:'a',li:best});add[best]+=d.p;e-=d.c}
+    if(best>=0){g.hand.a.splice(g.hand.a.indexOf(x),1);x.pend=true;g.locs[best].cards.a.push(x);g.queue.push({k:x.k,s:'a',li:best});add[best]+=d.p;e-=xc}
   }
+  g.en.a=e;
 }
 function aiStakes(){
   if(g.turn<2)return false;
@@ -1715,6 +1805,8 @@ function reveal0(x,li){
   if(L==='shrine'&&g.turn===6)x.b+=3;
   if(L==='market'){g.bonus=g.bonus||{p:0,a:0};g.bonus[x.s]++}
   if(L==='forge'&&DEF[x.id].c<=3)x.b+=2;
+  if(g.rod?.[x.s]&&x.id!=='rod'){x.b+=2;g.rod[x.s]=0}
+  if(g.trap?.[x.s]?.[li]){buff(x,-g.trap[x.s][li]);g.trap[x.s][li]=0}
   if(g.dbl?.[x.s]&&x.id!=='caller'){x.b+=Math.max(0,pw(li,x));g.dbl[x.s]=0}
   if(g.dblAt&&g.dblAt[x.s]!=null&&x.id!=='anemone'){if(g.dblAt[x.s]===li)x.b+=Math.max(0,pw(li,x));g.dblAt[x.s]=null}
   g.played[x.s].push(x.id);
@@ -1730,9 +1822,9 @@ async function endTurn(){
 }
 function applyRemote(plays){
   for(const q of plays||[]){
-    if(q.mv){const li=q.li|0;for(let i=0;i<3;i++){const y=g.locs[i].cards.a.find(c=>c.k===q.k);if(y&&y.id==='_drag'&&y.rev&&!y.mv&&i!==li&&li>=0&&li<3&&g.locs[li].cards.a.length<cap(li)){moveTo(y,i,li);y.mv=1}}continue}
+    if(q.mv){const li=q.li|0;for(let i=0;i<3;i++){const y=g.locs[i].cards.a.find(c=>c.k===q.k);if(y&&y.id==='glider'&&y.rev&&!y.mv&&i!==li&&li>=0&&li<3&&g.locs[li].cards.a.length<cap(li)){moveTo(y,i,li);y.mv=1}}continue}
     const x=g.hand.a.find(y=>y.k===q.k),li=q.li|0;if(!x||li<0||li>2)continue;
-    const c=DEF[x.id].c,L=g.locs[li];if(c>g.en.a||L.cards.a.length>=cap(li)||!allowed(li,x.id,'a'))continue;
+    const c=cst(x,'a'),L=g.locs[li];if(c>g.en.a||L.cards.a.length>=cap(li)||!allowed(li,x.id,'a'))continue;
     g.hand.a.splice(g.hand.a.indexOf(x),1);x.pend=true;L.cards.a.push(x);g.queue.push({k:x.k,s:'a',li});g.en.a-=c;
   }
 }
@@ -1747,9 +1839,11 @@ async function resolve(){
     await seenWait(x,q.li);if(!g||g.phase==='over'){busy=false;return}
   }
   const fxA=fxState();
-  g.locs.forEach((L,li)=>{for(const s of['p','a'])rv(li,s).forEach(y=>{if(lid(li)==='thorn')buff(y,-1);if(lid(li)==='island')y.b++;if(y.id==='sprout')y.b++;if(y.id==='oak')rv(li,s).forEach(z=>z!==y&&buff(z,1));if(y.id==='bell')rv(li,O(s)).forEach(z=>buff(z,-1));if(y.id==='pearl'&&g.hand[s].length)rnd(g.hand[s]).b++;if(y.id==='echo')buff(y,-1);if(y.id==='ray'&&ePlayed(li,s).length)y.b+=2})});
+  g.locs.forEach((L,li)=>{for(const s of['p','a'])rv(li,s).forEach(y=>{if(lid(li)==='thorn')buff(y,-1);if(lid(li)==='island')y.b++;if(y.id==='sprout')y.b++;if(y.id==='oak')rv(li,s).forEach(z=>z!==y&&buff(z,1));if(y.id==='bell')rv(li,O(s)).forEach(z=>buff(z,-1));if(y.id==='pearl'&&g.hand[s].length)rnd(g.hand[s]).b++;if(y.id==='echo')buff(y,-1);if(y.id==='sphinx')y.b+=g.en[s]||0;if(y.id==='elder')rv(li,s).forEach(z=>z!==y&&pw(li,z)===1&&buff(z,1));if(y.id==='ray'&&ePlayed(li,s).length)y.b+=2})});
+  const hop=[];g.locs.forEach((L,li)=>['p','a'].forEach(sd=>rv(li,sd).forEach(y=>{if(y.id==='hawk'&&!y.mv&&tot(li,sd)<tot(li,O(sd)))hop.push([y,li])})));
+  for(const [y,li] of hop){const o=[0,1,2].filter(i=>i!==li&&g.locs[i].cards[y.s].length<cap(i));if(o.length){y.mv=1;moveTo(y,li,rnd(o))}}
   fxLog(null,null,fxA,fxState());
-  g.queue=[];g.cubes*=2**g.pend;g.pend=0;
+  g.queue=[];g.rod={};g.cubes*=2**g.pend;g.pend=0;
   if(g.tut&&g.turn===1){say(()=>tr('after1'),1)}
   render();sendState();
   await sleep(g.tut&&g.turn===1?1800:700);
@@ -1931,13 +2025,13 @@ function render(flash){snapPrev(1);
   $('#board').innerHTML=g.locs.map((L,li)=>{
     const hid=lid(li)==='hidden',D=hid?HIDLOC:LOC[L.id],tm=tot(li,ME),to=tot(li,OP),fl=!hid&&locSeen.get(g.gid+li)!==L.id,chg=fl&&locSeen.has(g.gid+li);if(!hid)locSeen.set(g.gid+li,L.id);
     const slotsH=(sd,arr)=>arr.map(cH).join('')+'<i class="slot"></i>'.repeat(Math.max(0,cap(li)-arr.length));
-    const ok=sx&&g.phase==='play'&&!waiting&&L.cards[ME].length<cap(li)&&DEF[sx.id].c<=g.en[ME]&&allowed(li,sx.id,ME);
+    const ok=sx&&g.phase==='play'&&!waiting&&L.cards[ME].length<cap(li)&&cst(sx,ME)<=g.en[ME]&&allowed(li,sx.id,ME);
     const cH=x=>{
       const fi=flash===x.k&&!RM;
       if(x.s!==ME&&!x.rev)return backH(x.k);
       const d=DEF[x.id],p=x.rev?pw(li,x):d.p+x.b;
       // your own cards stay closed (face down) until they are revealed, then flip open
-      return cardH(x.id,{lv:x.lv,k:x.k,pow:p,pc:p>d.p?'up':p<d.p?'dn':'',fd:x.pend?'mine':fi?(x.s===ME?'mine':'theirs'):'',cls:`${x.s!==ME?'op':''} ${x.pend?'pend':''} ${x.id==='_drag'&&x.rev&&!x.mv&&x.s===ME&&g.phase==='play'&&!waiting?'canmv':''} ${fi?'flipin':flash===x.k?'pop':''}`});
+      return cardH(x.id,{lv:x.lv,k:x.k,pow:p,pc:p>d.p?'up':p<d.p?'dn':'',fd:x.pend?'mine':fi?(x.s===ME?'mine':'theirs'):'',cls:`${x.s!==ME?'op':''} ${x.pend?'pend':''} ${x.id==='glider'&&x.rev&&!x.mv&&x.s===ME&&g.phase==='play'&&!waiting?'canmv':''} ${fi?'flipin':flash===x.k?'pop':''}`});
     };
     const tl=g.phase==='over'&&g.tally>li?` tly ${tm===to?'tie':''} ${g.tally===li+1&&!g.tallyDone?'tnow':''}`:'';
     return `<div class="col ${ok?'ok':''}${tl}" data-li="${li}" role="button" tabindex="0" aria-label="${lnm(L.id)}: ${tm} – ${to}">
@@ -1949,7 +2043,7 @@ function render(flash){snapPrev(1);
       <div class="slots">${slotsH(ME,L.cards[ME])}</div></div>`;
   }).join('');
   snapPrev();
-  $('#hand').innerHTML=`<div id="deckp" aria-label="${tr('deckleft',{n:g.deck[ME].length})}"><i></i><i></i><i></i><b>${g.deck[ME].length}</b></div>`+g.hand[ME].map(x=>`<button type="button" class="hc ${sel===x.k?'sel':''} ${DEF[x.id].c>g.en[ME]?'no':''}" data-k="${x.k}" aria-label="${nm(x.id)}, ${DEF[x.id].c} / ${DEF[x.id].p}">${cardH(x.id,{lv:x.lv,pow:DEF[x.id].p+x.b,pc:x.b>0?'up':x.b<0?'dn':''})}</button>`).join('');
+  $('#hand').innerHTML=`<div id="deckp" aria-label="${tr('deckleft',{n:g.deck[ME].length})}"><i></i><i></i><i></i><b>${g.deck[ME].length}</b></div>`+g.hand[ME].map(x=>`<button type="button" class="hc ${sel===x.k?'sel':''} ${cst(x,ME)>g.en[ME]?'no':''}" data-k="${x.k}" aria-label="${nm(x.id)}, ${cst(x,ME)} / ${DEF[x.id].p}">${cardH(x.id,{lv:x.lv,cost:cst(x,ME),pow:DEF[x.id].p+x.b,pc:x.b>0?'up':x.b<0?'dn':''})}</button>`).join('');
   $('#energy b').textContent=g.en[ME];seeResUI();
   const end=$('#end');end.disabled=g.phase!=='play'||waiting||!!g.pdraw;$('#hand').classList.toggle('drawing',!!g.pdraw);timerUI();
   $('#retreat').disabled=g.phase!=='play'||busy;
@@ -1969,7 +2063,7 @@ const findMine=k=>{for(let li=0;li<3;li++){const x=g.locs[li].cards[ME].find(y=>
 function canPut(li,x,from){
   const L=g.locs[li],extra=from!=null?DEF[x.id].c:0;
   if(from===li)return false;
-  return L.cards[ME].length<cap(li)&&DEF[x.id].c<=g.en[ME]+extra&&allowed(li,x.id,ME);
+  return L.cards[ME].length<cap(li)&&cst(x,ME)<=g.en[ME]+extra&&allowed(li,x.id,ME);
 }
 function movePending(k,li){const f=findMine(k);if(!f||!f.x.pend)return;unplay(k);play(k,li)}
 // full-screen card
@@ -1980,11 +2074,11 @@ function zoom(x,li,src){view(x.id);if(src!=='hand')zList=null;
   let acts='';
   if(src==='pend'&&live)acts=`<button class="btn alt" type="button" id="ztake">${tr('takeback')}</button>`;
   const ns=src==='new';$('#zoom').classList.toggle('ns',ns);
-  $('#zb').innerHTML=`${ns?`<p class="nsb">${tr('neverseen')}</p>`:''}<div class="zc">${cardH(x.id,{lv:x.lv,pow:p,pc:p>d.p?'up':p<d.p?'dn':'',name:1,cls:x.s!==ME?'op':''})}</div><p class="ztx">${tx(x.id)}</p>
+  $('#zb').innerHTML=`${ns?`<p class="nsb">${tr('neverseen')}</p>`:''}<div class="zc">${cardH(x.id,{lv:x.lv,pow:p,pc:p>d.p?'up':p<d.p?'dn':'',name:1,cls:x.s!==ME?'op':''})}</div><p class="zth">${thH(x.id)}</p><p class="ztx">${tx(x.id)}</p>
    ${ns?`<p class="nsw">${tr(x.s===ME?'yourcard':'theircard')}</p>`:''}
 
    ${src&&src.startsWith('info:')?`<p class="zh zi">${src.slice(5)}</p>`:''}
-   ${src==='hand'&&live?`<p class="zh">${tr(d.c>g.en[ME]?'noen2':'dragtip')}</p>`:''}
+   ${src==='hand'&&live?`<p class="zh">${tr(cst(x,ME)>g.en[ME]?'noen2':'dragtip')}</p>`:''}
    <div class="zacts">${acts}<button class="btn alt" type="button" id="zx">${tr('close')}</button></div>${zList?navH(zIdx,zList.length):''}`;
   $('#zoom').dataset.k=x.k;$('#zoom').classList.add('on');tiltOn($('#zb .zc .card'));
   $('#zx').focus();
@@ -2057,7 +2151,7 @@ $('#board').addEventListener('click',e=>{
 // dragging: from the hand, or a card you placed this turn
 const canMove=(li,from)=>li!==from&&g.locs[li].cards[ME].length<cap(li);
 function moveRay(k,li){
-  const f=findMine(k);if(!f||f.x.pend||f.x.mv||f.x.id!=='_drag'||!canMove(li,f.li))return render();
+  const f=findMine(k);if(!f||f.x.pend||f.x.mv||f.x.id!=='glider'||!canMove(li,f.li))return render();
   moveTo(f.x,f.li,li);f.x.mv=1;if(mode==='online'&&ME==='a')g.queue.push({k,s:ME,li,mv:1});
   fx('place');const id=f.x.id;say(()=>tr('moved',{c:nm(id)}));render();sendState();
 }
@@ -2065,7 +2159,7 @@ function moveRay(k,li){
 function targets(x,li){
   const s=ME,o=O(ME),id=x.id,own=i=>g.locs[i].cards[s].filter(y=>y!==x&&(y.rev||y.pend)),en=i=>rv(i,o);
   const str=i=>{const t=strongest(i,o);return t?[t]:[]},weak=i=>{const t=en(i).reduce((m,y)=>!m||pw(i,y)<pw(i,m)?y:m,null);return t?[t]:[]};
-  const hasAlways=y=>['knight','tortoise','crab','witch','hermit','fog','starfish','captain','ghostship'].includes(y.id);
+  const hasAlways=y=>['knight','tortoise','crab','hermit','fog','starfish','captain','ghostship','bat','gguard','coven','dancer'].includes(y.id);
   const r={a:[],e:[]};
   switch(id){
     case'knight':case'oak':case'troll':case'lion':case'kraken':case'hermit':case'drum':r.a=own(li);break;
@@ -2085,9 +2179,13 @@ function targets(x,li){
     case'golem':{let t=null,ti=null;['p','a'].forEach(sd=>{if(protectedAt(li,sd))return;(sd===s?own(li):en(li)).forEach(y=>{const v=y.rev?pw(li,y):DEF[y.id].p+y.b;if(!t||v<ti){t=y;ti=v}})});if(t)(t.s===s?r.a:r.e).push(t);break}
     case'seer':r.a=[0,1,2].flatMap(own);break;
     case'phoenix':{let w=null,wp=1e9;[0,1,2].forEach(i=>own(i).forEach(y=>{const p=y.rev?pw(i,y):DEF[y.id].p+y.b;if(p<wp){wp=p;w=y}}));if(w)r.a=[w];break}
-    case'owl':case'squid':r.e=str(li);break;
+    case'squid':case'monkey':case'wolf':r.e=str(li);break;
+    case'gguard':case'wsprite':r.a=own(li);break;
+    case'elder':r.a=own(li).filter(y=>(y.rev?pw(li,y):DEF[y.id].p+y.b)===1);break;
+    case'countess':{const t=own(li).reduce((m,y)=>!m||pw(li,y)<pw(li,m)?y:m,null);r.a=t?[t]:[];break}
+    case'sage':r.a=own(li).filter(hasAlways);r.e=en(li).filter(hasAlways);break;
     case'shark':r.e=protectedAt(li,o)?[]:weak(li);break;
-    case'witch':case'drake':r.e=en(li);break;
+    case'drake':r.e=en(li);break;
     case'petrel':{let t=null,tp=1e9;[0,1,2].forEach(i=>{if(i!==li)en(i).forEach(y=>{const v=pw(i,y);if(v<tp){tp=v;t=y}})});r.e=t?[t]:[];break}
     case'whale':r.a=own(li);r.e=en(li);break;
   }
@@ -2215,16 +2313,19 @@ $('#hn').addEventListener('click',()=>{hi=(hi+1)%4;howUI()});
 const collOrder=()=>[...IDS.filter(canUp),...IDS.filter(id=>!canUp(id)&&!locked(id)),...IDS.filter(locked)];
 const rwShort=r=>r.type==='card'?tr('newcard'):r.type==='avatar'?tr('rw_avatar'):tr('coinsg',{n:r.n});
 // ---------- deck builder: 12 fixed deck spots on top, a scrolling, filterable list below ----------
-let cf={st:'all',cost:0,ab:'all',so:'cost'};
+let cf={st:'all',cost:0,ab:'all',so:'cost',th:'all'};
 const AB={play:t=>t.includes('play'),always:t=>t.includes('always'),end:t=>t.includes('end'),destroy:t=>t.includes('destroy'),move:t=>t.some(x=>x==='move'||x==='jump'),energy:t=>t.includes('energy'),
   cards:t=>t.some(x=>['draw','hand','ehand','discard','deck','edeck','spawn','copy'].includes(x)),boost:t=>t.some(x=>/^\+/.test(x)),weaken:t=>t.some(x=>/^[−-]\d/.test(x)),none:t=>!t.length};
 const SO={cost:(a,b)=>DEF[a].c-DEF[b].c||DEF[a].p-DEF[b].p,costd:(a,b)=>DEF[b].c-DEF[a].c||DEF[b].p-DEF[a].p,pow:(a,b)=>DEF[b].p-DEF[a].p||DEF[a].c-DEF[b].c,
   name:(a,b)=>nm(a).localeCompare(nm(b)),lv:(a,b)=>save.cards[b].lv-save.cards[a].lv||DEF[a].c-DEF[b].c,up:(a,b)=>canUp(b)-canUp(a)||DEF[a].c-DEF[b].c};
 const LOCKI='<svg class="lk" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#ffc233" stroke="#05060c" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#ffc233" stroke-width="3" fill="none"/><circle cx="12" cy="16" r="2" fill="#05060c"/></svg>';
+const thOk=id=>cf.th==='all'||THC[id]===cf.th||(cf.th==='tide'&&THM[THC[id]]?.[3]);
+const thLbl=k=>k==='all'?(LI()?'Todos':'All'):k==='tide'?(LI()?'🌊 Marea (todo)':'🌊 Tide (all)'):`${THM[k][3]?'🌊':''}${THM[k][0]} ${thName(k)}`;
 function collList(){
   return IDS.filter(id=>{const t=G[id]||[],inD=save.deck.includes(id),lk=locked(id);
     if(cf.st==='in'&&!inD||cf.st==='out'&&(inD||lk)||cf.st==='up'&&!canUp(id)||cf.st==='lock'&&!lk)return false;
     if(cf.cost&&(cf.cost===6?DEF[id].c<6:DEF[id].c!==cf.cost))return false;
+    if(!thOk(id))return false;
     return cf.ab==='all'||AB[cf.ab](t)})
    .sort((a,b)=>(locked(a)-locked(b))||SO[cf.so](a,b)||nm(a).localeCompare(nm(b)));
 }
@@ -2238,17 +2339,19 @@ function collUI(){
   $('#dks').innerHTML=Array.from({length:12},(_,i)=>{const id=d[i];return id?`<button type="button" class="dks" data-id="${id}" aria-label="${nm(id)}"><div class="gcw">${cardH(id,{lv:save.cards[id].lv})}<span class="qa rm" data-qa="rm">×</span></div></button>`:`<span class="dks empty"><i>+</i></span>`}).join('');
   $('#dkline').innerHTML=tr('dkcount',{n});$('#dkw').classList.toggle('short',n!==12);$('#dkhint').textContent=n<12?tr('dkadd',{n:12-n}):'';
   const fs=$('#fst'),sl=fs.scrollLeft,r=readyCount();
-  const dirty=cf.st!=='all'||cf.cost||cf.ab!=='all';
+  const dirty=cf.st!=='all'||cf.cost||cf.ab!=='all'||cf.th!=='all';
   fs.innerHTML=(dirty?`<button type="button" data-reset="1" class="rst">✕ ${tr('f_reset')}</button>`:'')+[['all','f_all'],['out','f_out'],['in','f_in'],['up','f_up'],['lock','f_lock']].map(([k,t])=>`<button type="button" data-st="${k}" class="${cf.st===k?'on':''}">${tr(t)}${k==='up'&&r?`<em>${r}</em>`:''}</button>`).join('')
     +'<i class="sep"></i>'+[0,1,2,3,4,5,6].map(c=>`<button type="button" data-cost="${c}" class="cst ${cf.cost===c?'on':''}">${c===0?tr('f_anyc'):c===6?'6+':c}</button>`).join('');
   fs.scrollLeft=sl;
   $('#fab').innerHTML=`<span>${tr('f_ab')}</span><b>${abIco(cf.ab)}${tr('ab_'+cf.ab)}</b>`;$('#fab').classList.toggle('on',cf.ab!=='all');
   $('#fso').innerHTML=`<span>${tr('f_sort')}</span><b>${tr('so_'+cf.so)}</b>`;
+  $('#fth').innerHTML=`<span>${LI()?'Tema':'Theme'}</span><b>${thLbl(cf.th)}</b>`;$('#fth').classList.toggle('on',cf.th!=='all');
   const el=$('#cgrid'),st=el.scrollTop,ids=collList();
-  el.innerHTML=ids.length?ids.map(giH).join(''):`<p class="none">${tr('nomatch')}</p>`;el.scrollTop=st;
+  const soon=ARTONLY?ALLIDS.filter(i=>!ART[i]&&thOk(i)):[];
+  el.innerHTML=(ids.length?ids.map(giH).join(''):`<p class="none">${tr('nomatch')}</p>`)+(soon.length?`<div class="soon"><h3>${LI()?'Próximamente · falta el arte':'Coming soon · art needed'} (${soon.length})</h3>${soon.map(i=>`<div class="sr"><span class="sc">${DEF[i].c}</span><b>${nm(i)}</b><span class="sp2">${DEF[i].p}</span>${thH(i)}<p>${tx(i)}</p></div>`).join('')}</div>`:'');el.scrollTop=st;
 }
 let ctT=0;function ctoast(t,bad){const e=$('#ctoast');e.textContent=t;e.className='on'+(bad?' bad':'');clearTimeout(ctT);ctT=setTimeout(()=>e.className='',2000);if(bad)fx('err')}
-$('#fst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.reset)cf={st:'all',cost:0,ab:'all',so:cf.so};else if(b.dataset.st)cf.st=b.dataset.st;else cf.cost=+b.dataset.cost;$('#cgrid').scrollTop=0;collUI()});
+$('#fst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.reset)cf={st:'all',cost:0,ab:'all',so:cf.so,th:'all'};else if(b.dataset.st)cf.st=b.dataset.st;else cf.cost=+b.dataset.cost;$('#cgrid').scrollTop=0;collUI()});
 // the same icons as on the cards, so the filter list teaches the icons
 const AB_ICON={play:'play',always:'always',end:'end',destroy:'destroy',move:'move',energy:'energy',cards:'hand',boost:null,weaken:null};
 const abIco=k=>{if(k==='boost')return `<i class="abi num up">+</i>`;if(k==='weaken')return `<i class="abi num dn">−</i>`;const t=AB_ICON[k];if(!t)return '';const [w,svg]=GT[t];return `<svg class="abi" viewBox="0 0 ${w} 20">${svg}</svg>`};
@@ -2259,6 +2362,7 @@ function pick(title,opts,cur,ico,cb){
   el.onclick=e=>{const b=e.target.closest('#pickl button');if(b){cb(b.dataset.k);el.classList.remove('on');fx('tap');return}if(!e.target.closest('.shb'))el.classList.remove('on')};
 }
 $('#fab').addEventListener('click',()=>pick(tr('f_ab'),['all','play','always','end','destroy','move','energy','cards','boost','weaken','none'].map(k=>[k,tr('ab_'+k)]),cf.ab,abIco,k=>{cf.ab=k;$('#cgrid').scrollTop=0;collUI()}));
+$('#fth').addEventListener('click',()=>pick(LI()?'Tema':'Theme',['all','tide',...Object.keys(THM)].map(k=>[k,thLbl(k)]),cf.th,null,k=>{cf.th=k;$('#cgrid').scrollTop=0;collUI()}));
 $('#fso').addEventListener('click',()=>pick(tr('f_sort'),['cost','costd','pow','name','lv','up'].map(k=>[k,tr('so_'+k)]),cf.so,null,k=>{cf.so=k;$('#cgrid').scrollTop=0;collUI()}));
 addEventListener('resize',()=>{if(cur==='coll')collUI()});
 // add, remove or swap a card, with a little pop on the deck spot
