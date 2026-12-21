@@ -999,6 +999,8 @@ html,body{overflow-x:hidden;max-width:100%}
 #fsh .fsel{grid-template-columns:1fr 1fr}
 #fdone{align-self:center;min-width:180px}
 .pack .pks{-webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat}
+html.wk .sh{display:none!important}
+@supports (-webkit-touch-callout:none){.sh{display:none!important}}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -1132,6 +1134,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <button class="btn" id="seeres" type="button" hidden></button>
 <div id="gr" role="dialog" aria-modal="true"><div class="grh"><p class="rwt" id="grs"></p><h2>Rewards</h2></div><div class="grg" id="grg"></div><button class="btn grc" id="grc" type="button">Claim</button></div>
 
+<script>(()=>{const u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)||(/AppleWebKit/.test(u)&&!/Chrome|Chromium|CriOS|Android|Edg/.test(u)))document.documentElement.classList.add('wk')})()</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
