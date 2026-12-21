@@ -2406,19 +2406,23 @@ $('#hn').addEventListener('click',()=>{hi=(hi+1)%4;howUI()});
 const collOrder=()=>[...IDS.filter(canUp),...IDS.filter(id=>!canUp(id)&&!locked(id)),...IDS.filter(locked)];
 const rwShort=r=>r.type==='card'?tr('newcard'):r.type==='avatar'?tr('rw_avatar'):tr('coinsg',{n:r.n});
 // ---------- deck builder: 12 fixed deck spots on top, a scrolling, filterable list below ----------
-let cf={st:'all',cost:0,ab:'all',so:'cost',th:'all'};
+let cf={st:'all',cost:0,ab:'all',so:'cost',th:'all',ef:'all'};
 const AB={play:t=>t.includes('play'),always:t=>t.includes('always'),end:t=>t.includes('end'),destroy:t=>t.includes('destroy'),move:t=>t.some(x=>x==='move'||x==='jump'),energy:t=>t.includes('energy'),
   cards:t=>t.some(x=>['draw','hand','ehand','discard','deck','edeck','spawn','copy'].includes(x)),boost:t=>t.some(x=>/^\+/.test(x)),weaken:t=>t.some(x=>/^[−-]\d/.test(x)),none:t=>!t.length};
 const SO={cost:(a,b)=>DEF[a].c-DEF[b].c||DEF[a].p-DEF[b].p,costd:(a,b)=>DEF[b].c-DEF[a].c||DEF[b].p-DEF[a].p,pow:(a,b)=>DEF[b].p-DEF[a].p||DEF[a].c-DEF[b].c,
   name:(a,b)=>nm(a).localeCompare(nm(b)),lv:(a,b)=>save.cards[b].lv-save.cards[a].lv||DEF[a].c-DEF[b].c,up:(a,b)=>canUp(b)-canUp(a)||DEF[a].c-DEF[b].c};
 const LOCKI='<img class="lk" src="art/ui/icon-lock.webp" alt="">';
+const EFX=(k)=>id=>THC[id]===k,EFT=f=>id=>f(G[id]||[]);
+const EF={destroy:['🩸',id=>EFX('blood')(id)||EFT(AB.destroy)(id),'ab_destroy'],energy:['☀️',id=>EFX('sun')(id)||EFT(AB.energy)(id),'ab_energy'],combo:['⚡',EFX('bolt'),'bolt'],move:['🌪️',id=>EFX('wind')(id)||EFT(AB.move)(id),'ab_move'],grow:['🌿',id=>EFX('wild')(id)||EFT(AB.boost)(id),'wild'],weaken:['➖',EFT(AB.weaken),'ab_weaken'],protect:['❄️',EFX('frost'),'frost'],change:['🔮',EFX('magic'),'magic'],foresee:['👁️',EFX('sight'),'sight'],discard:['⚔️',id=>EFX('blade')(id)||(G[id]||[]).includes('discard'),'blade'],cards:['🃏',EFT(AB.cards),'ab_cards'],none:['○',EFT(AB.none),'ab_none']};
+const efLbl=k=>k==='all'?tr('ab_all'):k==='cards'?'🃏 '+(LI()?'Robar cartas':'Draw cards'):EF[k][0]+' '+(EF[k][2].startsWith('ab_')?tr(EF[k][2]):thName(EF[k][2]));
+const efOk=id=>cf.ef==='all'||EF[cf.ef][1](id);
 const thOk=id=>cf.th==='all'||THC[id]===cf.th||(cf.th==='tide'&&THM[THC[id]]?.[3]);
 const thLbl=k=>k==='all'?(LI()?'Todos':'All'):k==='tide'?(LI()?'🌊 Marea (todo)':'🌊 Tide (all)'):`${THM[k][3]?'🌊':''}${THM[k][0]} ${thName(k)}`;
 function collList(){
   return IDS.filter(id=>{const t=G[id]||[],inD=save.deck.includes(id),lk=locked(id);if(lk)return false;
     if(cf.st==='in'&&!inD||cf.st==='out'&&(inD||lk)||cf.st==='up'&&!canUp(id)||cf.st==='lock'&&!lk)return false;
     if(cf.cost&&(cf.cost===6?DEF[id].c<6:DEF[id].c!==cf.cost))return false;
-    if(!thOk(id))return false;
+    if(!thOk(id)||!efOk(id))return false;
     return cf.ab==='all'||AB[cf.ab](t)})
    .sort((a,b)=>(locked(a)-locked(b))||SO[cf.so](a,b)||nm(a).localeCompare(nm(b)));
 }
@@ -2432,26 +2436,27 @@ function collUI(){
   $('#dks').innerHTML=Array.from({length:12},(_,i)=>{const id=d[i];return id?`<button type="button" class="dks" data-id="${id}" aria-label="${nm(id)}"><div class="gcw">${cardH(id,{lv:save.cards[id].lv})}<span class="qa rm" data-qa="rm">×</span></div></button>`:`<span class="dks empty"><i>+</i></span>`}).join('');
   $('#dkline').innerHTML=tr('dkcount',{n});$('#dkw').classList.toggle('short',n!==12);$('#dkhint').textContent=n<12?tr('dkadd',{n:12-n}):'';
   const fs=$('#fst'),sl=fs.scrollLeft,r=readyCount();
-  const dirty=cf.st!=='all'||cf.cost||cf.ab!=='all'||cf.th!=='all';
+  const dirty=cf.st!=='all'||cf.cost||cf.ab!=='all'||cf.th!=='all'||cf.ef!=='all';
   const sec=(t,h)=>`<div class="fsec"><h4>${t}</h4><div class="fchips">${h}</div></div>`,ch=(a,on,l)=>`<button type="button" ${a} class="${on?'on':''}">${l}</button>`;
   fs.innerHTML=sec(LI()?'Mostrar':'Show',[['all','f_all'],['out','f_out'],['in','f_in']].map(([k,t])=>ch(`data-st="${k}"`,cf.st===k,tr(t))).join(''))
     +sec(LI()?'Coste':'Cost',[0,1,2,3,4,5,6].map(c=>ch(`data-cost="${c}"`,cf.cost===c,c===0?tr('f_anyc'):c===6?'6+':c)).join(''))
-    +sec(tr('f_ab'),['all','play','always','end','destroy','move','energy','cards','boost','weaken','none'].map(k=>ch(`data-ab="${k}"`,cf.ab===k,abIco(k)+tr('ab_'+k))).join(''))
-    +sec(LI()?'Tema':'Theme',['all','tide',...Object.keys(THM)].map(k=>ch(`data-th="${k}"`,cf.th===k,thLbl(k))).join(''));
+    +sec(LI()?'Cuándo':'When',['all','play','always','end'].map(k=>ch(`data-ab="${k}"`,cf.ab===k,abIco(k)+tr('ab_'+k))).join(''))
+    +sec(LI()?'Efecto':'Effect',['all',...Object.keys(EF)].map(k=>ch(`data-ef="${k}"`,cf.ef===k,efLbl(k))).join(''))
+    +sec(LI()?'Familia de marea':'Tide family',['all','tide',...Object.keys(THM).filter(k=>THM[k][3])].map(k=>ch(`data-th="${k}"`,cf.th===k,k==='all'?tr('ab_all'):k==='tide'?(LI()?'🌊 Toda la marea':'🌊 Any tide'):THM[k][0]+' '+THM[k][LI()?2:1])).join(''));
   $('#frst').textContent=LI()?'Restablecer':'Reset';$('#frst').hidden=!dirty;
   fs.scrollLeft=sl;
   $('#fab').innerHTML=`<span>${tr('f_ab')}</span><b>${abIco(cf.ab)}${tr('ab_'+cf.ab)}</b>`;$('#fab').classList.toggle('on',cf.ab!=='all');
   $('#fso').innerHTML=`⇅ ${tr('f_sort')}${cf.so==='up'&&r?`<em>${r}</em>`:''}`;
-  {const nf=(cf.st!=='all')+(!!cf.cost)+(cf.ab!=='all')+(cf.th!=='all');$('#ffb').innerHTML=`⚲ ${LI()?'Filtrar':'Filter'}${nf?`<em>${nf}</em>`:''}`;$('#ffb').classList.toggle('on',!!nf)}
+  {const nf=(cf.st!=='all')+(!!cf.cost)+(cf.ab!=='all')+(cf.th!=='all')+(cf.ef!=='all');$('#ffb').innerHTML=`⚲ ${LI()?'Filtrar':'Filter'}${nf?`<em>${nf}</em>`:''}`;$('#ffb').classList.toggle('on',!!nf)}
   $('#fsht').textContent=LI()?'Filtrar':'Filter';$('#fdone').textContent=LI()?'Listo':'Done';
   $('#fth').innerHTML=`<span>${LI()?'Tema':'Theme'}</span><b>${thLbl(cf.th)}</b>`;$('#fth').classList.toggle('on',cf.th!=='all');
   const el=$('#cgrid'),st=el.scrollTop,ids=collList();
-  const soon=ARTONLY?ALLIDS.filter(i=>!ART[i]&&thOk(i)):[];
+  const soon=ARTONLY?ALLIDS.filter(i=>!ART[i]&&thOk(i)&&efOk(i)):[];
   el.innerHTML=(ids.length?ids.map(giH).join(''):`<p class="none">${tr('nomatch')}</p>`)+(soon.length?`<div class="soon"><h3>${LI()?'Próximamente · falta el arte':'Coming soon · art needed'} (${soon.length})</h3>${soon.map(i=>`<div class="sr"><span class="sc">${DEF[i].c}</span><b>${nm(i)}</b><span class="sp2">${DEF[i].p}</span>${thH(i)}<p>${tx(i)}</p></div>`).join('')}</div>`:'');el.scrollTop=st;
 }
 let ctT=0;function ctoast(t,bad){const e=$('#ctoast');e.textContent=t;e.className='on'+(bad?' bad':'');clearTimeout(ctT);ctT=setTimeout(()=>e.className='',2000);if(bad)fx('err')}
-$('#frst').addEventListener('click',()=>{cf={st:'all',cost:0,ab:'all',so:cf.so,th:'all'};fx('tap');$('#cgrid').scrollTop=0;collUI()});
-$('#fst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fx('tap');const d=b.dataset;if(d.st)cf.st=d.st;else if(d.ab)cf.ab=d.ab;else if(d.th)cf.th=d.th;else if(d.cost!=null)cf.cost=+d.cost;$('#cgrid').scrollTop=0;collUI()});
+$('#frst').addEventListener('click',()=>{cf={st:'all',cost:0,ab:'all',so:cf.so,th:'all',ef:'all'};fx('tap');$('#cgrid').scrollTop=0;collUI()});
+$('#fst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fx('tap');const d=b.dataset;if(d.st)cf.st=d.st;else if(d.ab)cf.ab=d.ab;else if(d.th)cf.th=d.th;else if(d.ef)cf.ef=d.ef;else if(d.cost!=null)cf.cost=+d.cost;$('#cgrid').scrollTop=0;collUI()});
 // the same icons as on the cards, so the filter list teaches the icons
 const AB_ICON={play:'play',always:'always',end:'end',destroy:'destroy',move:'move',energy:'energy',cards:'hand',boost:null,weaken:null};
 const abIco=k=>{if(k==='boost')return `<i class="abi num up">+</i>`;if(k==='weaken')return `<i class="abi num dn">−</i>`;const t=AB_ICON[k];if(!t)return '';const [w,svg]=GT[t];return `<svg class="abi" viewBox="0 0 ${w} 20">${svg}</svg>`};
