@@ -31,7 +31,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 header .l{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 header .r{display:flex;justify-content:flex-end}
 #turn{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
-#turn.lt{color:#ffc233}
+#turn,#turn.lt{display:none}
 #cube{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;line-height:1.1}
 #cube .cx{width:54px;height:60px;clip-path:var(--hex);background:#dffaff;display:grid;place-items:center}
 #cube .cx b{width:47px;height:53px;clip-path:var(--hex);background:linear-gradient(160deg,#bff4ff,#2fb0d0 60%,#147a90);display:grid;place-items:center;font:400 32px/1 'Bebas Neue',sans-serif;color:#06272c}
@@ -3110,7 +3110,7 @@ function timerUI(){
   const end=$('#end');if(!end||!g)return;
   const label=tr(g.turn>=maxT()?'endlast':'end'),live=timerOn&&g.phase==='play'&&!waiting&&!busy;
   const left=Math.max(0,turnEnds-Date.now()),sec=Math.ceil(left/1000);
-  end.innerHTML=label+(live?`<small>${sec}s</small>`:'');
+  const tn=tr('turnS',{n:Math.min(g.turn,maxT()),m:maxT()});end.innerHTML=label+`<small>${tn}${live?` · ${sec}s`:''}</small>`;
   end.style.setProperty('--t',live?left/TURN_MS:0);
   end.classList.toggle('hurry',live&&sec<=10);
   if(live&&sec<=10&&sec!==tickSec&&!cur){tickSec=sec;fx('tick')}
