@@ -1013,6 +1013,7 @@ html.wk .sh{display:none!important}
 .fchips button.on{background:#33e1ff;border-color:#33e1ff;color:#03222c}
 .fchips button .abi{height:16px;width:auto}
 .fchips button i.abi.num{font-style:normal;font-size:20px}
+.thi{display:none!important}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -2167,7 +2168,7 @@ function zoom(x,li,src){view(x.id);if(src!=='hand')zList=null;
   let acts='';
   if(src==='pend'&&live)acts=`<button class="btn alt" type="button" id="ztake">${tr('takeback')}</button>`;
   const ns=src==='new';$('#zoom').classList.toggle('ns',ns);
-  $('#zb').innerHTML=`${ns?`<p class="nsb">${tr('neverseen')}</p>`:''}<div class="zc">${cardH(x.id,{lv:x.lv,pow:p,pc:p>d.p?'up':p<d.p?'dn':'',name:1,cls:x.s!==ME?'op':''})}</div><p class="zth">${thH(x.id)}</p><p class="ztx">${tx(x.id)}</p>
+  $('#zb').innerHTML=`${ns?`<p class="nsb">${tr('neverseen')}</p>`:''}<div class="zc">${cardH(x.id,{lv:x.lv,pow:p,pc:p>d.p?'up':p<d.p?'dn':'',name:1,cls:x.s!==ME?'op':''})}</div><p class="ztx">${tx(x.id)}</p>
    ${ns?`<p class="nsw">${tr(x.s===ME?'yourcard':'theircard')}</p>`:''}
 
    ${src&&src.startsWith('info:')?`<p class="zh zi">${src.slice(5)}</p>`:''}
