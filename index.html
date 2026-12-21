@@ -2441,8 +2441,7 @@ function collUI(){
   fs.innerHTML=sec(LI()?'Mostrar':'Show',[['all','f_all'],['out','f_out'],['in','f_in']].map(([k,t])=>ch(`data-st="${k}"`,cf.st===k,tr(t))).join(''))
     +sec(LI()?'Coste':'Cost',[0,1,2,3,4,5,6].map(c=>ch(`data-cost="${c}"`,cf.cost===c,c===0?tr('f_anyc'):c===6?'6+':c)).join(''))
     +sec(LI()?'Cuándo':'When',['all','play','always','end'].map(k=>ch(`data-ab="${k}"`,cf.ab===k,abIco(k)+tr('ab_'+k))).join(''))
-    +sec(LI()?'Efecto':'Effect',['all',...Object.keys(EF)].map(k=>ch(`data-ef="${k}"`,cf.ef===k,efLbl(k))).join(''))
-    +sec(LI()?'Familia de marea':'Tide family',['all','tide',...Object.keys(THM).filter(k=>THM[k][3])].map(k=>ch(`data-th="${k}"`,cf.th===k,k==='all'?tr('ab_all'):k==='tide'?(LI()?'🌊 Toda la marea':'🌊 Any tide'):THM[k][0]+' '+THM[k][LI()?2:1])).join(''));
+    +sec(LI()?'Efecto':'Effect',['all',...Object.keys(EF)].map(k=>ch(`data-ef="${k}"`,cf.ef===k,efLbl(k))).join(''));
   $('#frst').textContent=LI()?'Restablecer':'Reset';$('#frst').hidden=!dirty;
   fs.scrollLeft=sl;
   $('#fab').innerHTML=`<span>${tr('f_ab')}</span><b>${abIco(cf.ab)}${tr('ab_'+cf.ab)}</b>`;$('#fab').classList.toggle('on',cf.ab!=='all');
