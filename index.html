@@ -642,7 +642,7 @@ body.hasnav .ov .pane{padding-bottom:calc(72px + env(safe-area-inset-bottom))!im
 .btn.poor{filter:grayscale(.7) brightness(.75)}
 .prc{display:inline-flex;align-items:center;gap:5px}.prc i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2a8,#ffc233 50%,#a86e10);box-shadow:0 0 0 1.5px #7a4a08}
 .sgr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sgr.av{grid-template-columns:repeat(4,1fr)}
+.sgr.sav{grid-template-columns:repeat(4,1fr)}
 .shi{display:flex;flex-direction:column;align-items:center;gap:6px}
 .shc,.sha{background:none;border:0;padding:0;width:100%;cursor:pointer}.shc .card{width:100%}
 .sha .av{width:80%;margin:auto}
@@ -998,7 +998,7 @@ html,body{overflow-x:hidden;max-width:100%}
 #fsh .fch{flex-wrap:wrap;justify-content:center;overflow:visible}
 #fsh .fsel{grid-template-columns:1fr 1fr}
 #fdone{align-self:center;min-width:180px}
-.pack .pks{-webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat}
+.pack .pks{inset:5% 12% 6% 12%;border-radius:3%}
 html.wk .sh{display:none!important}
 @supports (-webkit-touch-callout:none){.sh{display:none!important}}
 #play,#online{white-space:nowrap;font-size:clamp(15px,4.6vw,19px);padding:0 16px}
@@ -1014,6 +1014,9 @@ html.wk .sh{display:none!important}
 .fchips button .abi{height:16px;width:auto}
 .fchips button i.abi.num{font-style:normal;font-size:20px}
 .thi{display:none!important}
+.prc i,.ri.m,.ucost .ci,.mi .mrw i,#topbar .pill.coin i,.coins i{background:url(art/ui/icon-coin.webp) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important}
+.prc i{width:18px;height:18px}
+.coin.big{background:url(art/ui/icon-coin.webp) center/contain no-repeat!important;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 30px #ffc23399)}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -2892,7 +2895,7 @@ function shopUI(){
    <h3 class="shh">${tr('sh_cards')}</h3>
    <div class="sgr">${C.length?C.map(id=>`<div class="shi"><button type="button" class="shc" data-info="${id}">${cardH(id,{lv:1})}</button>${buyB('c:'+id,cardPrice(id))}</div>`).join(''):`<p class="shnone">${tr('sh_none')}</p>`}</div>
    <h3 class="shh">${tr('sh_avs')}</h3>
-   <div class="sgr av">${A.length?A.map(id=>`<div class="shi"><button type="button" class="sha" data-av="${id}"><span class="av">${avH(id)}</span></button>${buyB('a:'+id,AVPRICE)}</div>`).join(''):`<p class="shnone">${tr('sh_none')}</p>`}</div>`;
+   <div class="sgr sav">${A.length?A.map(id=>`<div class="shi"><button type="button" class="sha" data-av="${id}"><span class="av">${avH(id)}</span></button>${buyB('a:'+id,AVPRICE)}</div>`).join(''):`<p class="shnone">${tr('sh_none')}</p>`}</div>`;
   el.scrollTop=top;
 }
 function packInfo(k){const p=PACKS.find(x=>x.k===k),L=packPool(p),pc=Math.round(100/L.length);
