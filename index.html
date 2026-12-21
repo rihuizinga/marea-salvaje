@@ -1002,6 +1002,17 @@ html,body{overflow-x:hidden;max-width:100%}
 html.wk .sh{display:none!important}
 @supports (-webkit-touch-callout:none){.sh{display:none!important}}
 #play,#online{white-space:nowrap;font-size:clamp(15px,4.6vw,19px);padding:0 16px}
+#fsh .shb{max-height:86dvh;overflow-y:auto;overflow-x:hidden;gap:14px}
+.fsh-h{display:flex;align-items:center;justify-content:space-between}
+.fsh-h h3{margin:0}
+#frst{background:none;border:0;color:var(--cyan);font:700 15px 'Barlow Semi Condensed',sans-serif;padding:6px 2px;cursor:pointer}
+#fst{display:flex;flex-direction:column;gap:14px}
+.fsec h4{margin:0 0 7px;font:700 12px 'Barlow Semi Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #ffffff1f;background:#ffffff0d;color:var(--ink);font:400 18px/1 'Bebas Neue',sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.fchips button.on{background:#33e1ff;border-color:#33e1ff;color:#03222c}
+.fchips button .abi{height:16px;width:auto}
+.fchips button i.abi.num{font-style:normal;font-size:20px}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -1074,7 +1085,7 @@ html.wk .sh{display:none!important}
   </div>
 </div></div>
 <div id="topbar"><button type="button" id="tbme"><span class="av" id="avb"></span><span class="tbn"><b id="tbname"></b><small id="tbtier"></small></span></button><span class="tbsp"></span><span class="pill" id="tbcube"></span><span class="pill coin" id="tbcoin"></span><button class="tbi" id="tbset" type="button" data-tl="settings"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.9 4.9l-.1-2.8 2-1.6-2-3.5-2.4.9-2.3-1.4L15.6 2h-4l-.6 2.5-2.4 1.3-2.4-.9-2 3.5 2 1.6v2.8l-2 1.6 2 3.5 2.4-.9 2.4 1.4.6 2.4h4l.5-2.5 2.4-1.3 2.4.9 2-3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div>
-<div class="sheet" id="fsh" role="dialog" aria-modal="true"><div class="shb"><div class="shg"></div><h3 id="fsht"></h3><div class="fch" id="fst"></div><div class="fsel"><button type="button" class="fsb" id="fab"></button><button type="button" class="fsb" id="fth"></button></div><button type="button" class="btn" id="fdone"></button></div></div>
+<div class="sheet" id="fsh" role="dialog" aria-modal="true"><div class="shb"><div class="shg"></div><div class="fsh-h"><h3 id="fsht"></h3><button type="button" id="frst"></button></div><div id="fst"></div><button type="button" class="btn" id="fdone"></button><span hidden><button id="fab"></button><button id="fth"></button></span></div></div>
 <div class="sheet" id="pick" role="dialog" aria-modal="true"><div class="shb"><div class="shg"></div><h3 id="pickt"></h3><div id="pickl"></div></div></div>
 <div class="modal" id="setm"><div class="mbox"><h3 data-t="settings"></h3>
   <div class="setl">
@@ -2422,8 +2433,12 @@ function collUI(){
   $('#dkline').innerHTML=tr('dkcount',{n});$('#dkw').classList.toggle('short',n!==12);$('#dkhint').textContent=n<12?tr('dkadd',{n:12-n}):'';
   const fs=$('#fst'),sl=fs.scrollLeft,r=readyCount();
   const dirty=cf.st!=='all'||cf.cost||cf.ab!=='all'||cf.th!=='all';
-  fs.innerHTML=(dirty?`<button type="button" data-reset="1" class="rst">✕ ${tr('f_reset')}</button>`:'')+[['all','f_all'],['out','f_out'],['in','f_in']].map(([k,t])=>`<button type="button" data-st="${k}" class="${cf.st===k?'on':''}">${tr(t)}</button>`).join('')
-    +'<i class="sep"></i>'+[0,1,2,3,4,5,6].map(c=>`<button type="button" data-cost="${c}" class="cst ${cf.cost===c?'on':''}">${c===0?tr('f_anyc'):c===6?'6+':c}</button>`).join('');
+  const sec=(t,h)=>`<div class="fsec"><h4>${t}</h4><div class="fchips">${h}</div></div>`,ch=(a,on,l)=>`<button type="button" ${a} class="${on?'on':''}">${l}</button>`;
+  fs.innerHTML=sec(LI()?'Mostrar':'Show',[['all','f_all'],['out','f_out'],['in','f_in']].map(([k,t])=>ch(`data-st="${k}"`,cf.st===k,tr(t))).join(''))
+    +sec(LI()?'Coste':'Cost',[0,1,2,3,4,5,6].map(c=>ch(`data-cost="${c}"`,cf.cost===c,c===0?tr('f_anyc'):c===6?'6+':c)).join(''))
+    +sec(tr('f_ab'),['all','play','always','end','destroy','move','energy','cards','boost','weaken','none'].map(k=>ch(`data-ab="${k}"`,cf.ab===k,abIco(k)+tr('ab_'+k))).join(''))
+    +sec(LI()?'Tema':'Theme',['all','tide',...Object.keys(THM)].map(k=>ch(`data-th="${k}"`,cf.th===k,thLbl(k))).join(''));
+  $('#frst').textContent=LI()?'Restablecer':'Reset';$('#frst').hidden=!dirty;
   fs.scrollLeft=sl;
   $('#fab').innerHTML=`<span>${tr('f_ab')}</span><b>${abIco(cf.ab)}${tr('ab_'+cf.ab)}</b>`;$('#fab').classList.toggle('on',cf.ab!=='all');
   $('#fso').innerHTML=`⇅ ${tr('f_sort')}${cf.so==='up'&&r?`<em>${r}</em>`:''}`;
@@ -2435,7 +2450,8 @@ function collUI(){
   el.innerHTML=(ids.length?ids.map(giH).join(''):`<p class="none">${tr('nomatch')}</p>`)+(soon.length?`<div class="soon"><h3>${LI()?'Próximamente · falta el arte':'Coming soon · art needed'} (${soon.length})</h3>${soon.map(i=>`<div class="sr"><span class="sc">${DEF[i].c}</span><b>${nm(i)}</b><span class="sp2">${DEF[i].p}</span>${thH(i)}<p>${tx(i)}</p></div>`).join('')}</div>`:'');el.scrollTop=st;
 }
 let ctT=0;function ctoast(t,bad){const e=$('#ctoast');e.textContent=t;e.className='on'+(bad?' bad':'');clearTimeout(ctT);ctT=setTimeout(()=>e.className='',2000);if(bad)fx('err')}
-$('#fst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.reset)cf={st:'all',cost:0,ab:'all',so:cf.so,th:'all'};else if(b.dataset.st)cf.st=b.dataset.st;else cf.cost=+b.dataset.cost;$('#cgrid').scrollTop=0;collUI()});
+$('#frst').addEventListener('click',()=>{cf={st:'all',cost:0,ab:'all',so:cf.so,th:'all'};fx('tap');$('#cgrid').scrollTop=0;collUI()});
+$('#fst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fx('tap');const d=b.dataset;if(d.st)cf.st=d.st;else if(d.ab)cf.ab=d.ab;else if(d.th)cf.th=d.th;else if(d.cost!=null)cf.cost=+d.cost;$('#cgrid').scrollTop=0;collUI()});
 // the same icons as on the cards, so the filter list teaches the icons
 const AB_ICON={play:'play',always:'always',end:'end',destroy:'destroy',move:'move',energy:'energy',cards:'hand',boost:null,weaken:null};
 const abIco=k=>{if(k==='boost')return `<i class="abi num up">+</i>`;if(k==='weaken')return `<i class="abi num dn">−</i>`;const t=AB_ICON[k];if(!t)return '';const [w,svg]=GT[t];return `<svg class="abi" viewBox="0 0 ${w} 20">${svg}</svg>`};
