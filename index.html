@@ -692,8 +692,8 @@ html,body,button,a,input,.ov,.modal,.zoom,#nav{touch-action:manipulation}
 .avhero small{color:var(--mut);font-weight:700;font-size:14px}
 .avhero .btn{align-self:flex-start;margin-top:6px;min-height:44px;font-size:18px;padding:0 18px}
 .avsub{margin:0;color:var(--mut);font-weight:700;font-size:14px}
-.avgrid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,var(--as,60px));gap:8px;justify-content:center;align-content:start;overflow-y:auto}
-.avc{position:relative;padding:0;border:0;background:none;cursor:pointer;width:var(--as,60px)}
+.avgrid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,var(--as,84px));gap:10px;padding:4px 0 12px;justify-content:center;align-content:start;overflow-y:auto}
+.avc{position:relative;padding:0;border:0;background:none;cursor:pointer;width:var(--as,84px)}
 .avc .av{width:100%;--ab:#3a4260}
 .avc.use .av{--ab:#33e1ff}
 .avc.sel .av{--ab:#ffc233;transform:scale(1.06)!important}
@@ -2194,9 +2194,9 @@ function avsUI(){
   $('#avgrid').innerHTML=order.map(id=>`<button type="button" class="avc ${avOk(id)?'':'lk'} ${id===save.av?'use':''} ${id===avSel?'sel':''}" data-av="${id}" aria-label="${nm(id)}"><span class="av">${avH(id)}</span>${avOk(id)?'':'<i class="lki"></i>'}</button>`).join('');
   sizeAv();
 }
-function sizeAv(){const g=$('#avgrid');const n=AVS.length,W=g.clientWidth,H=g.clientHeight;if(!W||!H)return;
-  let best=40;for(let c=3;c<=10;c++){const r=Math.ceil(n/c),w=Math.min((W-(c-1)*8)/c,((H-(r-1)*8)/r)*.88);if(w>best)best=w}
-  g.style.setProperty('--as',Math.floor(Math.min(best,96))+'px')}
+function sizeAv(){const g=$('#avgrid');const W=g.clientWidth;if(!W)return;
+  const c=Math.max(3,Math.min(6,Math.floor((W+10)/85)));
+  g.style.setProperty('--as',Math.floor(Math.min((W-(c-1)*10-4)/c,120))+'px')}
 addEventListener('resize',()=>{if(cur==='avs')sizeAv()});
 $('#avs').addEventListener('click',e=>{
   const c=e.target.closest('[data-av]');if(c){avSel=c.dataset.av;fx('tap');if(avOk(avSel)){save.av=avSel;persist();fx('pick')}avsUI();return}
