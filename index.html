@@ -31,6 +31,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8p
 header .l{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 header .r{display:flex;justify-content:flex-end}
 #turn{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+#turn.lt{color:#ffc233}
 #cube{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;line-height:1.1}
 #cube .cx{width:54px;height:60px;clip-path:var(--hex);background:#dffaff;display:grid;place-items:center}
 #cube .cx b{width:47px;height:53px;clip-path:var(--hex);background:linear-gradient(160deg,#bff4ff,#2fb0d0 60%,#147a90);display:grid;place-items:center;font:400 32px/1 'Bebas Neue',sans-serif;color:#06272c}
@@ -277,7 +278,7 @@ header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .wn{display:flex;flex-direction:column;min-width:0;line-height:1.15}
 .wn b{font:400 17px 'Bebas Neue',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wn small{font-weight:800;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mi{display:flex;flex-direction:column;gap:3px;flex:none;opacity:.7}.mi s{display:block;width:14px;height:2.5px;border-radius:2px;background:currentColor}
+.hmi{display:flex;flex-direction:column;gap:3px;flex:none;opacity:.7}.hmi s{display:block;width:14px;height:2.5px;border-radius:2px;background:currentColor}
 .prof{display:flex;align-items:center;gap:10px}
 .prof .av{width:50px;height:50px;cursor:pointer}
 #pname{flex:1;min-width:0;max-width:220px;text-transform:none;letter-spacing:0;font-weight:800;font-size:18px;min-height:44px}
@@ -945,7 +946,7 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="d"/><feFlood flood-color="#05060c"/><feComposite in2="d" operator="in" result="o"/><feComponentTransfer in="SourceGraphic" result="c"><feFuncR type="linear" slope="1.12" intercept="-.04"/><feFuncG type="linear" slope="1.12" intercept="-.04"/><feFuncB type="linear" slope="1.12" intercept="-.04"/></feComponentTransfer><feMerge><feMergeNode in="o"/><feMergeNode in="c"/></feMerge></filter><radialGradient id="vig" cx="50%" cy="45%" r="70%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".35"/></radialGradient></defs></svg>
 <div id="app">
   <header>
-    <button class="who me" id="quit" type="button" aria-label="Menu"><span class="av" id="avm"></span><span class="wn"><b id="nmm"></b><small id="turn"></small></span><i class="mi" aria-hidden="true"><s></s><s></s><s></s></i></button>
+    <button class="who me" id="quit" type="button" aria-label="Menu"><span class="av" id="avm"></span><span class="wn"><b id="nmm"></b><small id="turn"></small></span><i class="hmi" aria-hidden="true"><s></s><s></s><s></s></i></button>
     <button id="cube" type="button"><span class="cx"><b id="cn">1</b></span><small id="cf"></small><span class="cs" id="cs"></span></button>
     <div class="who op"><span class="wn"><b id="nmo"></b><small id="opsub"></small></span><span class="av" id="avo"></span></div>
   </header>
@@ -1913,7 +1914,7 @@ const locSeen=new Map();
 function render(flash){snapPrev(1);
   if(!g)return;
   const OP=O(ME);
-  $('#turn').textContent=tr('turnS',{n:g.turn});
+  {const lt=g.turn>=maxT()&&g.phase!=='over';$('#turn').textContent=lt?tr('lastb'):tr('turnS',{n:Math.min(g.turn,maxT()),m:maxT()});$('#turn').classList.toggle('lt',lt)}
   const W=g.who||{p:{},a:{}},wm=W[ME]||{},wo=W[OP]||{};
   $('#avm').innerHTML=avH(wm.av);$('#avo').innerHTML=avH(wo.av);$('#avm').style.setProperty('--ab',TIERS[tierOf(wm.c)][3]);$('#avo').style.setProperty('--ab',TIERS[tierOf(wo.c)][3]);
   $('#nmm').textContent=wm.n||tr('you');$('#nmo').textContent=wo.n||tr(mode==='online'?'friend':'cpu');
