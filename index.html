@@ -940,6 +940,56 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .msp .mpr.dn .mbar i{background:linear-gradient(90deg,#ffc233,#ff8a1a)}
 .msp .mbar span{position:relative;display:block;text-align:center;font:400 13px/15px 'Bebas Neue';letter-spacing:.06em;color:#fff;text-shadow:0 1px 2px #000}
 @keyframes mfill{from{width:var(--w0)}}
+
+/* ===== UI kit ===== */
+#nav button>svg{display:none}
+#nav .ni{width:30px;height:30px;object-fit:contain;opacity:.55;filter:grayscale(1)}
+#nav button.on .ni{opacity:1;filter:drop-shadow(0 0 6px #33e1ff) brightness(1.1)}
+.btn{background:url(art/ui/ui-btn-primary.webp) center/100% 100% no-repeat;border-radius:0;box-shadow:none;filter:drop-shadow(0 3px 0 #0008);color:#2a1800;text-shadow:0 1px 0 #fff6}
+.btn:active{transform:translateY(2px);box-shadow:none;filter:drop-shadow(0 1px 0 #0008)}
+.btn.alt{background:url(art/ui/ui-btn-secondary.webp) center/100% 100% no-repeat;color:#fff;box-shadow:none;text-shadow:0 1px 2px #000}
+.btn.dark{background:url(art/ui/ui-btn-danger.webp) center/100% 100% no-repeat;color:#fff;box-shadow:none;text-shadow:0 1px 2px #000}
+#end{background:url(art/ui/ui-btn-endturn.webp) center/100% 100% no-repeat}
+#end.hurry{background:url(art/ui/ui-btn-endturn.webp) center/100% 100% no-repeat;filter:brightness(1.25) drop-shadow(0 0 8px #ffc233)}
+#end::after{left:12%;right:12%;bottom:4px}
+.chips button{border:0;border-radius:0;background:url(art/ui/ui-tab-off.webp) center/100% 100% no-repeat;color:#dff;padding:0 16px}
+.chips button.on{background:url(art/ui/ui-tab-on.webp) center/100% 100% no-repeat;color:#03222c}
+.c,.ac .c{background:url(art/ui/ui-energy.webp) center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0}
+.p,.ac .p{background:url(art/ui/ui-power.webp) center/contain no-repeat!important;clip-path:none!important;filter:drop-shadow(0 1cqw 1cqw #0008)}
+.p.up{filter:hue-rotate(95deg) saturate(1.2) drop-shadow(0 1cqw 1cqw #0008)}
+.p.dn{filter:hue-rotate(-28deg) saturate(1.4) drop-shadow(0 1cqw 1cqw #0008)}
+#energy{background:url(art/ui/ui-energy-big.webp) center/contain no-repeat;border:0;border-radius:0;box-shadow:none;width:64px;height:64px}
+#cube .cx{clip-path:none;background:url(art/ui/ui-turn.webp) center/contain no-repeat;width:60px;height:62px}
+#cube .cx b{clip-path:none;background:none;width:auto;height:auto}
+#cube .cs::before{content:'';display:inline-block;width:18px;height:18px;margin:-3px 4px 0 -4px;vertical-align:middle;background:url(art/ui/ui-snap.webp) center/contain no-repeat}
+.hx{clip-path:none;background:url(art/ui/ui-loc-lose.webp) center/contain no-repeat}
+.hx.e{background-image:url(art/ui/ui-loc-tie.webp)}
+.hx.w{background:url(art/ui/ui-loc-win.webp) center/contain no-repeat}
+.hx span,.hx.w span{clip-path:none;background:none;-webkit-text-stroke:1px #05060c;paint-order:stroke fill}
+.back .fr{background:#0a1a2c url(art/ui/icon-cardback.webp) center/112% 108% no-repeat!important}
+.back .fr::after,.back .fr::before{display:none!important}
+#deckp i{border:0;border-radius:4px;background:url(art/ui/icon-cardback.webp) center/112% 108% no-repeat}
+.pill.coin i,.coins i,.gains i{background:url(art/ui/icon-coin.webp) center/contain no-repeat!important;box-shadow:none!important;border-radius:0!important;width:18px;height:18px}
+#tbcube::after{content:'';width:18px;height:18px;margin-left:2px;background:url(art/ui/icon-cube.webp) center/contain no-repeat}
+img.lk{object-fit:contain}
+.upa{width:28%;max-width:56px;aspect-ratio:1;background:url(art/ui/icon-boost.webp) center/contain no-repeat;animation:upbob 1s ease-in-out infinite alternate}
+.upa i{display:none}
+.upa.sm{width:22px;height:22px;animation:none}
+@keyframes upbob{to{translate:0 -10%}}
+.pack{background:none!important;clip-path:none!important;box-shadow:none!important;overflow:visible}
+.pack::before{content:'';position:absolute;inset:0;background:var(--pi) center/contain no-repeat;filter:drop-shadow(0 6px 8px #000a)}
+.pack .pkf{display:none}
+.pack.pk1{--pi:url(art/ui/pack-tide.webp)}.pack.pk2{--pi:url(art/ui/pack-deep.webp)}.pack.pk3{--pi:url(art/ui/pack-legend.webp)}
+
+body{background:linear-gradient(#05060c55,#05060cb0),url(art/ui/board-bg.webp) center/cover no-repeat,#05060c}
+html,body{overflow-x:hidden;max-width:100%}
+.ov,.modal,#rtl,#shl,#pkb,.avgrid,.howl,#cgrid,.shb,#msl,.pane{overflow-x:hidden;overscroll-behavior-x:none}
+#fst.fch{flex-wrap:wrap;overflow-x:visible;justify-content:center;row-gap:6px}
+.fch button{border:0;border-radius:0;background:url(art/ui/ui-tab-off.webp) center/100% 100% no-repeat;color:#dff;padding:0 15px}
+.fch button.on,.fch .cst.on{background:url(art/ui/ui-tab-on.webp) center/100% 100% no-repeat;color:#03222c}
+.fch .cst{background:url(art/ui/ui-tab-off.webp) center/100% 100% no-repeat}
+.fch .rst{background:url(art/ui/ui-btn-danger.webp) center/100% 100% no-repeat;color:#fff}
+.fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
 <body>
@@ -1028,11 +1078,11 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
   <div class="row"><button class="btn" id="howx" type="button" data-t="gotit"></button></div>
 </div></div>
 <nav id="nav" aria-label="Menu">
-  <button type="button" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-t="home"></span></button>
-  <button type="button" data-nav="coll"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="1.5" transform="rotate(-10 8 12)"/><rect x="10" y="4" width="11" height="15" rx="1.5"/></svg><span data-t="navcards"></span><i class="nb" id="navb"></i></button>
-  <button type="button" data-nav="rt"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg><span data-t="rewards"></span><i class="nb rb" id="navr"></i></button>
-  <button type="button" data-nav="shop"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.4 13H5.4z"/><path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span data-t="shop"></span></button>
-  <button type="button" data-nav="fr"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1 21q8-12 16 0z"/><circle cx="17" cy="7" r="3"/><path d="M15 13q6-2 8 8h-6z"/></svg><span data-t="friends"></span></button>
+  <button type="button" data-nav="home"><img class="ni" src="art/ui/nav-home.webp" alt=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-t="home"></span></button>
+  <button type="button" data-nav="coll"><img class="ni" src="art/ui/nav-cards.webp" alt=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="1.5" transform="rotate(-10 8 12)"/><rect x="10" y="4" width="11" height="15" rx="1.5"/></svg><span data-t="navcards"></span><i class="nb" id="navb"></i></button>
+  <button type="button" data-nav="rt"><img class="ni" src="art/ui/nav-rewards.webp" alt=""><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg><span data-t="rewards"></span><i class="nb rb" id="navr"></i></button>
+  <button type="button" data-nav="shop"><img class="ni" src="art/ui/nav-shop.webp" alt=""><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.4 13H5.4z"/><path d="M8 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span data-t="shop"></span></button>
+  <button type="button" data-nav="fr"><img class="ni" src="art/ui/nav-friends.webp" alt=""><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1 21q8-12 16 0z"/><circle cx="17" cy="7" r="3"/><path d="M15 13q6-2 8 8h-6z"/></svg><span data-t="friends"></span></button>
 </nav>
 <div class="ov" id="avs"><div class="pane">
   <div class="top"><h2 id="avst"></h2><button class="ghost" id="avsback" type="button"></button></div>
@@ -2037,9 +2087,9 @@ function render(flash){snapPrev(1);
     return `<div class="col ${ok?'ok':''}${tl}" data-li="${li}" role="button" tabindex="0" aria-label="${lnm(L.id)}: ${tm} – ${to}">
       <div class="slots op">${slotsH(OP,L.cards[OP])}</div>
       <div class="loc ${hid?'hid':''} ${fl&&(g.turn>1||chg)?'flip':''}"><div class="la">${!hid&&LART.includes(L.id)?`<img class="lim" src="art/loc-${L.id}.webp" alt="" draggable="false">`:`<svg viewBox="0 0 120 60" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lg${li}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${D.g[0]}"/><stop offset="1" stop-color="${D.g[1]}"/></linearGradient></defs><rect width="120" height="60" fill="url(#lg${li})"/>${D.a}<rect width="120" height="60" fill="#00000038"/></svg>`}</div>
-        <div class="hx t ${to>tm?'w':''}"><span>${to}</span></div>
+        <div class="hx t ${to>tm?'w':to===tm?'e':''}"><span>${to}</span></div>
         <b>${hid?tr('hidloc'):lnm(L.id)}</b><small>${hid?tr('revon',{n:li+1}):ltx(L.id)}</small>
-        <div class="hx b ${tm>to?'w':''}"><span>${tm}</span></div></div>
+        <div class="hx b ${tm>to?'w':to===tm?'e':''}"><span>${tm}</span></div></div>
       <div class="slots">${slotsH(ME,L.cards[ME])}</div></div>`;
   }).join('');
   snapPrev();
@@ -2318,7 +2368,7 @@ const AB={play:t=>t.includes('play'),always:t=>t.includes('always'),end:t=>t.inc
   cards:t=>t.some(x=>['draw','hand','ehand','discard','deck','edeck','spawn','copy'].includes(x)),boost:t=>t.some(x=>/^\+/.test(x)),weaken:t=>t.some(x=>/^[−-]\d/.test(x)),none:t=>!t.length};
 const SO={cost:(a,b)=>DEF[a].c-DEF[b].c||DEF[a].p-DEF[b].p,costd:(a,b)=>DEF[b].c-DEF[a].c||DEF[b].p-DEF[a].p,pow:(a,b)=>DEF[b].p-DEF[a].p||DEF[a].c-DEF[b].c,
   name:(a,b)=>nm(a).localeCompare(nm(b)),lv:(a,b)=>save.cards[b].lv-save.cards[a].lv||DEF[a].c-DEF[b].c,up:(a,b)=>canUp(b)-canUp(a)||DEF[a].c-DEF[b].c};
-const LOCKI='<svg class="lk" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#ffc233" stroke="#05060c" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#ffc233" stroke-width="3" fill="none"/><circle cx="12" cy="16" r="2" fill="#05060c"/></svg>';
+const LOCKI='<img class="lk" src="art/ui/icon-lock.webp" alt="">';
 const thOk=id=>cf.th==='all'||THC[id]===cf.th||(cf.th==='tide'&&THM[THC[id]]?.[3]);
 const thLbl=k=>k==='all'?(LI()?'Todos':'All'):k==='tide'?(LI()?'🌊 Marea (todo)':'🌊 Tide (all)'):`${THM[k][3]?'🌊':''}${THM[k][0]} ${thName(k)}`;
 function collList(){
@@ -2774,7 +2824,7 @@ const cardPrice=id=>200+60*DEF[id].c,AVPRICE=120;
 const shopCards=()=>seeded(NEWC.filter(locked),dayKey()).slice(0,6);
 const shopAvs=()=>AVB.filter(a=>!avOk(a));
 const price=n=>`<span class="prc"><i></i>${n}</span>`;
-const packH=(p,big)=>`<div class="pack ${big?'big':''}" style="--c1:${p.c1};--c2:${p.c2}"><span class="pkf">${packPool(p).slice(0,3).map(id=>`<span class="mini">${cardH(id,{lv:1})}</span>`).join('')}</span><b>${tr('pk'+p.k)}</b><i class="pks"></i></div>`;
+const packH=(p,big)=>`<div class="pack pk${p.k} ${big?'big':''}" style="--c1:${p.c1};--c2:${p.c2}"><span class="pkf">${packPool(p).slice(0,3).map(id=>`<span class="mini">${cardH(id,{lv:1})}</span>`).join('')}</span><b>${tr('pk'+p.k)}</b><i class="pks"></i></div>`;
 function shopUI(){
   const hrs=24-new Date().getHours();
   const buyB=(k,n)=>`<button class="btn sm buy ${save.coins<n?'poor':''} ${shArm===k?'arm':''}" type="button" data-buy="${k}">${shArm===k?tr('sh_sure'):price(n)}</button>`;
@@ -2927,7 +2977,7 @@ function fxDiff(P,was,now){
     const h=hd.get(k);if(h){flyIn(h,o.r,{ms:380});return}            // taken back to the hand
     if(!okR(o.r))return;killed++;const hk=HIT.get(k)||0;
     const gh=ghost(o.html,o.r,'boom');gh.animate([{transform:'none',filter:'none',opacity:1},{transform:'scale(1.18) rotate(-5deg)',filter:'brightness(2.4) saturate(0)',opacity:1,offset:.22},{transform:'scale(.5) rotate(16deg) translateY(24px)',filter:'brightness(.4) blur(3px)',opacity:0}],{duration:700,delay:hk,easing:'ease-in',fill:'backwards'}).onfinish=()=>gh.remove();
-    setTimeout(()=>{shards(o.r);if(hk)fx('destroy')},hk)});
+    setTimeout(()=>{shards(o.r);fxSprite('slash',{x:o.r.left+o.r.width/2,y:o.r.top+o.r.height/2},1);fxSprite('smoke',{x:o.r.left+o.r.width/2,y:o.r.top+o.r.height/2},1,160);if(hk)fx('destroy')},hk)});
   // cards that arrived on, or moved across, the board
   bd.forEach((el,k)=>{const o=P.b.get(k);
     if(o){const r=el.getBoundingClientRect();if(okR(o.r)&&okR(r)&&(Math.abs(o.r.left-r.left)>3||Math.abs(o.r.top-r.top)>3))flyIn(el,o.r,{ms:o.li!==+el.closest('.col').dataset.li?520:300,big:o.li!==+el.closest('.col').dataset.li?1.15:1,delay:HIT.get(k)||0});return}
@@ -3032,7 +3082,12 @@ function travel(el,a,b,d,live){
   else if(el==='ink'){c.fillStyle=P[1];c.beginPath();c.arc(q.x,q.y,11,0,TAU);c.fill();c.fillStyle=P[0];c.beginPath();c.arc(q.x-3,q.y-3,4,0,TAU);c.fill();spray(q.x,q.y,1,{col:P[1],kind:'ink',sp:[5,30],g:200,life:[.3,.6],size:[2,5],add:false})}});
  return d+ms}
 // what happens when it lands; good = gets stronger
-function impact(el,pt,good,big){const P=PAL[el];
+const FXS={bolt:'lightning',fire:'fire',water:'splash',wind:'smoke',vine:'leaf',arcane:'ring',rock:'rock',ice:'ice',ink:'ink',paper:'spark'};
+if(!RM)setTimeout(()=>['lightning','fire','splash','smoke','leaf','ring','rock','ice','ink','spark','bubble','slash'].forEach(n=>{new Image().src='art/ui/fx-'+n+'.webp'}),2500);
+function fxSprite(n,pt,big,d){if(RM||!pt)return;setTimeout(()=>{const im=document.createElement('img');im.className='fxs';im.src='art/ui/fx-'+n+'.webp';im.alt='';
+ im.style.transform=`translate(${pt.x}px,${pt.y}px)`;document.body.appendChild(im);const S=big?1.5:1.1,r=(Math.random()-.5)*30;
+ im.animate([{transform:`translate(${pt.x}px,${pt.y}px) scale(.3) rotate(${r}deg)`,opacity:0},{transform:`translate(${pt.x}px,${pt.y}px) scale(${S}) rotate(${r}deg)`,opacity:1,offset:.3},{transform:`translate(${pt.x}px,${pt.y-14}px) scale(${S*1.15}) rotate(${r}deg)`,opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>im.remove()},d||0)}
+function impact(el,pt,good,big){const P=PAL[el];fxSprite(good?(el==='bolt'?'lightning':el==='vine'||el==='wind'?'leaf':el==='water'?'bubble':'spark'):(FXS[el]||'spark'),pt,big);
  if(good){spray(pt.x,pt.y,big?26:16,{col:['#7aec6a','#ffe27a','#fff'],sp:[30,140],g:-120,life:[.5,.9],size:[2.5,5],kind:'spark'});
   VFX.add(0,520,(c,p)=>{c.globalCompositeOperation='lighter';c.globalAlpha=1-p;c.strokeStyle='#7aec6a';c.lineWidth=5*(1-p)+1;c.shadowColor='#7aec6a';c.shadowBlur=14;c.beginPath();c.ellipse(pt.x,pt.y,18+p*40,10+p*20,0,0,TAU);c.stroke()});return}
  const n=big?34:20;
