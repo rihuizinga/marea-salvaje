@@ -118,7 +118,7 @@ html.gyro .d3 .tilt:not(.live){animation:none;transform:rotateX(var(--gx,0deg)) 
 .an .dr{animation:drift 6s ease-in-out infinite alternate}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-3deg)}}
 @keyframes drift{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
-.sh{position:absolute;inset:0;border-radius:10cqw;overflow:hidden;pointer-events:none;transform:translateZ(26cqw)}
+.sh{position:absolute;inset:0;clip-path:inset(0 round 10cqw);pointer-events:none;transform:translateZ(8cqw);-webkit-backface-visibility:hidden;backface-visibility:hidden;background:transparent}
 .sh::before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#ff7ad930,#7af0ff30 35%,#fff57a30 65%,#9aff7a30)}
 .sh i{position:absolute;top:-30%;bottom:-30%;left:-70%;width:55%;background:linear-gradient(100deg,transparent,#ffffff80 45%,#c8f8ff60 55%,transparent);transform:skewX(-14deg);animation:shine 3s ease-in-out infinite}
 @keyframes shine{0%,25%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(450%) skewX(-14deg)}}
@@ -892,7 +892,7 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .fb:not(.full) .ach{clip-path:inset(-60% 0 3.2cqw 0)}
 .zc .card.fb:not(.full) .ach,#bigc .card.fb:not(.full) .ach,#fan .card.fb:not(.full) .ach{clip-path:inset(-60% -40% 3.2cqw -40%)}
 .fb .ach img{height:calc(104% * var(--k,1));bottom:calc(3.2cqw - (var(--k,1) - 1) * 60%)}.fb .ach.wide img{width:132%;bottom:16%}
-.d3 .ach{--z:22cqw}.d3 .fr::after{mix-blend-mode:normal;opacity:.12}.d3 .anm{transform:translateZ(38cqw);z-index:8}.d3 .sh{transform:translateZ(14cqw);z-index:2}
+.d3 .ach{--z:22cqw}.d3 .fr::after{mix-blend-mode:normal;opacity:.12}.d3 .anm{transform:translateZ(38cqw);z-index:8}.d3 .sh{transform:translateZ(14cqw);z-index:2}.sh{z-index:2}.anm{z-index:4}
 .an .ach img{animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.025) translateY(-.6%)}}
 .anm{position:absolute;left:4%;width:92%;height:36cqw;object-fit:contain;object-position:50% 100%;bottom:2.5cqw;z-index:4;pointer-events:none;filter:drop-shadow(0 1cqw 1.2cqw #000);transform:translateZ(30cqw)}
