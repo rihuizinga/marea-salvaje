@@ -1636,7 +1636,7 @@ const backH=k=>`<div class="card back op" ${k?`data-k="${k}"`:''}><div class="ti
 /* ---------- game state ---------- */
 let g=null,stable=null,busy=false,waiting=false,drag=null,noClick=false,sel=null;
 let msg=()=>'',coach=false,mode='solo',ME='p',doneGid=null,local=null;
-let net=null,peer=null,chan=null,myCode=null,wantAgain=false,friendWants=false,netGone=false;
+let net=null,peer=null,chan=null,rly=null,myCode=null,wantAgain=false,friendWants=false,netGone=false;
 const remote={lv:{},deck:DECK0,plays:null,again:false};
 let infoT=null,infoTm=0,quiet=false;
 const say=(f,c)=>{msg=typeof f==='function'?f:()=>f;coach=!!c;quiet=false;infoT=null};
@@ -2677,7 +2677,41 @@ const loadPeer=()=>window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=d
 const hello=t=>({t,name:cleanName(save.name),av:save.av,fid:save.fid,c:save.cubes|0,lv:Object.fromEntries(ALLIDS.map(i=>[i,(save.cards[i]||{lv:1}).lv])),deck:save.deck});
 const validDeck=d=>Array.isArray(d)&&d.length===12&&d.every(i=>ALLIDS.includes(i))?d:DECK0;
 function resetMk(){$('#mkbox').innerHTML=`<div class="row"><button class="btn" id="mk" type="button">${tr('createB')}</button></div>`}
-function closeNet(){try{net?.close()}catch(e){}try{peer?.destroy()}catch(e){}try{chan?.close()}catch(e){}net=null;peer=null;chan=null}
+function closeNet(){try{net?.close()}catch(e){}try{peer?.destroy()}catch(e){}try{chan?.close()}catch(e){}try{rly?.close()}catch(e){}net=null;peer=null;chan=null;rly=null}
+// backup line through public message servers (MQTT over websockets), for when phones can't reach each other directly (mobile data, strict wifi)
+const RLB=window.__RLB||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],RLT=c=>'mareasalvaje/v1/'+c+'/';
+function mqttC(url,onPub){
+  const te=new TextEncoder(),td=new TextDecoder(),subs=new Set(),q=[];let ws=null,ok=false,dead=false,buf=new Uint8Array(0),last=0,pid=1,pt=null;
+  const str=x=>{const b=te.encode(x);return[b.length>>8,b.length&255,...b]},
+   pk=(h,body)=>{const L=[];let n=body.length;do{let d=n%128;n=Math.floor(n/128);if(n)d|=128;L.push(d)}while(n);return new Uint8Array([h,...L,...body])},
+   raw=b=>{try{ws.send(b)}catch(e){}},
+   sub=t=>{const i=pid=pid%65000+1;raw(pk(0x82,[i>>8,i&255,...str(t),0]))},
+   open=()=>{if(dead)return;ok=false;buf=new Uint8Array(0);try{ws=new WebSocket(url,'mqtt')}catch(e){return setTimeout(open,4000)}ws.binaryType='arraybuffer';const me=ws;
+    ws.onopen=()=>raw(pk(0x10,[...str('MQTT'),4,2,0,60,...str('ms'+Math.random().toString(36).slice(2,12))]));
+    ws.onmessage=e=>{if(me!==ws)return;last=Date.now();const a=new Uint8Array(e.data),b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;
+     for(;;){let m=1,n=0,i=1,d;do{if(i>=buf.length)return;d=buf[i++];n+=(d&127)*m;m*=128}while(d&128);if(buf.length<i+n)return;
+      const t=buf[0]>>4,qos=(buf[0]>>1)&3,p=buf.subarray(i,i+n);buf=buf.slice(i+n);
+      if(t===2){ok=true;subs.forEach(sub);q.splice(0).forEach(raw)}
+      else if(t===3){const tl=(p[0]<<8)|p[1],o=2+tl+(qos?2:0);try{onPub(td.decode(p.subarray(2,2+tl)),td.decode(p.subarray(o)))}catch(e){}}}};
+    ws.onclose=()=>{if(me===ws){ok=false;if(!dead)setTimeout(()=>{if(me===ws)open()},2500)}};ws.onerror=()=>{}};
+  const kick=()=>{if(!dead&&ws&&(ws.readyState>1||Date.now()-last>75000)){try{ws.onclose=null;ws.close()}catch(e){}ws=null;open()}};
+  pt=setInterval(()=>{if(ok)raw(new Uint8Array([0xc0,0]));kick()},25000);open();
+  const vis=()=>{if(document.visibilityState==='visible'){last=last||Date.now();if(ws&&ws.readyState>1)kick();else if(ok)raw(new Uint8Array([0xc0,0]))}};document.addEventListener('visibilitychange',vis);
+  return{sub:t=>{subs.add(t);if(ok)sub(t)},pub:(t,x)=>{const b=pk(0x30,[...str(t),...te.encode(x)]);ok?raw(b):q.length<40&&q.push(b)},
+   close:()=>{dead=true;clearInterval(pt);document.removeEventListener('visibilitychange',vis);try{ws&&(ws.onclose=null,ws.close())}catch(e){}}};
+}
+function relay(onMsg){
+  const seen=new Set(),cs=RLB.map(u=>mqttC(u,(t,x)=>{let o;try{o=JSON.parse(x)}catch(e){return}if(!o||seen.has(o.i))return;if(seen.size>800)seen.clear();seen.add(o.i);onMsg(t,o)}));
+  return{sub:t=>cs.forEach(c=>c.sub(t)),pub:(t,o)=>{o.i=Math.random().toString(36).slice(2);const x=JSON.stringify(o);cs.forEach(c=>c.pub(t,x))},close:()=>cs.forEach(c=>c.close())};
+}
+// a pretend connection over the relay, shaped like a PeerJS one so wire() can use it
+function rconn(R,topic,extra){const h={};return{send:m=>R.pub(topic,{...extra,m}),close:()=>R.pub(topic,{...extra,bye:1}),on:(e,f)=>{h[e]=f},_in:m=>h.data?.(m),_bye:()=>h.close?.()}}
+function hostRelay(code){const T=RLT(code),cs={},R=rly=relay((t,o)=>{if(rly!==R||typeof o.j!=='string')return;let c=cs[o.j];
+  if(o.bye)return c?._bye();if(!c){c=cs[o.j]=rconn(R,T+'j/'+o.j,{});wire(c)}c._in(o.m)});R.sub(T+'h')}
+function joinRelay(code){const T=RLT(code),jid=Math.random().toString(36).slice(2,10);let c,w;
+  const R=rly=relay((t,o)=>{if(rly!==R)return;if(o.bye)return c._bye();if(!net){net=w;ME='a';mode='online';nstat('')}c._in(o.m)});
+  c=rconn(R,T+'h',{j:jid});w=wire(c);R.sub(T+'j/'+jid);
+  const hi=()=>{if(rly!==R||net)return;R.pub(T+'h',{j:jid,m:hello('hello')});setTimeout(hi,3000)};setTimeout(hi,1200)}
 function sendState(flash){if(mode==='online'&&ME==='p'&&net&&g)net.send({t:'state',g,flash})}
 const live=()=>mode==='online'&&g&&g.phase!=='over';
 let lastJoin='',graceT=0;
@@ -2701,9 +2735,10 @@ async function hostGame(onReady,reuse,att=0){
   closeNet();const code=reuse||mkCode();if(!reuse){nstat('setting');waitT0=0}joinT0=0;
   const ready=()=>{myCode=code;waitT0=Date.now();$('#mkbox').innerHTML=`<div class="mkrow"><div class="code">${code}</div><button class="btn" id="copy" type="button">${tr(navigator.share?'shareinv':'copy')}</button></div><p class="wt"><span class="spin"></span>${tr('waiting')}<b id="wtm">0:00</b></p><p class="mkhint">${tr('stayhere')}</p>`;nstat('');onReady?.(code)};
   if(LOCAL){chan=new BroadcastChannel('tw-'+code);chan.onmessage=e=>{if(!net)net={send:m=>chan.postMessage(m),close:()=>chan?.close()};onMsg(e.data)};return ready()}
-  try{await loadPeer();peer=new Peer('tidewild-'+code)}catch(e){return netFail('script')}
+  hostRelay(code);
+  try{await loadPeer();peer=new Peer('tidewild-'+code)}catch(e){return ready()}
   let opened=false;const me=peer;
-  const retry=why=>{if(peer!==me||opened)return;try{me.destroy()}catch(e){}if(att<3)setTimeout(()=>{if(peer===me&&cur==='onl')hostGame(onReady,reuse,att+1)},1500*(att+1));else if(!reuse)netFail(why)};
+  const retry=why=>{if(peer!==me||opened||net)return;try{me.destroy()}catch(e){}if(att<3)setTimeout(()=>{if(peer===me&&cur==='onl')hostGame(onReady,reuse,att+1)},1500*(att+1));else if(!reuse){if(rly)ready();else netFail(why)}};
   setTimeout(()=>retry('timeout'),10000);peer.on('open',()=>{if(opened){if(cur==='onl'&&!net)nstat('');return}opened=true;if(reuse){myCode=code;nstat('backon');return}ready()});
   peer.on('disconnected',()=>{if(!net&&peer&&!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},500)});
   peer.on('error',err=>{if(err.type==='unavailable-id'){if(reuse)setTimeout(()=>{if(!net&&myCode===code&&cur==='onl')hostGame(null,code)},3000);else hostGame(onReady)}else if(!net){
@@ -2717,18 +2752,19 @@ async function joinGame(code,again,sat=0){
   code=(code||'').trim().toUpperCase();if(code.length!==5)return nstat('badcode',1);
   closeNet();waitT0=0;lastJoin=code;if(!again){joinT0=Date.now();nstat('connecting')}
   if(LOCAL){chan=new BroadcastChannel('tw-'+code);chan.onmessage=e=>onMsg(e.data);net={send:m=>chan.postMessage(m),close:()=>chan?.close()};ME='a';mode='online';net.send(hello('hello'));return}
-  try{await loadPeer();peer=new Peer()}catch(e){return netFail('script')}
+  const jr=setTimeout(()=>{if(!net&&!rly&&lastJoin===code)joinRelay(code)},window.__RLWAIT??5000);
+  try{await loadPeer();peer=new Peer()}catch(e){return}
   let tries=0,att=0,conn=null,up=false;const me=peer;
-  const sretry=why=>{if(peer!==me||up||net)return;try{me.destroy()}catch(e){}if(sat<3)setTimeout(()=>{if(peer===me&&!net)joinGame(code,1,sat+1)},1500*(sat+1));else{joinT0=0;netFail(why)}};
+  const sretry=why=>{if(peer!==me||up||net||rly)return;try{me.destroy()}catch(e){}if(sat<3)setTimeout(()=>{if(peer===me&&!net)joinGame(code,1,sat+1)},1500*(sat+1));else{joinT0=0;netFail(why)}};
   setTimeout(()=>sretry('timeout'),10000);
   // the host's game may be paused (e.g. they are still in WhatsApp): an unanswered try is dropped and tried again
   const go=()=>{if(peer!==me||net||me.destroyed)return;const a=++att;try{conn?.close()}catch(e){}
-    const c=conn=peer.connect('tidewild-'+code,{reliable:true,serialization:'json'});const w=wire(c);c.on('open',()=>{if(net)return;net=w;ME='a';mode='online';nstat('');net.send(hello('hello'))});
+    const c=conn=peer.connect('tidewild-'+code,{reliable:true,serialization:'json'});const w=wire(c);c.on('open',()=>{if(net||rly){try{c.close()}catch(e){}return}net=w;ME='a';mode='online';nstat('');net.send(hello('hello'))});
     setTimeout(()=>{if(a!==att||net||peer!==me)return;if(++tries>60)return nstat('nogame',1);nstat('waithost');if(me.disconnected){try{me.reconnect()}catch(e){}setTimeout(go,1500)}else go()},8000)};
   joinRetry=()=>{if(peer===me&&!net)go()};
   peer.on('open',()=>{up=true;go()});
   peer.on('disconnected',()=>{if(!net&&peer===me&&!me.destroyed)setTimeout(()=>{try{me.reconnect()}catch(e){}},1000)});
-  peer.on('error',err=>{if(g&&mode==='online')return;
+  peer.on('error',err=>{if(g&&mode==='online'||rly)return;
     if(!up&&err.type!=='peer-unavailable')return sretry(err.type);
     if(err.type==='peer-unavailable'&&tries<60){tries++;nstat('waithost');const a=att;setTimeout(()=>{if(a===att)go()},3000)}
     else if(err.type!=='peer-unavailable'&&err.type!=='network'&&err.type!=='server-error'&&err.type!=='socket-error'&&err.type!=='socket-closed'){joinT0=0;netFail(err.type)}
