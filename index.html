@@ -1545,7 +1545,7 @@ const thOf=id=>THM[THC[id]],thName=k=>THM[k]?(THM[k][3]?(LI()?'Marea':'Tide')+' 
 const nm=id=>DEF[id].n[0],tx=id=>DEF[id].t[LI()];
 
 /* ---------- places ---------- */
-const LART=['meadow','peak','pass','bridge','mirror','forge','library','flats','thorn','reef','island','volcano','light','market','cave','shrine','lagoon','glacier','endless','ruins','canyon','cove','arena'];
+const LART=['wreck','den','well','bazaar','mimic','drift','chart','meadow','peak','pass','bridge','mirror','forge','library','flats','thorn','reef','island','volcano','light','market','cave','shrine','lagoon','glacier','endless','ruins','canyon','cove','arena'];
 const LOC={
 meadow:{n:['Quiet meadow','Prado tranquilo'],t:['No special rule.','Sin regla especial.'],g:['#bfe8ff','#7fc8e8'],a:`<path d="M0 40Q30 30 60 40T120 38V60H0Z" fill="#5fae4f"/><circle cx="20" cy="48" r="2" fill="#fff"/><circle cx="50" cy="52" r="2" fill="#ffd36a"/><circle cx="90" cy="46" r="2" fill="#ff9ab0"/><circle cx="100" cy="14" r="7" fill="#fff6c8"/>`},
 bridge:{n:['Lantern bridge','Puente de faroles'],t:['All cards here get +1 power.','Todas las cartas aquí tienen +1 de poder.'],g:['#ffb37a','#c9533a'],a:`<path d="M0 44H120V60H0Z" fill="#2a3f5a"/><path d="M10 44Q60 14 110 44" stroke="#3a2a2a" stroke-width="4" fill="none"/><path d="M0 44H120" stroke="#3a2a2a" stroke-width="3"/><circle cx="30" cy="31" r="3" fill="#fff3b0"/><circle cx="60" cy="25" r="3" fill="#fff3b0"/><circle cx="90" cy="31" r="3" fill="#fff3b0"/>`},
@@ -3153,9 +3153,9 @@ function travel(el,a,b,d,live){
   else if(el==='ink'){c.fillStyle=P[1];c.beginPath();c.arc(q.x,q.y,11,0,TAU);c.fill();c.fillStyle=P[0];c.beginPath();c.arc(q.x-3,q.y-3,4,0,TAU);c.fill();spray(q.x,q.y,1,{col:P[1],kind:'ink',sp:[5,30],g:200,life:[.3,.6],size:[2,5],add:false})}});
  return d+ms}
 // what happens when it lands; good = gets stronger
-const THFX={blood:'blood',sun:'sun',wind:'wind',frost:'snow',sight:'eye',magic:'swap',blade:'tear'},IMP=(...a)=>impact(...a);
+const THFX={wild:'spore',bird:'feather',blood:'blood',sun:'sun',wind:'wind',frost:'snow',sight:'eye',magic:'swap',blade:'tear'},IMP=(...a)=>impact(...a);
 const FXS={bolt:'lightning',fire:'fire',water:'splash',wind:'smoke',vine:'leaf',arcane:'ring',rock:'rock',ice:'ice',ink:'ink',paper:'spark'};
-if(!RM)setTimeout(()=>['lightning','fire','splash','smoke','leaf','ring','rock','ice','ink','spark','bubble','slash','blood','sun','wind','snow','eye','swap','tear','card'].forEach(n=>{new Image().src='art/ui/fx-'+n+'.webp'}),2500);
+if(!RM)setTimeout(()=>['lightning','fire','splash','smoke','leaf','ring','rock','ice','ink','spark','bubble','slash','blood','sun','wind','snow','eye','swap','tear','card','spore','feather'].forEach(n=>{new Image().src='art/ui/fx-'+n+'.webp'}),2500);
 function fxSprite(n,pt,big,d){if(RM||!pt)return;setTimeout(()=>{const im=document.createElement('img');im.className='fxs';im.src='art/ui/fx-'+n+'.webp';im.alt='';
  im.style.transform=`translate(${pt.x}px,${pt.y}px)`;document.body.appendChild(im);const S=big?1.5:1.1,r=(Math.random()-.5)*30;
  im.animate([{transform:`translate(${pt.x}px,${pt.y}px) scale(.3) rotate(${r}deg)`,opacity:0},{transform:`translate(${pt.x}px,${pt.y}px) scale(${S}) rotate(${r}deg)`,opacity:1,offset:.3},{transform:`translate(${pt.x}px,${pt.y-14}px) scale(${S*1.15}) rotate(${r}deg)`,opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>im.remove()},d||0)}
