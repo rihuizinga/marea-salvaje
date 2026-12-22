@@ -2406,8 +2406,8 @@ function avsUI(){
   $('#avbig').innerHTML=avH(avSel);$('#avbig').classList.toggle('lk',!ok);
   $('#avnm').textContent=nm(avSel);$('#avinfo').textContent=ok?(inUse?tr('avinuse'):avHow(avSel)):avHow(avSel);
   const b=$('#avuse');b.hidden=!ok||inUse;b.textContent=tr('avuse');
-  $('#avsub').textContent=tr('avpick')+' · '+tr('avcount',{a:AVS.filter(avOk).length,b:AVS.length});
-  const order=[...AVS.filter(avOk),...AVS.filter(a=>!avOk(a))];
+  $('#avsub').textContent=tr('avpick');
+  const order=AVS.filter(avOk);
   $('#avgrid').innerHTML=order.map(id=>`<button type="button" class="avc ${avOk(id)?'':'lk'} ${id===save.av?'use':''} ${id===avSel?'sel':''}" data-av="${id}" aria-label="${nm(id)}"><span class="av">${avH(id)}</span>${avOk(id)?'':'<i class="lki"></i>'}</button>`).join('');
   sizeAv();
 }
