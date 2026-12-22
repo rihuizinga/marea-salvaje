@@ -1020,6 +1020,7 @@ html.wk .sh{display:none!important}
 .btn{padding-left:max(22px,13%);padding-right:max(22px,13%);white-space:nowrap}
 .frcode{display:flex;align-items:center;gap:8px;flex-wrap:nowrap!important}.frcode>span{flex:0 1 auto;min-width:0}
 #frcopy{flex:none;margin-left:auto;min-width:0;width:auto;padding:0 24px!important;font-size:16px}
+.thim{width:1.4em;height:1.4em;vertical-align:-.38em;margin-right:5px;display:inline-block}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -1537,7 +1538,7 @@ const cleanName=n=>String(n||'').replace(/\s+/g,' ').trim().slice(0,12);
 const DECK0=['wisp','mole','moth','fox','knight','witch','heron','tortoise','bell','ox','drake','seer'];
 const THM={fish:['🐟','Fish','Peces',1],shell:['🦀','Shellfish','Mariscos',1],jelly:['🪼','Jellies','Medusas',1],mammal:['🐋','Sea mammals','Mamíferos marinos',1],bird:['🐦','Seabirds','Aves marinas',1],mer:['🧜','Merfolk','Gente del mar',1],abyss:['🌑','Abyss','Abismo',1],blood:['🩸','Destroy','Destruir'],sun:['☀️','Energy','Energía'],bolt:['⚡','Combo','Combo'],wind:['🌪️','Move','Mover'],wild:['🌿','Grow','Crecer'],frost:['❄️','Protect','Proteger'],magic:['🔮','Change places','Cambiar lugares'],sight:['👁️','Foresee','Prever'],blade:['⚔️','Discard','Descartar']};
 const THC={};'shark angler lurker ray eel captain'.split(' ').forEach(i=>THC[i]='fish');'crab bonecrab twincrab clam hermit'.split(' ').forEach(i=>THC[i]='shell');'mirrorjelly kraken anemone squid moonjelly starfish'.split(' ').forEach(i=>THC[i]='jelly');'seal nest echo drum whalesong whale'.split(' ').forEach(i=>THC[i]='mammal');'gull wreckgull petrel parrot otter'.split(' ').forEach(i=>THC[i]='bird');'diver piper caller siren guardian riptide undertow keeper hopper pearl bottle'.split(' ').forEach(i=>THC[i]='mer');'abyss leviathan ghostship golem leech'.split(' ').forEach(i=>THC[i]='abyss');'fox drake bat hound raven countess'.split(' ').forEach(i=>THC[i]='blood');'wisp phoenix seer merchant sphinx colossus'.split(' ').forEach(i=>THC[i]='sun');'lion lsprite rod stormcaller thunderbird'.split(' ').forEach(i=>THC[i]='bolt');'eagle heron wsprite glider hawk monkey djinn'.split(' ').forEach(i=>THC[i]='wind');'sprout oak knight frog bee mole toad ivy elder'.split(' ').forEach(i=>THC[i]='wild');'ox bell troll tortoise hare gguard wolf'.split(' ').forEach(i=>THC[i]='frost');'witch fog apprentice hex mirrorwitch portal sage coven'.split(' ').forEach(i=>THC[i]='magic');'owl moth stargazer teller eye'.split(' ').forEach(i=>THC[i]='sight');'squire cursed rogue dancer saint'.split(' ').forEach(i=>THC[i]='blade');
-const thOf=id=>THM[THC[id]],thName=k=>THM[k]?(THM[k][3]?(LI()?'Marea':'Tide')+' · ':'')+THM[k][LI()?2:1]:'',thH=id=>{const k=THC[id];return k?`<span class="thc">${THM[k][3]?'🌊':''}${THM[k][0]} ${thName(k)}</span>`:''};
+const thOf=id=>THM[THC[id]],thName=k=>THM[k]?(THM[k][3]?(LI()?'Marea':'Tide')+' · ':'')+THM[k][LI()?2:1]:'',THI=k=>`<img class="thim" src="art/ui/th-${k}.webp" alt="">`,thH=id=>{const k=THC[id];return k?`<span class="thc">${THI(k)}${thName(k)}</span>`:''};
 const nm=id=>DEF[id].n[0],tx=id=>DEF[id].t[LI()];
 
 /* ---------- places ---------- */
@@ -2421,7 +2422,8 @@ const SO={cost:(a,b)=>DEF[a].c-DEF[b].c||DEF[a].p-DEF[b].p,costd:(a,b)=>DEF[b].c
 const LOCKI='<img class="lk" src="art/ui/icon-lock.webp" alt="">';
 const EFX=(k)=>id=>THC[id]===k,EFT=f=>id=>f(G[id]||[]);
 const EF={destroy:['🩸',id=>EFX('blood')(id)||EFT(AB.destroy)(id),'ab_destroy'],energy:['☀️',id=>EFX('sun')(id)||EFT(AB.energy)(id),'ab_energy'],combo:['⚡',EFX('bolt'),'bolt'],move:['🌪️',id=>EFX('wind')(id)||EFT(AB.move)(id),'ab_move'],grow:['🌿',id=>EFX('wild')(id)||EFT(AB.boost)(id),'wild'],weaken:['➖',EFT(AB.weaken),'ab_weaken'],protect:['❄️',EFX('frost'),'frost'],change:['🔮',EFX('magic'),'magic'],foresee:['👁️',EFX('sight'),'sight'],discard:['⚔️',id=>EFX('blade')(id)||(G[id]||[]).includes('discard'),'blade'],cards:['🃏',EFT(AB.cards),'ab_cards'],none:['○',EFT(AB.none),'ab_none']};
-const efLbl=k=>k==='all'?tr('ab_all'):k==='cards'?'🃏 '+(LI()?'Robar cartas':'Draw cards'):EF[k][0]+' '+(EF[k][2].startsWith('ab_')?tr(EF[k][2]):thName(EF[k][2]));
+const EFI={destroy:'blood',energy:'sun',combo:'bolt',move:'wind',grow:'wild',protect:'frost',change:'magic',foresee:'sight',discard:'blade'};
+const efLbl=k=>k==='all'?tr('ab_all'):k==='cards'?'🃏 '+(LI()?'Robar cartas':'Draw cards'):(EFI[k]?THI(EFI[k]):EF[k][0])+' '+(EF[k][2].startsWith('ab_')?tr(EF[k][2]):thName(EF[k][2]));
 const efOk=id=>cf.ef==='all'||EF[cf.ef][1](id);
 const thOk=id=>cf.th==='all'||THC[id]===cf.th||(cf.th==='tide'&&THM[THC[id]]?.[3]);
 const thLbl=k=>k==='all'?(LI()?'Todos':'All'):k==='tide'?(LI()?'🌊 Marea (todo)':'🌊 Tide (all)'):`${THM[k][3]?'🌊':''}${THM[k][0]} ${thName(k)}`;
