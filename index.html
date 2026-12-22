@@ -2020,7 +2020,7 @@ const MST=[
  {k:'cheapw',i:'cheap',d:1,w:3,c:[60,230]},
  {k:'bigg',i:'big',d:1,w:4,c:[55,210]}
 ];
-const MSN={d:3,w:5},MSB={d:100};
+const MSN={d:3,w:5},MSB={d:50};
 const ymd=t=>`${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`;
 const msDay=()=>ymd(new Date());
 const msWeek=()=>{const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()-((t.getDay()+6)%7));return ymd(t)};
@@ -2033,7 +2033,7 @@ function msSync(){
   if(m.d!==msDay()){m.d=msDay();m.dl=msPick(MSN.d,'d'+m.d);m.dsw=0;m.db=0;ch=true}
   if(m.w!==msWeek()){m.w=msWeek();m.wl=msPick(MSN.w,'w'+m.w);m.wsw=0;m.wb=0;ch=true}
   if(ch)persist();return m}
-const msT=k=>MST.find(t=>t.k===k);
+const msT=k=>MST.find(t=>t.k===k),msC=(t,s)=>Math.round(t.c[s==='d'?0:1]*(s==='d'?.5:.6)/5)*5;
 const msGoal=(t,s)=>t[s];
 function msText(x,s){const t=msT(x.k),n=msGoal(t,s),one=n===1;
   const k={games:one?'m_games1':'m_games',wins:one?'m_wins1':'m_wins',big10:one?'m_big101':'m_big10',sweep:one?'m_sweep':'m_sweepn',snapwin:one?'m_snapwin':'m_snapwinn',online:one?'m_online1':'m_online'}[x.k]||('m_'+x.k+(['big20','solo','low10','full','close','alwg','cheapw','bigg'].includes(x.k)&&!one?'n':''));
@@ -2063,7 +2063,7 @@ function msUI(){
   $$('#mstabs button').forEach(b=>{b.classList.toggle('on',b.dataset.ms===s);b.querySelector('.tb')?.remove();
     const k=b.dataset.ms,n=m[k+'l'].filter(x=>!x.c&&msDone(x,k)).length+(!m[k+'b']&&m[k+'l'].every(x=>x.c)?1:0);if(n)b.insertAdjacentHTML('beforeend',`<i class="tb">${n}</i>`)});
   const hrs=24-now.getHours(),dleft=(7-((now.getDay()+6)%7))-1;
-  const row=(x,i)=>{const t=msT(x.k),goal=msGoal(t,s),dn=msDone(x,s),rdy=dn&&!x.c,coins=t.c[s==='d'?0:1];
+  const row=(x,i)=>{const t=msT(x.k),goal=msGoal(t,s),dn=msDone(x,s),rdy=dn&&!x.c,coins=msC(t,s);
     return `<div class="mi ${rdy?'rdy':''} ${x.c?'cl':''}" data-i="${i}"><span class="mic"><svg viewBox="0 0 24 24">${MSI[t.i]}</svg></span>
      <div><b>${msText(x,s)}</b><div class="mbar"><i style="width:${Math.min(100,x.n/goal*100)}%"></i><span>${Math.min(x.n,goal)} / ${goal}</span></div></div>
      <div class="mr"><span class="mrw"><i></i>${coins}</span>${x.c?`<span class="mck">✓ ${tr('ms_done')}</span>`:rdy?`<button class="btn sm" type="button" data-cl="${i}">${tr('claim')}</button>`:`<button class="msw ${msArm===s+i?'arm':''}" type="button" data-sw="${i}">↻ ${msArm===s+i?tr('sh_sure'):tr('ms_swap')}</button>`}</div></div>`};
@@ -2079,7 +2079,7 @@ $('#msback').addEventListener('click',()=>show(rtBack||'home'));
 $('#msrt').addEventListener('click',e=>{const b=e.target.closest('[data-rt2]');if(!b||b.dataset.rt2==='ms')return;fx('tap');rtTab=b.dataset.rt2;rtPage=null;show('rt')});
 $('#msl').addEventListener('click',e=>{
   const m=msSync(),s=msTab,L=m[s+'l'];
-  const cl=e.target.closest('[data-cl]');if(cl){const x=L[+cl.dataset.cl];if(!x||x.c||!msDone(x,s))return;x.c=1;const r=grant({type:'coins',n:msT(x.k).c[s==='d'?0:1]});persist();tbUI();msUI();
+  const cl=e.target.closest('[data-cl]');if(cl){const x=L[+cl.dataset.cl];if(!x||x.c||!msDone(x,s))return;x.c=1;const r=grant({type:'coins',n:msC(msT(x.k),s)});persist();tbUI();msUI();
     const el=$(`#msl .mi[data-i="${cl.dataset.cl}"]`);el?.classList.add('got');fx('unlock');burst();toast(tr('coinsg',{n:r.n}));return}
   if(e.target.closest('[data-cb]')){if(m[s+'b']||!L.every(x=>x.c))return;m[s+'b']=1;const r=s==='d'?grant({type:'coins',n:MSB.d}):grant({type:'card'});persist();tbUI();msUI();showRewards([r],tr(s==='d'?'ms_bonus_d':'ms_bonus_w'));return}
   const sw=e.target.closest('[data-sw]');if(sw){const i=+sw.dataset.sw,key=s+'sw';
@@ -2093,7 +2093,7 @@ $('#msl').addEventListener('click',e=>{
 function finishLocal(){
   if(doneGid===g.gid)return;doneGid=g.gid;
   const r=g.res,won=r.win===ME,lost=r.win===O(ME);
-  const coins=won?50:lost?20:30,nb=won?12:7,pool=g.played[ME].filter(i=>IDS.includes(i)),gain={};
+  const coins=won?25:lost?10:15,nb=won?12:7,pool=g.played[ME].filter(i=>IDS.includes(i)),gain={};
   const src=pool.length?pool:save.deck;
   for(let i=0;i<nb;i++){const id=rnd(src);gain[id]=(gain[id]||0)+1}
   const dc=won?g.cubes:lost?-g.cubes:0;
@@ -2884,14 +2884,14 @@ $('#rt').addEventListener('click',e=>{
 let shBack='home',shArm=null;
 const dayKey=()=>{const d=new Date();return d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
 const seeded=(a,k)=>{let x=(k*2654435761)>>>0;const r=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296};const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-const PACKS=[{k:1,lo:1,hi:2,nm:'tide',cost:150,c1:'#33e1ff',c2:'#0a5a7a'},{k:2,lo:3,hi:4,nm:'deep',cost:250,c1:'#7a5cff',c2:'#26145e'},{k:3,lo:5,hi:9,nm:'legend',cost:400,c1:'#ffc233',c2:'#8a3a00'},{k:4,lo:0,hi:9,cost:120,c1:'#2fd4c4',c2:'#0b3b3f',nm:'mystery'},{k:7,cost:300,c1:'#e6ecff',c2:'#3a3f55',nm:'theme',th:1},{k:6,cost:200,c1:'#3ee07a',c2:'#0d4a22',nm:'boost',boost:1,n:3},{k:5,lo:0,hi:9,cost:700,c1:'#ffd84a',c2:'#0a6a8a',nm:'mega',n:3}];
+const PACKS=[{k:1,lo:1,hi:2,nm:'tide',cost:300,c1:'#33e1ff',c2:'#0a5a7a'},{k:2,lo:3,hi:4,nm:'deep',cost:500,c1:'#7a5cff',c2:'#26145e'},{k:3,lo:5,hi:9,nm:'legend',cost:800,c1:'#ffc233',c2:'#8a3a00'},{k:4,lo:0,hi:9,cost:250,c1:'#2fd4c4',c2:'#0b3b3f',nm:'mystery'},{k:7,cost:600,c1:'#e6ecff',c2:'#3a3f55',nm:'theme',th:1},{k:6,cost:400,c1:'#3ee07a',c2:'#0d4a22',nm:'boost',boost:1,n:3},{k:5,lo:0,hi:9,cost:1400,c1:'#ffd84a',c2:'#0a6a8a',nm:'mega',n:3}];
 const LANDS=['blood','sun','bolt','wind','wild','frost','magic','sight','blade'],thDay=()=>seeded(LANDS,dayKey()+31)[0],BOOSTN=10;
 const packCands=p=>p.boost?IDS.filter(i=>!locked(i)&&save.cards[i]):p.th?IDS.filter(i=>THC[i]===thDay()):IDS.filter(i=>DEF[i].c>=p.lo&&DEF[i].c<=p.hi);
 const pkSub=p=>tr('pk'+p.k+'s',{t:p.th?thName(thDay()):''});
 const PKDUP=8;
 // each pack shows 6 cards; locked cards come first so a pack can always give something new
 function packPool(p){const all=seeded(packCands(p),dayKey()+p.k*97);const lk=all.filter(locked),own=all.filter(i=>!locked(i));return [...lk.slice(0,3),...own].slice(0,6).concat(lk.slice(3)).slice(0,6)}
-const cardPrice=id=>200+60*DEF[id].c,AVPRICE=120;
+const cardPrice=id=>300+100*DEF[id].c,AVPRICE=200;
 const shopCards=()=>seeded(NEWC.filter(locked),dayKey()).slice(0,6);
 const shopAvs=()=>AVB.filter(a=>!avOk(a));
 const price=n=>`<span class="prc"><i></i>${n}</span>`;
