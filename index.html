@@ -1023,6 +1023,7 @@ html.wk .sh{display:none!important}
 .frcode{display:flex;align-items:center;gap:8px;flex-wrap:nowrap!important}.frcode>span{flex:0 1 auto;min-width:0}
 #frcopy{flex:none;margin-left:auto;min-width:0;width:auto;padding:0 24px!important;font-size:16px}
 .thim{width:1.4em;height:1.4em;vertical-align:-.38em;margin-right:5px;display:inline-block}
+.fbi{width:24px;height:24px;vertical-align:-6px;margin-right:6px}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -2456,8 +2457,8 @@ function collUI(){
   $('#frst').textContent=LI()?'Restablecer':'Reset';$('#frst').hidden=!dirty;
   fs.scrollLeft=sl;
   $('#fab').innerHTML=`<span>${tr('f_ab')}</span><b>${abIco(cf.ab)}${tr('ab_'+cf.ab)}</b>`;$('#fab').classList.toggle('on',cf.ab!=='all');
-  $('#fso').innerHTML=`⇅ ${tr('f_sort')}${cf.so==='up'&&r?`<em>${r}</em>`:''}`;
-  {const nf=(cf.st!=='all')+(!!cf.cost)+(cf.ab!=='all')+(cf.th!=='all')+(cf.ef!=='all');$('#ffb').innerHTML=`⚲ ${LI()?'Filtrar':'Filter'}${nf?`<em>${nf}</em>`:''}`;$('#ffb').classList.toggle('on',!!nf)}
+  $('#fso').innerHTML=`<img class="fbi" src="art/ui/icon-sort.webp" alt="">${tr('f_sort')}${cf.so==='up'&&r?`<em>${r}</em>`:''}`;
+  {const nf=(cf.st!=='all')+(!!cf.cost)+(cf.ab!=='all')+(cf.th!=='all')+(cf.ef!=='all');$('#ffb').innerHTML=`<img class="fbi" src="art/ui/icon-filter.webp" alt="">${LI()?'Filtrar':'Filter'}${nf?`<em>${nf}</em>`:''}`;$('#ffb').classList.toggle('on',!!nf)}
   $('#fsht').textContent=LI()?'Filtrar':'Filter';$('#fdone').textContent=LI()?'Listo':'Done';
   $('#fth').innerHTML=`<span>${LI()?'Tema':'Theme'}</span><b>${thLbl(cf.th)}</b>`;$('#fth').classList.toggle('on',cf.th!=='all');
   const el=$('#cgrid'),st=el.scrollTop,ids=collList();
@@ -2883,7 +2884,7 @@ $('#rt').addEventListener('click',e=>{
 let shBack='home',shArm=null;
 const dayKey=()=>{const d=new Date();return d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
 const seeded=(a,k)=>{let x=(k*2654435761)>>>0;const r=()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296};const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-const PACKS=[{k:1,lo:1,hi:2,cost:150,c1:'#33e1ff',c2:'#0a5a7a'},{k:2,lo:3,hi:4,cost:250,c1:'#7a5cff',c2:'#26145e'},{k:3,lo:5,hi:9,cost:400,c1:'#ffc233',c2:'#8a3a00'},{k:4,lo:0,hi:9,cost:120,c1:'#2fd4c4',c2:'#0b3b3f',nm:'mystery'},{k:7,cost:300,c1:'#e6ecff',c2:'#3a3f55',nm:'theme',th:1},{k:6,cost:200,c1:'#3ee07a',c2:'#0d4a22',nm:'boost',boost:1,n:3},{k:5,lo:0,hi:9,cost:700,c1:'#ffd84a',c2:'#0a6a8a',nm:'mega',n:3}];
+const PACKS=[{k:1,lo:1,hi:2,nm:'tide',cost:150,c1:'#33e1ff',c2:'#0a5a7a'},{k:2,lo:3,hi:4,nm:'deep',cost:250,c1:'#7a5cff',c2:'#26145e'},{k:3,lo:5,hi:9,nm:'legend',cost:400,c1:'#ffc233',c2:'#8a3a00'},{k:4,lo:0,hi:9,cost:120,c1:'#2fd4c4',c2:'#0b3b3f',nm:'mystery'},{k:7,cost:300,c1:'#e6ecff',c2:'#3a3f55',nm:'theme',th:1},{k:6,cost:200,c1:'#3ee07a',c2:'#0d4a22',nm:'boost',boost:1,n:3},{k:5,lo:0,hi:9,cost:700,c1:'#ffd84a',c2:'#0a6a8a',nm:'mega',n:3}];
 const LANDS=['blood','sun','bolt','wind','wild','frost','magic','sight','blade'],thDay=()=>seeded(LANDS,dayKey()+31)[0],BOOSTN=10;
 const packCands=p=>p.boost?IDS.filter(i=>!locked(i)&&save.cards[i]):p.th?IDS.filter(i=>THC[i]===thDay()):IDS.filter(i=>DEF[i].c>=p.lo&&DEF[i].c<=p.hi);
 const pkSub=p=>tr('pk'+p.k+'s',{t:p.th?thName(thDay()):''});
@@ -3152,12 +3153,13 @@ function travel(el,a,b,d,live){
   else if(el==='ink'){c.fillStyle=P[1];c.beginPath();c.arc(q.x,q.y,11,0,TAU);c.fill();c.fillStyle=P[0];c.beginPath();c.arc(q.x-3,q.y-3,4,0,TAU);c.fill();spray(q.x,q.y,1,{col:P[1],kind:'ink',sp:[5,30],g:200,life:[.3,.6],size:[2,5],add:false})}});
  return d+ms}
 // what happens when it lands; good = gets stronger
+const THFX={blood:'blood',sun:'sun',wind:'wind',frost:'snow',sight:'eye',magic:'swap',blade:'tear'},IMP=(...a)=>impact(...a);
 const FXS={bolt:'lightning',fire:'fire',water:'splash',wind:'smoke',vine:'leaf',arcane:'ring',rock:'rock',ice:'ice',ink:'ink',paper:'spark'};
-if(!RM)setTimeout(()=>['lightning','fire','splash','smoke','leaf','ring','rock','ice','ink','spark','bubble','slash'].forEach(n=>{new Image().src='art/ui/fx-'+n+'.webp'}),2500);
+if(!RM)setTimeout(()=>['lightning','fire','splash','smoke','leaf','ring','rock','ice','ink','spark','bubble','slash','blood','sun','wind','snow','eye','swap','tear','card'].forEach(n=>{new Image().src='art/ui/fx-'+n+'.webp'}),2500);
 function fxSprite(n,pt,big,d){if(RM||!pt)return;setTimeout(()=>{const im=document.createElement('img');im.className='fxs';im.src='art/ui/fx-'+n+'.webp';im.alt='';
  im.style.transform=`translate(${pt.x}px,${pt.y}px)`;document.body.appendChild(im);const S=big?1.5:1.1,r=(Math.random()-.5)*30;
  im.animate([{transform:`translate(${pt.x}px,${pt.y}px) scale(.3) rotate(${r}deg)`,opacity:0},{transform:`translate(${pt.x}px,${pt.y}px) scale(${S}) rotate(${r}deg)`,opacity:1,offset:.3},{transform:`translate(${pt.x}px,${pt.y-14}px) scale(${S*1.15}) rotate(${r}deg)`,opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>im.remove()},d||0)}
-function impact(el,pt,good,big){const P=PAL[el];fxSprite(good?(el==='bolt'?'lightning':el==='vine'||el==='wind'?'leaf':el==='water'?'bubble':'spark'):(FXS[el]||'spark'),pt,big);
+function impact(el,pt,good,big,ts){const P=PAL[el];fxSprite(ts&&!(good&&ts==='tear')?ts:good?(el==='bolt'?'lightning':el==='vine'||el==='wind'?'leaf':el==='water'?'bubble':'spark'):(FXS[el]||'spark'),pt,big);
  if(good){spray(pt.x,pt.y,big?26:16,{col:['#7aec6a','#ffe27a','#fff'],sp:[30,140],g:-120,life:[.5,.9],size:[2.5,5],kind:'spark'});
   VFX.add(0,520,(c,p)=>{c.globalCompositeOperation='lighter';c.globalAlpha=1-p;c.strokeStyle='#7aec6a';c.lineWidth=5*(1-p)+1;c.shadowColor='#7aec6a';c.shadowBlur=14;c.beginPath();c.ellipse(pt.x,pt.y,18+p*40,10+p*20,0,0,TAU);c.stroke()});return}
  const n=big?34:20;
@@ -3227,6 +3229,7 @@ function fxRun(P){const H=new Map();if(!g)return H;
 function fxEntry(E,P,H){
  const bel=k=>document.querySelector(`#board .card[data-k="${k}"]`),brect=k=>{const e=bel(k);const r=e&&e.getBoundingClientRect();return okR(r)?r:P.b.get(k)?.r};
  const hand=s=>s===ME?($('#hand').getBoundingClientRect()):$('#avo').getBoundingClientRect(),deckR=s=>s===ME&&$('#deckp')?$('#deckp').getBoundingClientRect():$('#avo').getBoundingClientRect();
+ const ths=E.id?THFX[THC[E.id]]:null,impact=(e,p,gd,bg)=>IMP(e,p,gd,bg,ths);
  const el=E.id?elOf(E.id):null,sr=E.k!=null?brect(E.k):null,a=sr?ctr(sr):null,D=E.id?560:80;let i=0;
  const go=(target,good,k,opt={})=>{const b=ctr(target),d=D+(i++)*90;
   if(!a){aura(opt.el||'vine',target,good,d);if(k!=null)H.set(k,d+250);hitEl(k!=null?bel(k):null,good,d+250);return d+250}
@@ -3242,7 +3245,7 @@ function fxEntry(E,P,H){
      if(sticky){const node=bel(v.k);const live=()=>{const r=node&&node.getBoundingClientRect();return okR(r)?ctr(r):ctr(n)};travel(el==='vine'?'vine':el,ctr(o),ctr(n),t,live)}
      setTimeout(()=>{const nr=brect(v.k);if(nr)impact(el,ctr(nr),false)},t+520);break}
    case'spawn':{const r=brect(v.k);if(r){if(a){const t=travel(el,a,ctr(r),D+(i++)*90);H.set(v.k,t);setTimeout(()=>impact(el,ctr(r),true),t)}}break}
-   case'gift':case'draw':{if(!a)break;const r=hand(v.s);const t=travel('paper',a,ctr(r),D+(i++)*90);H.set('hand'+v.s,t);break}
+   case'gift':case'draw':{if(!a)break;const r=hand(v.s);const t=travel('paper',a,ctr(r),D+(i++)*90);if(v.t==='gift')fxSprite('card',ctr(r),1,t);H.set('hand'+v.s,t);break}
    case'discard':{const r=hand(v.s);if(!a){H.set('hand'+v.s,0);break}const t=travel(el==='paper'?'fire':el,a,ctr(r),D+(i++)*90);setTimeout(()=>impact('fire',ctr(r),false),t);H.set('hand'+v.s,t);break}
    case'handup':case'handdown':{const r=hand(v.s);if(!a)break;const t=travel(v.t==='handup'?'paper':el,a,ctr(r),D+(i++)*90);setTimeout(()=>impact(el,ctr(r),v.t==='handup'),t);H.set('hand'+v.s,t);break}
    case'deckup':case'deckdown':{const r=deckR(v.s);if(!a)break;const t=travel(v.t==='deckup'?'paper':el,a,ctr(r),D+(i++)*90);setTimeout(()=>impact(el,ctr(r),v.t==='deckup'),t);H.set('deck'+v.s,t);break}
