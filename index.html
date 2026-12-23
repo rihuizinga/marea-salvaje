@@ -3493,18 +3493,30 @@ setInterval(()=>{
 /* ---------- tilt with the phone (3D cards) ---------- */
 let gyroAsked=false;const GYMAX=28,GYGAIN=1;
 function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--gx',rx.toFixed(2)+'deg');r.style.setProperty('--gy',ry.toFixed(2)+'deg');r.style.setProperty('--px',(ry/28).toFixed(3));r.style.setProperty('--py',(rx/28).toFixed(3));r.classList.add('gyro')}
-/* The card only follows a pirouette: spinning the phone around the vertical axis
-   (turning left or right). Tilting forward, back or sideways does not move it.
-   The rotation sensor measures how fast the phone spins; we keep only the part around
-   "up" (found from gravity), add it up into an angle, and let it ease back slowly. */
-const Gy={u:null,g:[0,0],o:[0,0],t:[0,0],c:[0,0],mlast:0,run:false,frame:0,yaw:0};
+/* Two movements, each on its own axis of the card:
+   - spinning the phone around the vertical axis (a pirouette) turns the card left/right
+   - tilting the phone up or down tilts the card up/down, 1:1
+   Rolling the phone sideways does nothing.
+   Spin: the rotation sensor, keeping only the part around "up" (found from gravity),
+   added up into an angle that eases back slowly. Tilt: the real angle from gravity;
+   the angle you hold the phone at slowly becomes the new "straight". */
+const Gy={u:null,b:null,g:[0,0],o:[0,0],t:[0,0],c:[0,0],last:0,mlast:0,run:false,frame:0,yaw:0,pitch:0};
 function gyKick(){if(!Gy.run){Gy.run=true;Gy.frame=0;requestAnimationFrame(gyLoop)}}
+function gyAng(){const so=screen.orientation;return((so&&so.angle!=null)?so.angle:(window.orientation||0))*Math.PI/180}
 function onOri(e){
   if(e.beta==null||e.gamma==null)return;
-  const R=Math.PI/180,b=e.beta*R,g=e.gamma*R;
-  // which way is "up" for the phone, in the phone's own directions
-  Gy.u=[-Math.cos(b)*Math.sin(g),Math.sin(b),Math.cos(b)*Math.cos(g)];
+  const R=Math.PI/180,b=e.beta*R,g=e.gamma*R,a=gyAng();
+  const x=-Math.cos(b)*Math.sin(g),y=Math.sin(b),z=Math.cos(b)*Math.cos(g);
+  Gy.u=[x,y,z];
+  const sy=-x*Math.sin(a)+y*Math.cos(a);
+  const pitch=Math.atan2(sy,z)/R,wrap=v=>((v+540)%360)-180;
+  const now=performance.now(),dt=Gy.last?Math.min(.25,(now-Gy.last)/1000):0;Gy.last=now;
+  if(Gy.b==null)Gy.b=pitch;
+  const dp=wrap(pitch-Gy.b);
+  Gy.b=wrap(Gy.b+dp*(1-Math.exp(-dt/(Math.abs(dp)>45?1:25))));
+  Gy.pitch=wrap(pitch-Gy.b);Gy.g[0]=-Gy.pitch*GYGAIN;
   if(typeof gyPose==='function')gyPose(e);
+  gyKick();
 }
 function onMot(e){
   const r=e.rotationRate;if(!r||r.alpha==null||r.beta==null||r.gamma==null)return;
@@ -3525,7 +3537,7 @@ function gyLoop(t){
   gyApply(Gy.c[0],Gy.c[1]);
   if(Math.abs(Gy.t[0]-Gy.c[0])+Math.abs(Gy.t[1]-Gy.c[1])+Math.abs(Gy.o[0])+Math.abs(Gy.o[1])>.03)requestAnimationFrame(gyLoop);else Gy.run=false;
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){Gy.b=null;Gy.last=0;Gy.mlast=0;Gy.o=[0,0]}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){Gy.b=null;Gy.last=0;Gy.mlast=0;Gy.o=[0,0];Gy.g=[0,0]}});
 addEventListener('orientationchange',()=>{Gy.b=null;Gy.o=[0,0]});
 function gyAsk(){const p=[];
   for(const E of [window.DeviceOrientationEvent,window.DeviceMotionEvent])if(E&&typeof E.requestPermission==='function')p.push(E.requestPermission().catch(()=>'denied'));
