@@ -3491,42 +3491,59 @@ setInterval(()=>{
 },250);
 
 /* ---------- tilt with the phone (3D cards) ---------- */
-let gyroAsked=false;const GYMAX=18;
-/* Tilt from the phone's gravity direction instead of raw angles: no jumps when the
-   phone is held upright, works in landscape, whatever angle you hold it at becomes "flat"
-   (slowly), and the movement is smoothed every frame so it never jitters or snaps. */
-const Gy={b:null,t:[0,0],c:[0,0],last:0,run:false,frame:0};
+let gyroAsked=false;const GYMAX=22;
+function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--gx',rx.toFixed(2)+'deg');r.style.setProperty('--gy',ry.toFixed(2)+'deg');r.style.setProperty('--px',(ry/22).toFixed(3));r.style.setProperty('--py',(rx/22).toFixed(3));r.classList.add('gyro')}
+/* Card tilt from two phone sensors, like holding a real card:
+   1. gravity (which way is down): tilting forward/back and sideways. Smooth through
+      every angle, also when the phone is held upright. The angle you hold the phone at
+      slowly becomes the new "flat".
+   2. the rotation sensor: quick turns of the wrist, including turning left/right while
+      holding the phone upright, which gravity alone can't see. These kick the card and
+      then ease back.
+   Everything is smoothed every frame, so it never jitters or snaps. */
+const Gy={b:null,g:[0,0],o:[0,0],t:[0,0],c:[0,0],up:0,last:0,mlast:0,run:false,frame:0};
+function gyAng(){const so=screen.orientation;return((so&&so.angle!=null)?so.angle:(window.orientation||0))*Math.PI/180}
+function gyKick(){if(!Gy.run){Gy.run=true;Gy.frame=0;requestAnimationFrame(gyLoop)}}
 function onOri(e){
   if(e.beta==null||e.gamma==null)return;
-  const R=Math.PI/180,b=e.beta*R,g=e.gamma*R;
+  const R=Math.PI/180,b=e.beta*R,g=e.gamma*R,a=gyAng();
   const x=-Math.cos(b)*Math.sin(g),y=Math.sin(b);
-  const so=screen.orientation;const a=((so&&so.angle!=null)?so.angle:(window.orientation||0))*R;
   const sx=x*Math.cos(a)+y*Math.sin(a),sy=-x*Math.sin(a)+y*Math.cos(a);
+  Gy.up=Math.min(1,Math.abs(Math.sin(b)));
   const now=performance.now(),dt=Gy.last?Math.min(.25,(now-Gy.last)/1000):0;Gy.last=now;
   if(!Gy.b)Gy.b=[sx,sy];
   const dx=sx-Gy.b[0],dy=sy-Gy.b[1];
-  const k=1-Math.exp(-dt/(Math.hypot(dx,dy)>.55?.5:5));Gy.b[0]+=dx*k;Gy.b[1]+=dy*k;
-  const soft=v=>GYMAX*Math.tanh(v*48/GYMAX);
-  Gy.t=[soft(-(sy-Gy.b[1])),soft(-(sx-Gy.b[0]))];
-  if(!Gy.run){Gy.run=true;Gy.frame=0;requestAnimationFrame(gyLoop)}
+  const k=1-Math.exp(-dt/(Math.hypot(dx,dy)>.6?.8:9));Gy.b[0]+=dx*k;Gy.b[1]+=dy*k;
+  Gy.g=[-(sy-Gy.b[1])*95,-(sx-Gy.b[0])*95];
+  if(typeof gyPose==='function')gyPose(e);
+  gyKick();
+}
+function onMot(e){
+  const r=e.rotationRate;if(!r||r.beta==null||r.gamma==null)return;
+  const now=performance.now(),dt=Gy.mlast?Math.min(.1,(now-Gy.mlast)/1000):0;Gy.mlast=now;
+  const a=gyAng(),rb=r.beta*Math.cos(a)+r.gamma*Math.sin(a),rg=-r.beta*Math.sin(a)+r.gamma*Math.cos(a);
+  // gravity already covers turning the phone forward/back; the rotation sensor adds the
+  // left/right turn, which matters most when the phone is held upright
+  Gy.o[1]+=rg*dt*1.1*Gy.up;Gy.o[0]-=rb*dt*.35;
+  const d=Math.exp(-dt/.9);Gy.o[0]*=d;Gy.o[1]*=d;
+  gyKick();
 }
 function gyLoop(t){
   const dt=Gy.frame?Math.min(.05,(t-Gy.frame)/1000):.016;Gy.frame=t;
-  const k=1-Math.exp(-dt/.09);
+  const soft=v=>GYMAX*Math.tanh(v/GYMAX);
+  Gy.t=[soft(Gy.g[0]+Gy.o[0]),soft(Gy.g[1]+Gy.o[1])];
+  const k=1-Math.exp(-dt/.07);
   Gy.c[0]+=(Gy.t[0]-Gy.c[0])*k;Gy.c[1]+=(Gy.t[1]-Gy.c[1])*k;
   gyApply(Gy.c[0],Gy.c[1]);
-  if(Math.abs(Gy.t[0]-Gy.c[0])+Math.abs(Gy.t[1]-Gy.c[1])>.03)requestAnimationFrame(gyLoop);else Gy.run=false;
+  if(Math.abs(Gy.t[0]-Gy.c[0])+Math.abs(Gy.t[1]-Gy.c[1])+Math.abs(Gy.o[0])+Math.abs(Gy.o[1])>.03)requestAnimationFrame(gyLoop);else Gy.run=false;
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){Gy.b=null;Gy.last=0}});
-addEventListener('orientationchange',()=>{Gy.b=null});
-function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--gx',rx.toFixed(2)+'deg');r.style.setProperty('--gy',ry.toFixed(2)+'deg');r.style.setProperty('--px',(ry/18).toFixed(3));r.style.setProperty('--py',(rx/18).toFixed(3));r.classList.add('gyro')}
-// Android and most browsers send tilt straight away; iPhone asks once, on the first tap
-if(!RM&&window.DeviceOrientationEvent)addEventListener('deviceorientation',onOri);
-function gyroStart(){
-  if(gyroAsked||RM)return;gyroAsked=true;
-  const D=window.DeviceOrientationEvent;
-  try{if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})}catch(e){}
-}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){Gy.b=null;Gy.last=0;Gy.mlast=0;Gy.o=[0,0]}});
+addEventListener('orientationchange',()=>{Gy.b=null;Gy.o=[0,0]});
+function gyAsk(){const p=[];
+  for(const E of [window.DeviceOrientationEvent,window.DeviceMotionEvent])if(E&&typeof E.requestPermission==='function')p.push(E.requestPermission().catch(()=>'denied'));
+  return Promise.all(p)}
+if(!RM){addEventListener('deviceorientation',onOri);addEventListener('devicemotion',onMot)}
+function gyroStart(){if(gyroAsked||RM)return;gyroAsked=true;try{gyAsk()}catch(e){}}
 document.addEventListener('click',gyroStart);
 
 /* ---------- boot ---------- */
