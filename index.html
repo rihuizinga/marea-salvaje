@@ -1052,6 +1052,7 @@ html[lang=es] #end{font-size:16px!important}
 #roomp.hot{animation:roomPulse 1s ease-in-out infinite alternate}
 @keyframes roomPulse{to{filter:drop-shadow(0 6px 10px #000c) drop-shadow(0 0 10px #ffc233) brightness(1.12)}}
 body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
+#fra{color:#ffd84a;margin-top:10px}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -1222,7 +1223,7 @@ waitf:'Waiting for your friend to finish their turn…',
 won:'You won!',lost:'You lost',draw:'It’s a draw',whyw:'You won {n} of 3 places.',whyt:'Places were tied, so total power decided it.',
 youret:'You retreated.',theyret:'Your opponent retreated.',nocubes:'No cubes change hands',
 rewards:'Rewards',coinsg:'+{n} coins',boost:'{c} +{n} boost',boosts:'{c} +{n} boosts',
-again:'Play again',rematch:'Rematch',upgrade:'Upgrade cards',waitre:'Waiting for your friend…',friendwants:'Your friend wants a rematch!',backroom:'Back to your game with {n}',backroom0:'Back to your friend game',
+again:'Play again',rematch:'Rematch',upgrade:'Upgrade cards',waitre:'Waiting for your friend…',friendwants:'Your friend wants a rematch!',backroom:'Back to your game with {n}',backroom0:'Back to your friend game',backin:'back in {t}',frcards:'{n} is updating their cards · {t}',yourfriend:'Your friend',
 mytitle:'My cards',back:'Back',colllead:'Tap a card to see it, upgrade it, or add it to your deck.',
 deckline:'Your deck: {n} of 12 cards',indeck:'In deck',bo:'{a}/{b} boosts',readyup:'Upgrade!',full:'Fully upgraded',coins:'{n} coins',
 costs:'{c} energy · {p} power',looks:'Looks: tap one to preview it',preview:' (preview)',next:'Next look: {l}.',boN:'Boosts {a}/{b}',coN:'Coins {a}/{b}',
@@ -1254,7 +1255,7 @@ waitf:'Esperando a que tu amigo termine su turno…',
 won:'¡Has ganado!',lost:'Has perdido',draw:'Empate',whyw:'Ganaste {n} de 3 lugares.',whyt:'Los lugares quedaron empatados, así que decidió el poder total.',
 youret:'Te has retirado.',theyret:'Tu rival se ha retirado.',nocubes:'Nadie gana cubos',
 rewards:'Recompensas',coinsg:'+{n} monedas',boost:'{c} +{n} impulso',boosts:'{c} +{n} impulsos',
-again:'Jugar otra vez',rematch:'Revancha',upgrade:'Mejorar cartas',waitre:'Esperando a tu amigo…',friendwants:'¡Tu amigo quiere la revancha!',backroom:'Volver a la partida con {n}',backroom0:'Volver a la partida con tu amigo',
+again:'Jugar otra vez',rematch:'Revancha',upgrade:'Mejorar cartas',waitre:'Esperando a tu amigo…',friendwants:'¡Tu amigo quiere la revancha!',backroom:'Volver a la partida con {n}',backroom0:'Volver a la partida con tu amigo',backin:'vuelves en {t}',frcards:'{n} está mejorando sus cartas · {t}',yourfriend:'Tu amigo',
 mytitle:'Mis cartas',back:'Volver',colllead:'Toca una carta para verla, mejorarla o meterla en tu mazo.',
 deckline:'Tu mazo: {n} de 12 cartas',indeck:'En el mazo',bo:'{a}/{b} impulsos',readyup:'¡Mejórala!',full:'Mejora completa',coins:'{n} monedas',
 costs:'{c} de energía · {p} de poder',looks:'Aspectos: toca uno para verlo',preview:' (vista previa)',next:'Siguiente aspecto: {l}.',boN:'Impulsos {a}/{b}',coN:'Monedas {a}/{b}',
@@ -1797,7 +1798,7 @@ function newGame(){
   for(const d of[dp,da]){const i=d.findIndex(x=>DEF[x.id].c===1);if(i>=0)[d[i],d[d.length-1]]=[d[d.length-1],d[i]]}
   g={gid:Math.random().toString(36).slice(2),turn:0,phase:'play',locs:locs.map(id=>({id,cards:{p:[],a:[]}})),hand:{p:[],a:[]},deck:{p:dp,a:da},queue:[],en:{p:0,a:0},played:{p:[],a:[]},tut,who:{p:{n:cleanName(save.name),av:save.av,fid:save.fid,c:save.cubes|0},a:mode==='solo'?{n:rnd(BOTS),av:rnd(AVB),c:Math.max(0,(save.cubes|0)+Math.round((Math.random()-.5)*20))}:{n:remote.name||'',av:remote.av,fid:remote.fid,c:remote.c|0}},uid:100,cubes:1,pend:0,snapped:{p:false,a:false},first:'p',res:null};
   for(let i=0;i<2;i++){draw('p');draw('a')}
-  doneGid=null;local=null;wantAgain=false;friendWants=false;remote.again=false;remote.plays=null;sel=null;waiting=false;busy=false;
+  doneGid=null;local=null;wantAgain=false;friendWants=false;remote.again=false;awayEnd=0;frAway=0;awaySent=false;remote.plays=null;sel=null;waiting=false;busy=false;
   show(null);startTurn();
 }
 function turnMsg(){
@@ -2374,7 +2375,7 @@ $('#seeres').addEventListener('click',()=>{fx('tap');show('over')});
 function show(id){try{tbUI();if(id==='avs')nameUI()}catch(e){}
   if(id!=='over')$('#gr').classList.remove('on','claim');
   document.body.classList.toggle('hasnav',['home','onl','coll','fr','rt','avs','shop','ms'].includes(id));$$('#nav [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===id||((id==='onl'||id==='avs')&&b.dataset.nav==='home')||(id==='ms'&&b.dataset.nav==='rt')));{const r=readyCount();$('#navb').textContent=r||'';$('#navb').hidden=!r}navR();
-  cur=id;roomUI();['home','onl','coll','over','fr','rt','avs','shop','ms'].forEach(s=>$('#'+s).classList.toggle('on',s===id));if(id==='shop')shopUI();if(id==='ms')msUI();
+  cur=id;awaySync();roomUI();['home','onl','coll','over','fr','rt','avs','shop','ms'].forEach(s=>$('#'+s).classList.toggle('on',s===id));if(id==='shop')shopUI();if(id==='ms')msUI();
   seeResUI();if(id==='home')homeUI();if(id==='coll')collUI();if(id==='over')overUI();if(id==='rt')rtUI();if(id==='avs')avsUI();if(id==='fr'){$('#frnote').hidden=!(window.claude&&!LOCAL);$('#frin').placeholder=tr('fph');frUI()}
 }
 const readyCount=()=>IDS.filter(canUp).length;
@@ -2652,7 +2653,7 @@ function overUI(){
    <div class="res">${r.rows.map(x=>{const m=x[ME],o=x[OP];return `<div class="${m>o?'won':o>m?'lost':''}"><span>${lnm(x.id)}</span><span>${m} – ${o}</span></div>`}).join('')}</div>
    ${local.ms&&local.ms.length?`<div class="msp"><h4>${tr('ms_prog')}</h4>${local.ms.slice(0,4).map(x=>`<div class="mpr ${x.b>=x.goal?'dn':''}"><span>${x.t}</span><div class="mbar"><i style="width:${x.b/x.goal*100}%;--w0:${x.a/x.goal*100}%"></i><span>${x.b} / ${x.goal}</span></div></div>`).join('')}</div>`:''}
    <div class="row">${btns}${canAdd?`<button class="btn alt" id="addf" type="button">+ ${tr('addfriend')}</button>`:''}<button class="btn alt" id="seeb" type="button">${tr('viewb')}</button><button class="btn alt" id="home2" type="button">${tr('home')}</button>${readyCount()?`<button class="btn upb" id="toup" type="button">${UPS}${tr('upgrade')}<span class="badge up">${tr('ready',{n:readyCount()})}</span></button>`:`<button class="btn alt" id="toup" type="button">${tr('upgrade')}</button>`}</div>
-   <p class="ost">${netGone?tr('lostconn'):wantAgain?tr('waitre'):friendWants?tr('friendwants'):''}</p>`;
+   <p class="ost fra" id="fra" hidden></p><p class="ost">${netGone?tr('lostconn'):wantAgain?tr('waitre'):friendWants?tr('friendwants'):''}</p>`;frAwayUI();
 }
 $('#overp').addEventListener('click',e=>{
   if(e.target.closest('#again')){if(mode==='online')return rematch();newGame()}
@@ -2815,6 +2816,8 @@ function onMsg(m){
     if(ME==='p'){remote.deck=validDeck(m.deck);remote.lv=m.lv||{};remote.name=cleanName(m.name);remote.av=m.av;remote.fid=cleanInfo({fid:m.fid})?.fid;remote.c=m.c|0;remote.again=true;if(wantAgain)return newGame()}
     if(cur==='over')overUI();roomUI();
   }
+  else if(m.t==='away'&&g&&g.phase==='over'){frAway=Date.now()+Math.min(AWAY,Math.max(0,+m.ms||0));frAwayUI()}
+  else if(m.t==='back'){frAway=0;frAwayUI()}
   else if(m.t==='bye'){clearTimeout(graceT);lost()}
   else if(m.t==='moved'){lastJoin='';clearTimeout(graceT);closeNet();g=null;mode='solo';ME='p';resetMk();show('home')}
   else if(m.t==='busy'&&!live()){closeNet();joinT0=0;nstat('gamebusy',1)}
@@ -2846,8 +2849,18 @@ function lost(){
 // a friend game that has ended but is still connected: you can wander off (upgrade cards, shop) and come back for a rematch
 const inRoom=()=>mode==='online'&&!!net&&!netGone&&!!g&&g.phase==='over';
 function roomUI(){const b=$('#roomp');if(!b)return;const on=inRoom()&&cur!=='over'&&cur!==null;b.hidden=!on;if(!on)return;
-  const o=g.who?.[O(ME)];const nn=o?.n||remote.name;b.innerHTML=`<b>${esc(nn?tr('backroom',{n:nn}):tr('backroom0'))}</b>${friendWants?`<small>${tr('friendwants')}</small>`:''}`;b.classList.toggle('hot',friendWants)}
+  const o=g.who?.[O(ME)];const nn=o?.n||remote.name;b.innerHTML=`<b>${esc(nn?tr('backroom',{n:nn}):tr('backroom0'))}</b><small>${friendWants?tr('friendwants')+' · ':''}${tr('backin',{t:msec(roomLeft())})}</small>`;b.classList.toggle('hot',friendWants)}
+// after a friend game you get one minute away from the result screen (upgrading cards, changing the deck);
+// your friend sees the same countdown, and when it runs out you are taken back by yourself
+const AWAY=60000,msec=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');var awayEnd=0,frAway=0,awaySent=false;
+const roomLeft=()=>Math.max(0,Math.ceil((awayEnd-Date.now())/1000));
+function awaySync(){if(!inRoom())return;const off=cur!=='over'&&cur!==null;
+  if(off){if(!awayEnd)awayEnd=Date.now()+AWAY;if(!awaySent){awaySent=true;net.send({t:'away',ms:awayEnd-Date.now()})}}
+  else if(awaySent){awaySent=false;net.send({t:'back'})}}
+function frAwayUI(){const e=$('#fra');if(!e)return;const n=Math.max(0,Math.ceil((frAway-Date.now())/1000));e.hidden=!n;if(n){const o=g?.who?.[O(ME)];e.textContent=tr('frcards',{n:o?.n||tr('yourfriend'),t:msec(n)})}}
+setInterval(()=>{if(!inRoom())return;if(cur!=='over'&&cur!==null){if(awayEnd&&roomLeft()<=0){show('over');return}roomUI()}else frAwayUI()},1000);
 $('#roomp').addEventListener('click',()=>{fx('tap');show('over')});
+
 function leaveOnline(silent){
   net?.send({t:'bye'});closeNet();mode='solo';ME='p';g=null;netGone=false;resetMk();roomUI();
   if(!silent)show('home');
