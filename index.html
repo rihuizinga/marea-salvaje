@@ -79,7 +79,7 @@ html.gyro .art.d3 .tilt:not(.live) .fr .abg,.art .tilt.fing .fr .abg{inset:auto;
 .card .tilt.fing{animation:none!important;transform:rotateX(var(--gx,0deg)) rotateY(var(--gy,0deg))!important;transition:none!important}
 .card .tilt.fing.fback{transition:transform .35s cubic-bezier(.2,1.4,.4,1)!important}
 #bigc .card,#fan .card,.zc .card{touch-action:none;cursor:grab}
-html.gyro .d3 .tilt:not(.live){animation:none;transform:rotateX(var(--gx,0deg)) rotateY(var(--gy,0deg));transition:transform .12s linear}
+html.gyro .d3 .tilt:not(.live){animation:none;transform:rotateX(var(--gx,0deg)) rotateY(var(--gy,0deg));transition:none}
 #energy{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a9fc0,#0a4458 70%);border:3px solid #bff4ff;box-sizing:border-box;color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 3px 0 #0b4a55,0 0 18px #3fd0ff66;line-height:1}
 #energy b{font:400 30px 'Bebas Neue',sans-serif;color:#fff;text-shadow:0 2px 0 #03222c,0 0 6px #03222c}
 #energy span{color:#e6fbff;text-shadow:0 1px 2px #03222c}
@@ -3491,13 +3491,35 @@ setInterval(()=>{
 },250);
 
 /* ---------- tilt with the phone (3D cards) ---------- */
-let gyroAsked=false,gb=null,gf=0,gx=0,gy=0;
+let gyroAsked=false;const GYMAX=18;
+/* Tilt from the phone's gravity direction instead of raw angles: no jumps when the
+   phone is held upright, works in landscape, whatever angle you hold it at becomes "flat"
+   (slowly), and the movement is smoothed every frame so it never jitters or snaps. */
+const Gy={b:null,t:[0,0],c:[0,0],last:0,run:false,frame:0};
 function onOri(e){
   if(e.beta==null||e.gamma==null)return;
-  if(gb===null)gb=e.beta;gb+=(e.beta-gb)*.01;
-  const cl=v=>Math.max(-18,Math.min(18,v));gx=cl((e.beta-gb)*.8);gy=cl(e.gamma*.8);
-  if(!gf)gf=requestAnimationFrame(()=>{gf=0;const r=document.documentElement;r.style.setProperty('--gx',(-gx).toFixed(1)+'deg');r.style.setProperty('--gy',gy.toFixed(1)+'deg');r.style.setProperty('--px',(gy/18).toFixed(3));r.style.setProperty('--py',(-gx/18).toFixed(3));r.classList.add('gyro')});
+  const R=Math.PI/180,b=e.beta*R,g=e.gamma*R;
+  const x=-Math.cos(b)*Math.sin(g),y=Math.sin(b);
+  const so=screen.orientation;const a=((so&&so.angle!=null)?so.angle:(window.orientation||0))*R;
+  const sx=x*Math.cos(a)+y*Math.sin(a),sy=-x*Math.sin(a)+y*Math.cos(a);
+  const now=performance.now(),dt=Gy.last?Math.min(.25,(now-Gy.last)/1000):0;Gy.last=now;
+  if(!Gy.b)Gy.b=[sx,sy];
+  const dx=sx-Gy.b[0],dy=sy-Gy.b[1];
+  const k=1-Math.exp(-dt/(Math.hypot(dx,dy)>.55?.5:5));Gy.b[0]+=dx*k;Gy.b[1]+=dy*k;
+  const soft=v=>GYMAX*Math.tanh(v*48/GYMAX);
+  Gy.t=[soft(-(sy-Gy.b[1])),soft(-(sx-Gy.b[0]))];
+  if(!Gy.run){Gy.run=true;Gy.frame=0;requestAnimationFrame(gyLoop)}
 }
+function gyLoop(t){
+  const dt=Gy.frame?Math.min(.05,(t-Gy.frame)/1000):.016;Gy.frame=t;
+  const k=1-Math.exp(-dt/.09);
+  Gy.c[0]+=(Gy.t[0]-Gy.c[0])*k;Gy.c[1]+=(Gy.t[1]-Gy.c[1])*k;
+  gyApply(Gy.c[0],Gy.c[1]);
+  if(Math.abs(Gy.t[0]-Gy.c[0])+Math.abs(Gy.t[1]-Gy.c[1])>.03)requestAnimationFrame(gyLoop);else Gy.run=false;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){Gy.b=null;Gy.last=0}});
+addEventListener('orientationchange',()=>{Gy.b=null});
+function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--gx',rx.toFixed(2)+'deg');r.style.setProperty('--gy',ry.toFixed(2)+'deg');r.style.setProperty('--px',(ry/18).toFixed(3));r.style.setProperty('--py',(rx/18).toFixed(3));r.classList.add('gyro')}
 // Android and most browsers send tilt straight away; iPhone asks once, on the first tap
 if(!RM&&window.DeviceOrientationEvent)addEventListener('deviceorientation',onOri);
 function gyroStart(){
