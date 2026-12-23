@@ -3491,8 +3491,8 @@ setInterval(()=>{
 },250);
 
 /* ---------- tilt with the phone (3D cards) ---------- */
-let gyroAsked=false;const GYMAX=22;
-function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--gx',rx.toFixed(2)+'deg');r.style.setProperty('--gy',ry.toFixed(2)+'deg');r.style.setProperty('--px',(ry/22).toFixed(3));r.style.setProperty('--py',(rx/22).toFixed(3));r.classList.add('gyro')}
+let gyroAsked=false;const GYMAX=28,GYGAIN=1;
+function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--gx',rx.toFixed(2)+'deg');r.style.setProperty('--gy',ry.toFixed(2)+'deg');r.style.setProperty('--px',(ry/28).toFixed(3));r.style.setProperty('--py',(rx/28).toFixed(3));r.classList.add('gyro')}
 /* Card tilt from two phone sensors, like holding a real card:
    1. gravity (which way is down): tilting forward/back and sideways. Smooth through
       every angle, also when the phone is held upright. The angle you hold the phone at
@@ -3507,14 +3507,19 @@ function gyKick(){if(!Gy.run){Gy.run=true;Gy.frame=0;requestAnimationFrame(gyLoo
 function onOri(e){
   if(e.beta==null||e.gamma==null)return;
   const R=Math.PI/180,b=e.beta*R,g=e.gamma*R,a=gyAng();
-  const x=-Math.cos(b)*Math.sin(g),y=Math.sin(b);
+  // which way is "down" for the phone, in screen directions
+  const x=-Math.cos(b)*Math.sin(g),y=Math.sin(b),z=Math.cos(b)*Math.cos(g);
   const sx=x*Math.cos(a)+y*Math.sin(a),sy=-x*Math.sin(a)+y*Math.cos(a);
-  Gy.up=Math.min(1,Math.abs(Math.sin(b)));
+  // real angles in degrees, so the card turns exactly as much as the phone, at any angle
+  const pitch=Math.atan2(sy,z)/R,roll=Math.asin(Math.max(-1,Math.min(1,sx)))/R;
+  Gy.up=Math.min(1,Math.abs(sy));
   const now=performance.now(),dt=Gy.last?Math.min(.25,(now-Gy.last)/1000):0;Gy.last=now;
-  if(!Gy.b)Gy.b=[sx,sy];
-  const dx=sx-Gy.b[0],dy=sy-Gy.b[1];
-  const k=1-Math.exp(-dt/(Math.hypot(dx,dy)>.6?.8:9));Gy.b[0]+=dx*k;Gy.b[1]+=dy*k;
-  Gy.g=[-(sy-Gy.b[1])*95,-(sx-Gy.b[0])*95];
+  if(!Gy.b)Gy.b=[pitch,roll];
+  const wrap=v=>((v+540)%360)-180;
+  const dp=wrap(pitch-Gy.b[0]),dr=roll-Gy.b[1];
+  // how you hold the phone slowly becomes the new "straight"; a big change of grip catches up faster
+  const k=1-Math.exp(-dt/(Math.hypot(dp,dr)>45?1:25));Gy.b[0]=wrap(Gy.b[0]+dp*k);Gy.b[1]+=dr*k;
+  Gy.g=[-wrap(pitch-Gy.b[0])*GYGAIN,-(roll-Gy.b[1])*GYGAIN];
   if(typeof gyPose==='function')gyPose(e);
   gyKick();
 }
@@ -3524,8 +3529,8 @@ function onMot(e){
   const a=gyAng(),rb=r.beta*Math.cos(a)+r.gamma*Math.sin(a),rg=-r.beta*Math.sin(a)+r.gamma*Math.cos(a);
   // gravity already covers turning the phone forward/back; the rotation sensor adds the
   // left/right turn, which matters most when the phone is held upright
-  Gy.o[1]+=rg*dt*1.1*Gy.up;Gy.o[0]-=rb*dt*.35;
-  const d=Math.exp(-dt/.9);Gy.o[0]*=d;Gy.o[1]*=d;
+  Gy.o[1]+=rg*dt*GYGAIN*Gy.up;
+  const d=Math.exp(-dt/2.5);Gy.o[0]*=d;Gy.o[1]*=d;
   gyKick();
 }
 function gyLoop(t){
