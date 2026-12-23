@@ -1046,6 +1046,12 @@ html[lang=es] #nav button{font-size:14px;letter-spacing:0}
 #end{padding-left:8px!important;padding-right:8px!important;letter-spacing:0;white-space:nowrap}
 html[lang=es] #end{font-size:16px!important}
 .ghost.sm[data-see]{padding:0 6px!important;font-size:clamp(12px,3.6vw,15px)!important;letter-spacing:0;white-space:nowrap;max-width:100%;box-sizing:border-box}
+#roomp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:60;border:0;cursor:pointer;padding:10px 34px 11px;max-width:calc(100vw - 24px);
+ background:url(art/ui/ui-btn-primary.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 10px #000c);color:#241400;font:400 18px/1.05 'Bebas Neue',sans-serif;letter-spacing:.02em;text-align:center}
+#roomp b{font-weight:400;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#roomp small{display:block;font:800 12px/1.2 'Barlow Semi Condensed',sans-serif;margin-top:2px}
+#roomp.hot{animation:roomPulse 1s ease-in-out infinite alternate}
+@keyframes roomPulse{to{filter:drop-shadow(0 6px 10px #000c) drop-shadow(0 0 10px #ffc233) brightness(1.12)}}
+body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -1135,6 +1141,7 @@ html[lang=es] #end{font-size:16px!important}
   <ol class="howl" id="howl"></ol>
   <div class="row"><button class="btn" id="howx" type="button" data-t="gotit"></button></div>
 </div></div>
+<button id="roomp" type="button" hidden></button>
 <nav id="nav" aria-label="Menu">
   <button type="button" data-nav="home"><img class="ni" src="art/ui/nav-home.webp" alt=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-t="home"></span></button>
   <button type="button" data-nav="coll"><img class="ni" src="art/ui/nav-cards.webp" alt=""><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="1.5" transform="rotate(-10 8 12)"/><rect x="10" y="4" width="11" height="15" rx="1.5"/></svg><span data-t="navcards"></span><i class="nb" id="navb"></i></button>
@@ -1215,7 +1222,7 @@ waitf:'Waiting for your friend to finish their turn…',
 won:'You won!',lost:'You lost',draw:'It’s a draw',whyw:'You won {n} of 3 places.',whyt:'Places were tied, so total power decided it.',
 youret:'You retreated.',theyret:'Your opponent retreated.',nocubes:'No cubes change hands',
 rewards:'Rewards',coinsg:'+{n} coins',boost:'{c} +{n} boost',boosts:'{c} +{n} boosts',
-again:'Play again',rematch:'Rematch',upgrade:'Upgrade cards',waitre:'Waiting for your friend…',friendwants:'Your friend wants a rematch!',
+again:'Play again',rematch:'Rematch',upgrade:'Upgrade cards',waitre:'Waiting for your friend…',friendwants:'Your friend wants a rematch!',backroom:'Back to your game with {n}',backroom0:'Back to your friend game',
 mytitle:'My cards',back:'Back',colllead:'Tap a card to see it, upgrade it, or add it to your deck.',
 deckline:'Your deck: {n} of 12 cards',indeck:'In deck',bo:'{a}/{b} boosts',readyup:'Upgrade!',full:'Fully upgraded',coins:'{n} coins',
 costs:'{c} energy · {p} power',looks:'Looks: tap one to preview it',preview:' (preview)',next:'Next look: {l}.',boN:'Boosts {a}/{b}',coN:'Coins {a}/{b}',
@@ -1247,7 +1254,7 @@ waitf:'Esperando a que tu amigo termine su turno…',
 won:'¡Has ganado!',lost:'Has perdido',draw:'Empate',whyw:'Ganaste {n} de 3 lugares.',whyt:'Los lugares quedaron empatados, así que decidió el poder total.',
 youret:'Te has retirado.',theyret:'Tu rival se ha retirado.',nocubes:'Nadie gana cubos',
 rewards:'Recompensas',coinsg:'+{n} monedas',boost:'{c} +{n} impulso',boosts:'{c} +{n} impulsos',
-again:'Jugar otra vez',rematch:'Revancha',upgrade:'Mejorar cartas',waitre:'Esperando a tu amigo…',friendwants:'¡Tu amigo quiere la revancha!',
+again:'Jugar otra vez',rematch:'Revancha',upgrade:'Mejorar cartas',waitre:'Esperando a tu amigo…',friendwants:'¡Tu amigo quiere la revancha!',backroom:'Volver a la partida con {n}',backroom0:'Volver a la partida con tu amigo',
 mytitle:'Mis cartas',back:'Volver',colllead:'Toca una carta para verla, mejorarla o meterla en tu mazo.',
 deckline:'Tu mazo: {n} de 12 cartas',indeck:'En el mazo',bo:'{a}/{b} impulsos',readyup:'¡Mejórala!',full:'Mejora completa',coins:'{n} monedas',
 costs:'{c} de energía · {p} de poder',looks:'Aspectos: toca uno para verlo',preview:' (vista previa)',next:'Siguiente aspecto: {l}.',boN:'Impulsos {a}/{b}',coN:'Monedas {a}/{b}',
@@ -2367,7 +2374,7 @@ $('#seeres').addEventListener('click',()=>{fx('tap');show('over')});
 function show(id){try{tbUI();if(id==='avs')nameUI()}catch(e){}
   if(id!=='over')$('#gr').classList.remove('on','claim');
   document.body.classList.toggle('hasnav',['home','onl','coll','fr','rt','avs','shop','ms'].includes(id));$$('#nav [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===id||((id==='onl'||id==='avs')&&b.dataset.nav==='home')||(id==='ms'&&b.dataset.nav==='rt')));{const r=readyCount();$('#navb').textContent=r||'';$('#navb').hidden=!r}navR();
-  cur=id;['home','onl','coll','over','fr','rt','avs','shop','ms'].forEach(s=>$('#'+s).classList.toggle('on',s===id));if(id==='shop')shopUI();if(id==='ms')msUI();
+  cur=id;roomUI();['home','onl','coll','over','fr','rt','avs','shop','ms'].forEach(s=>$('#'+s).classList.toggle('on',s===id));if(id==='shop')shopUI();if(id==='ms')msUI();
   seeResUI();if(id==='home')homeUI();if(id==='coll')collUI();if(id==='over')overUI();if(id==='rt')rtUI();if(id==='avs')avsUI();if(id==='fr'){$('#frnote').hidden=!(window.claude&&!LOCAL);$('#frin').placeholder=tr('fph');frUI()}
 }
 const readyCount=()=>IDS.filter(canUp).length;
@@ -2652,13 +2659,13 @@ $('#overp').addEventListener('click',e=>{
   if(e.target.closest('#toup'))show('coll');
   if(e.target.closest('#seeb'))show(null);
   if(e.target.closest('#leave'))leaveOnline();
-  if(e.target.closest('#home2')){if(mode==='online')leaveOnline();else show('home')}
+  if(e.target.closest('#home2'))show('home')
   if(e.target.closest('#addf')){const o=g.who[O(ME)];addFriend(o.fid,{name:o.n,av:o.av,cubes:o.c})}
 });
 $('#play').addEventListener('click',()=>{if(mode==='online')leaveOnline(true);if(g&&mode==='solo'&&g.phase!=='over')show(null);else{mode='solo';ME='p';newGame()}});
 $('#mycards').addEventListener('click',()=>show('coll'));
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;fx('tap');const t=b.dataset.nav;if(t==='rt')return openTrack('col','home');if(t==='shop'){shBack=cur;show('shop');return}if(t==='fr')return $('#friends').click();show(t)});
-$('#online').addEventListener('click',()=>{nstat('');show('onl')});
+$('#online').addEventListener('click',()=>{if(inRoom())return show('over');nstat('');show('onl')});
 $('#oback').addEventListener('click',()=>{closeNet();resetMk();show('home')});
 $('#cback').addEventListener('click',()=>show(g&&g.phase==='over'&&local?'over':'home'));
 let quitArm=0;
@@ -2806,7 +2813,7 @@ function onMsg(m){
   else if(m.t==='again'){
     friendWants=true;
     if(ME==='p'){remote.deck=validDeck(m.deck);remote.lv=m.lv||{};remote.name=cleanName(m.name);remote.av=m.av;remote.fid=cleanInfo({fid:m.fid})?.fid;remote.c=m.c|0;remote.again=true;if(wantAgain)return newGame()}
-    if(cur==='over')overUI();
+    if(cur==='over')overUI();roomUI();
   }
   else if(m.t==='bye'){clearTimeout(graceT);lost()}
   else if(m.t==='moved'){lastJoin='';clearTimeout(graceT);closeNet();g=null;mode='solo';ME='p';resetMk();show('home')}
@@ -2832,12 +2839,17 @@ function onState(m){
 function rematch(){wantAgain=true;net?.send(hello('again'));if(ME==='p'&&remote.again)return newGame();overUI()}
 function lost(){
   if(mode!=='online')return;
-  closeNet();netGone=true;
+  closeNet();netGone=true;roomUI();
   if(g&&g.phase==='over'){if(cur==='over')overUI();return}
   g=null;mode='solo';ME='p';resetMk();show('onl');nstat('lostconn',1);
 }
+// a friend game that has ended but is still connected: you can wander off (upgrade cards, shop) and come back for a rematch
+const inRoom=()=>mode==='online'&&!!net&&!netGone&&!!g&&g.phase==='over';
+function roomUI(){const b=$('#roomp');if(!b)return;const on=inRoom()&&cur!=='over'&&cur!==null;b.hidden=!on;if(!on)return;
+  const o=g.who?.[O(ME)];const nn=o?.n||remote.name;b.innerHTML=`<b>${esc(nn?tr('backroom',{n:nn}):tr('backroom0'))}</b>${friendWants?`<small>${tr('friendwants')}</small>`:''}`;b.classList.toggle('hot',friendWants)}
+$('#roomp').addEventListener('click',()=>{fx('tap');show('over')});
 function leaveOnline(silent){
-  net?.send({t:'bye'});closeNet();mode='solo';ME='p';g=null;netGone=false;resetMk();
+  net?.send({t:'bye'});closeNet();mode='solo';ME='p';g=null;netGone=false;resetMk();roomUI();
   if(!silent)show('home');
 }
 
