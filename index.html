@@ -3498,7 +3498,7 @@ function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--
    - tilting the phone up or down tilts the card up/down, 1:1
    Rolling the phone sideways does nothing.
    Spin: the rotation sensor, keeping only the part around "up" (found from gravity),
-   added up into an angle that eases back slowly. Tilt: the real angle from gravity;
+   added up into an angle that stays where you turned it. Tilt: the real angle from gravity;
    the angle you hold the phone at slowly becomes the new "straight". */
 const Gy={u:null,b:null,g:[0,0],o:[0,0],t:[0,0],c:[0,0],last:0,mlast:0,run:false,frame:0,yaw:0,pitch:0};
 function gyKick(){if(!Gy.run){Gy.run=true;Gy.frame=0;requestAnimationFrame(gyLoop)}}
@@ -3525,7 +3525,8 @@ function onMot(e){
   // spin around "up" in degrees per second (positive = turning left)
   const yaw=r.beta*u[0]+r.gamma*u[1]+r.alpha*u[2];
   Gy.o[1]-=yaw*dt*GYGAIN;Gy.yaw+=yaw*dt;
-  const d=Math.exp(-dt/3);Gy.o[1]*=d;Gy.o[0]=0;
+  // the card keeps its spin, like the phone; a full circle brings it back to straight
+  const wrap=v=>((v+540)%360)-180;Gy.o[1]=wrap(Gy.o[1]);Gy.yaw=wrap(Gy.yaw);Gy.o[0]=0;
   gyKick();
 }
 function gyLoop(t){
@@ -3535,7 +3536,7 @@ function gyLoop(t){
   const k=1-Math.exp(-dt/.07);
   Gy.c[0]+=(Gy.t[0]-Gy.c[0])*k;Gy.c[1]+=(Gy.t[1]-Gy.c[1])*k;
   gyApply(Gy.c[0],Gy.c[1]);
-  if(Math.abs(Gy.t[0]-Gy.c[0])+Math.abs(Gy.t[1]-Gy.c[1])+Math.abs(Gy.o[0])+Math.abs(Gy.o[1])>.03)requestAnimationFrame(gyLoop);else Gy.run=false;
+  if(Math.abs(Gy.t[0]-Gy.c[0])+Math.abs(Gy.t[1]-Gy.c[1])>.03)requestAnimationFrame(gyLoop);else Gy.run=false;
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){Gy.b=null;Gy.last=0;Gy.mlast=0;Gy.o=[0,0];Gy.g=[0,0]}});
 addEventListener('orientationchange',()=>{Gy.b=null;Gy.o=[0,0]});
