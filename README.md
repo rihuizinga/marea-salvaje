@@ -1,4 +1,4 @@
-# Marea Salvaje
+# Wild Tide
 
 A simple card battle game for the browser, in English and Spanish. Play cards at three places over six turns, and win two of the three places by having more power there.
 
@@ -27,7 +27,7 @@ There's no build step. Progress is saved in each player's browser.
 cd marea-salvaje
 git init -b main
 git add .
-git commit -m "Marea Salvaje card game"
+git commit -m "Wild Tide card game"
 git remote add origin https://github.com/rihuizinga/marea-salvaje.git
 git push -u origin main
 ```
