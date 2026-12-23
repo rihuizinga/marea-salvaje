@@ -3491,8 +3491,8 @@ setInterval(()=>{
 },250);
 
 /* ---------- tilt with the phone (3D cards) ---------- */
-let gyroAsked=false;const GYMAX=28,GYGAIN=1;
-function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--gx',rx.toFixed(2)+'deg');r.style.setProperty('--gy',ry.toFixed(2)+'deg');r.style.setProperty('--px',(ry/28).toFixed(3));r.style.setProperty('--py',(rx/28).toFixed(3));r.classList.add('gyro')}
+let gyroAsked=false;const GYMAX=34,GYGAIN=2.5;
+function gyApply(rx,ry){const r=document.documentElement;r.style.setProperty('--gx',rx.toFixed(2)+'deg');r.style.setProperty('--gy',ry.toFixed(2)+'deg');r.style.setProperty('--px',(ry/34).toFixed(3));r.style.setProperty('--py',(rx/34).toFixed(3));r.classList.add('gyro')}
 /* Two movements, each on its own axis of the card:
    - spinning the phone around the vertical axis (a pirouette) turns the card left/right,
      and it stays turned; a full circle brings it back to straight
@@ -3526,7 +3526,7 @@ function onOri(e){
       const head=Math.atan2(hx,hy)/R;
       if(Gy.h0==null)Gy.h0=head;
       const spin=gyWrap(head-Gy.h0);
-      Gy.yaw=-spin;Gy.o[1]=spin*GYGAIN;
+      Gy.yaw=-spin;Gy.o[1]=-spin*GYGAIN;
     }
   }
   if(typeof gyPose==='function')gyPose(e);
