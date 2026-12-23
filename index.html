@@ -1053,6 +1053,15 @@ html[lang=es] #end{font-size:16px!important}
 @keyframes roomPulse{to{filter:drop-shadow(0 6px 10px #000c) drop-shadow(0 0 10px #ffc233) brightness(1.12)}}
 body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
 #fra{color:#ffd84a;margin-top:10px}
+/* result screen: actions grouped at the bottom, one clear main button */
+#overp .oact{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:420px;align-self:center;padding-top:14px}
+#overp .oact .ost{margin:0!important;min-height:0}#overp .oact .ost:empty{display:none}
+#overp .oact .btn{width:100%;margin:0}
+#overp .oact .btn.big{min-height:62px;font-size:26px}
+#overp .oact .btn.upb{min-height:52px;font-size:20px}
+#overp .oact .btn.alt{min-height:46px;font-size:18px}
+#overp .olinks{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px}
+#overp .olinks .lnk{min-height:34px;font-size:15px;padding:0 4px}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -2642,9 +2651,8 @@ function overUI(){
   const title=tr(won?'won':lost?'lost':'draw');
   const why=r.ret?tr(r.ret===ME?'youret':'theyret'):(r.wp!==r.wa?tr('whyw',{n:ME==='p'?r.wp:r.wa}):tr('whyt'));
   const dc=local.dc;
-  const btns=mode==='online'
-    ?(netGone?`<button class="btn alt" id="leave" type="button">${tr('back')}</button>`:`<button class="btn" id="again" type="button" ${wantAgain?'disabled':''}>${tr('rematch')}</button><button class="btn alt" id="leave" type="button">${tr('leave')}</button>`)
-    :`<button class="btn" id="again" type="button">${tr('again')}</button>`;
+  // one main action, one secondary, the rest as small links, all at the bottom
+  const onl=mode==='online',main=onl&&netGone?`<button class="btn big" id="leave" type="button">${tr('back')}</button>`:`<button class="btn big" id="again" type="button" ${onl&&wantAgain?'disabled':''}>${tr(onl?'rematch':'again')}</button>`;
   const ti=tierOf(save.cubes),nx=TIERS[ti+1],opp=g.who?.[OP],canAdd=mode==='online'&&opp?.fid&&!findF(opp.fid)&&!(window.claude&&!LOCAL);
   const tbar=`<div class="tierbar">${tierH(ti)}<div class="tb"><i style="width:${nx?Math.min(100,(save.cubes-TIERS[ti][0])/(nx[0]-TIERS[ti][0])*100):100}%;background:${TIERS[ti][3]}"></i></div><small>${nx?tr('tonext',{a:save.cubes,b:nx[0],t:nx[LI()+1]}):tr('maxtier')}</small></div>`;
   $('#overp').innerHTML=`<div class="hero"><h2>${title}</h2><p>${why}</p></div>
@@ -2652,8 +2660,12 @@ function overUI(){
    ${tbar}
    <div class="res">${r.rows.map(x=>{const m=x[ME],o=x[OP];return `<div class="${m>o?'won':o>m?'lost':''}"><span>${lnm(x.id)}</span><span>${m} – ${o}</span></div>`}).join('')}</div>
    ${local.ms&&local.ms.length?`<div class="msp"><h4>${tr('ms_prog')}</h4>${local.ms.slice(0,4).map(x=>`<div class="mpr ${x.b>=x.goal?'dn':''}"><span>${x.t}</span><div class="mbar"><i style="width:${x.b/x.goal*100}%;--w0:${x.a/x.goal*100}%"></i><span>${x.b} / ${x.goal}</span></div></div>`).join('')}</div>`:''}
-   <div class="row">${btns}${canAdd?`<button class="btn alt" id="addf" type="button">+ ${tr('addfriend')}</button>`:''}<button class="btn alt" id="seeb" type="button">${tr('viewb')}</button><button class="btn alt" id="home2" type="button">${tr('home')}</button>${readyCount()?`<button class="btn upb" id="toup" type="button">${UPS}${tr('upgrade')}<span class="badge up">${tr('ready',{n:readyCount()})}</span></button>`:`<button class="btn alt" id="toup" type="button">${tr('upgrade')}</button>`}</div>
-   <p class="ost fra" id="fra" hidden></p><p class="ost">${netGone?tr('lostconn'):wantAgain?tr('waitre'):friendWants?tr('friendwants'):''}</p>`;frAwayUI();
+   <div class="oact">
+    <p class="ost fra" id="fra" hidden></p><p class="ost">${netGone?tr('lostconn'):wantAgain?tr('waitre'):friendWants?tr('friendwants'):''}</p>
+    ${main}
+    ${readyCount()?`<button class="btn upb" id="toup" type="button">${UPS}${tr('upgrade')}<span class="badge up">${tr('ready',{n:readyCount()})}</span></button>`:`<button class="btn alt" id="toup" type="button">${tr('upgrade')}</button>`}
+    <div class="olinks"><button class="ghost lnk" id="seeb" type="button">${tr('viewb')}</button>${canAdd?`<button class="ghost lnk" id="addf" type="button">+ ${tr('addfriend')}</button>`:''}${onl?(netGone?'':`<button class="ghost lnk" id="leave" type="button">${tr('leave')}</button>`):`<button class="ghost lnk" id="home2" type="button">${tr('home')}</button>`}</div>
+   </div>`;frAwayUI();
 }
 $('#overp').addEventListener('click',e=>{
   if(e.target.closest('#again')){if(mode==='online')return rematch();newGame()}
