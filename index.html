@@ -3526,16 +3526,21 @@ function onOri(e){
   const hx=A[1][0]*.3-A[2][0],hy=A[1][1]*.3-A[2][1];
   if(hx*hx+hy*hy>.003){const head=Math.atan2(hx,hy)*D;if(Gy.h0==null)Gy.h0=head}
   if(typeof gyPose==='function')gyPose(e);
-  gyKick();
+  gyStep(performance.now());gyKick();
 }
 function onMot(){}
-function gyLoop(t){
-  const dt=Gy.frame?Math.min(.05,(t-Gy.frame)/1000):.016;Gy.frame=t;
+// one smoothing step; runs every animation frame, and also straight from each sensor reading,
+// because iPhone pauses animation frames while you scroll
+function gyStep(t){
+  const dt=Gy.frame?Math.min(.05,Math.max(0,(t-Gy.frame)/1000)):.016;Gy.frame=t;
   const soft=v=>GYMAX*Math.tanh(v/GYMAX);
   Gy.t=[soft(Gy.g[0]+Gy.o[0]),soft(Gy.g[1]+Gy.o[1])];
   const k=1-Math.exp(-dt/.07);
   Gy.c[0]+=(Gy.t[0]-Gy.c[0])*k;Gy.c[1]+=(Gy.t[1]-Gy.c[1])*k;
   gyApply(Gy.c[0],Gy.c[1]);
+}
+function gyLoop(t){
+  gyStep(t);
   if(Math.abs(Gy.t[0]-Gy.c[0])+Math.abs(Gy.t[1]-Gy.c[1])>.03)requestAnimationFrame(gyLoop);else Gy.run=false;
 }
 // forget "straight": the next reading becomes the new straight (used when the person taps Allow)
