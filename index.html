@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Wild Tide</title>
+<link rel="icon" type="image/png" sizes="32x32" href="art/app/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="art/app/icon-192.png">
+<link rel="apple-touch-icon" href="art/app/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Wild Tide">
+<meta name="application-name" content="Wild Tide">
+<meta name="theme-color" content="#05101f">
 <meta name="claude:search" content="Wild Tide is a simple card battle game in English and Spanish: play illustrated cards at three of nineteen places over six turns and win two of them by having more power. Call High Tide to double the pearls at stake or ebb away to cut your losses, against the computer or a friend online. Cards upgrade with frame-break, 3D, animated, shine and gold looks. Lane battler, collectible card game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1009,6 +1016,11 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .cmlink:active{color:#fff}
 .ucost .ubi{width:17px;height:17px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
 .ucost .uw{font-size:.8em;letter-spacing:.04em;margin-left:3px;opacity:.9}
+.hero .logo{margin:0;line-height:0}
+.hero .logo img{display:block;width:min(92vw,440px);height:auto;max-height:24dvh;object-fit:contain;margin:0 auto;filter:drop-shadow(0 8px 18px #000c);animation:slam .55s cubic-bezier(.2,1.4,.3,1) backwards,lfloat 4s ease-in-out .6s infinite}
+@keyframes lfloat{50%{transform:translateY(-5px)}}
+.tidefx{position:fixed;left:50%;top:45%;width:min(130vw,820px);z-index:9998;pointer-events:none;filter:drop-shadow(0 0 20px #33e1ff88)}
+@media (prefers-reduced-motion:reduce){.hero .logo img{animation:none}}
 .qa,.qa.rm,.chk{background:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 3px #000a)}
 .qa img,.chk img{width:100%;height:100%;display:block;pointer-events:none}
 .qa{width:30px;height:30px}.qa.rm{width:24px;height:24px}.chk{width:26px;height:26px}
@@ -1061,9 +1073,9 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .p.up{filter:hue-rotate(95deg) saturate(1.2) drop-shadow(0 1cqw 1cqw #0008)}
 .p.dn{filter:hue-rotate(-28deg) saturate(1.4) drop-shadow(0 1cqw 1cqw #0008)}
 #energy{background:url(art/ui/ui-energy-big.webp) center/contain no-repeat;border:0;border-radius:0;box-shadow:none;width:64px;height:64px}
-#cube .cx{clip-path:none;background:url(art/ui/ui-turn.webp) center/contain no-repeat;width:60px;height:62px}
+#cube .cx{clip-path:none;background:url(art/ui/ui-hightide.webp) center/contain no-repeat;width:64px;height:64px;filter:drop-shadow(0 3px 6px #000a)}
 #cube .cx b{clip-path:none;background:none;width:auto;height:auto}
-#cube .cs::before{content:'';display:inline-block;width:18px;height:18px;margin:-3px 4px 0 -4px;vertical-align:middle;background:url(art/ui/ui-snap.webp) center/contain no-repeat}
+#cube .cs::before{content:'';display:inline-block;width:18px;height:18px;margin:-3px 4px 0 -4px;vertical-align:middle;background:url(art/ui/icon-pearl.webp) center/contain no-repeat}
 .hx{clip-path:none;background:url(art/ui/ui-loc-lose.webp) center/contain no-repeat}
 .hx.e{background-image:url(art/ui/ui-loc-tie.webp)}
 .hx.w{background:url(art/ui/ui-loc-win.webp) center/contain no-repeat}
@@ -1072,7 +1084,7 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .back .fr::after,.back .fr::before{display:none!important}
 #deckp i{border:0;border-radius:4px;background:url(art/ui/icon-cardback.webp) center/112% 108% no-repeat}
 .pill.coin i,.coins i,.gains i{background:url(art/ui/icon-coin.webp) center/contain no-repeat!important;box-shadow:none!important;border-radius:0!important;width:18px;height:18px}
-#tbcube::after{content:'';width:18px;height:18px;margin-left:2px;background:url(art/ui/icon-cube.webp) center/contain no-repeat}
+#tbcube::after{content:'';width:20px;height:20px;margin-left:2px;background:url(art/ui/icon-pearl.webp) center/contain no-repeat}
 img.lk{object-fit:contain}
 .upa{width:28%;max-width:56px;aspect-ratio:1;background:url(art/ui/icon-boost.webp) center/contain no-repeat;animation:upbob 1.1s cubic-bezier(.3,0,.3,1) infinite}
 .upa i{display:none}
@@ -1167,8 +1179,8 @@ body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
 #overp .olinks .lnk{min-height:34px;font-size:15px;padding:0 4px}
 /* rank points use the snap icon (the cube in its medallion), in the header and on the result screen */
 #tbcube::after{display:none!important}
-#tbcube .snp{width:24px;height:24px;margin:-2px 4px 0 -4px;background:url(art/ui/ui-snap.webp) center/contain no-repeat;display:inline-block;vertical-align:middle;flex:none}
-.cubes .cx{clip-path:none!important;background:url(art/ui/ui-snap.webp) center/contain no-repeat!important;width:54px!important;height:54px!important}
+#tbcube .snp{width:24px;height:24px;margin:-2px 4px 0 -4px;background:url(art/ui/icon-pearl.webp) center/contain no-repeat;display:inline-block;vertical-align:middle;flex:none}
+.cubes .cx{clip-path:none!important;background:url(art/ui/icon-pearl.webp) center/contain no-repeat!important;width:54px!important;height:54px!important}
 /* result screen: total cubes with the change next to it */
 .cubes .ctot{font:400 44px/1 'Bebas Neue',sans-serif;color:#fff;min-width:1.4em;text-align:left;-webkit-text-stroke:1px #05060c;paint-order:stroke fill}
 .cubes .cdlt{font:400 26px/1 'Bebas Neue',sans-serif;font-style:normal;padding:4px 10px 2px;border-radius:999px;background:#33e1ff26;color:#7ff0ff}
@@ -1176,7 +1188,7 @@ body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
 #otb{flex-wrap:wrap;width:320px;max-width:86vw;box-sizing:border-box;gap:6px 10px;margin-top:10px}
 #otb .tbar{order:3;flex:none;width:100%;min-width:0;height:10px;border-radius:5px;background:#ffffff1f;box-shadow:inset 0 1px 2px #0008}
 #otb .tbar i{border-radius:5px;transition:width .25s ease-out;box-shadow:0 0 8px currentColor}
-.cfly{position:fixed;left:0;top:0;width:28px;height:28px;z-index:9999;pointer-events:none;background:url(art/ui/ui-snap.webp) center/contain no-repeat;filter:drop-shadow(0 0 6px #33e1ff)}
+.cfly{position:fixed;left:0;top:0;width:28px;height:28px;z-index:9999;pointer-events:none;background:url(art/ui/icon-pearl.webp) center/contain no-repeat;filter:drop-shadow(0 0 6px #33e1ff)}
 .fxs{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;z-index:60;will-change:transform,opacity}
 </style>
 </head>
@@ -1200,7 +1212,7 @@ body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
 
 <div class="ov" id="home"><div class="pane">
   <div class="hero">
-    <h2>Wild Tide</h2>
+    <h1 class="logo"><img src="art/ui/logo-wildtide.webp" alt="Wild Tide" width="960" height="400"></h1>
     <p data-t="tagline"></p>
   </div>
   <div class="fan" id="fan"></div>
@@ -2160,8 +2172,8 @@ const MST=[
  {k:'locs',i:'loc',d:6,w:30,c:[40,180]},
  {k:'big10',i:'power',d:2,w:12,c:[45,190]},
  {k:'sweep',i:'sweep',d:1,w:4,c:[60,220]},
- {k:'snapwin',i:'snap',d:1,w:5,c:[55,220]},
- {k:'cubes',i:'snap',d:4,w:25,c:[50,220]},
+ {k:'snapwin',i:'tide',d:1,w:5,c:[55,220]},
+ {k:'cubes',i:'pearl',d:4,w:25,c:[50,220]},
  {k:'power',i:'power',d:60,w:400,c:[40,170]},
  {k:'online',i:'net',d:1,w:3,c:[50,200],net:1},
  {k:'big20',i:'power',d:1,w:4,c:[60,230]},
@@ -2220,7 +2232,7 @@ function msUI(){
     const k=b.dataset.ms,n=m[k+'l'].filter(x=>!x.c&&msDone(x,k)).length+(!m[k+'b']&&m[k+'l'].every(x=>x.c)?1:0);if(n)b.insertAdjacentHTML('beforeend',`<i class="tb">${n}</i>`)});
   const hrs=24-now.getHours(),dleft=(7-((now.getDay()+6)%7))-1;
   const row=(x,i)=>{const t=msT(x.k),goal=msGoal(t,s),dn=msDone(x,s),rdy=dn&&!x.c,coins=msC(t,s);
-    return `<div class="mi ${rdy?'rdy':''} ${x.c?'cl':''}" data-i="${i}"><span class="mic"><img src="art/ui/${t.i==='inf'?'ab-always':'ms-'+t.i}.webp" alt=""></span>
+    return `<div class="mi ${rdy?'rdy':''} ${x.c?'cl':''}" data-i="${i}"><span class="mic"><img src="art/ui/${({inf:'ab-always',tide:'ui-hightide',pearl:'icon-pearl'})[t.i]||'ms-'+t.i}.webp" alt=""></span>
      <div><b>${msText(x,s)}</b><div class="mbar"><i style="width:${Math.min(100,x.n/goal*100)}%"></i><span>${Math.min(x.n,goal)} / ${goal}</span></div></div>
      <div class="mr"><span class="mrw"><i></i>${coins}</span>${x.c?`<span class="mck"><img class="mcki" src="art/ui/ui-check.webp" alt="">${tr('ms_done')}</span>`:rdy?`<button class="btn sm" type="button" data-cl="${i}">${tr('claim')}</button>`:`<button class="msw ${msArm===s+i?'arm':''}" type="button" data-sw="${i}"><img class="mswi" src="art/ui/icon-swap.webp" alt="">${msArm===s+i?tr('sh_sure'):tr('ms_swap')}</button>`}</div></div>`};
   const all=L.every(x=>x.c),bd=m[s+'b'],brdy=all&&!bd,bon=s==='d'?`<span class="mrw"><i></i>${MSB.d}</span>`:`<span class="mrw" style="font-size:18px">${tr('ms_bonusw_rw')}</span>`;
@@ -3449,7 +3461,9 @@ function hitEl(node,good,d){if(!node)return;node.animate(good?[{filter:'none'},{
 function shake(px,ms){const b=$('#board');if(!b||RM)return;b.animate([{transform:'none'},{transform:`translate(${px}px,${-px/2}px)`},{transform:`translate(${-px}px,${px/2}px)`},{transform:`translate(${px/2}px,0)`},{transform:'none'}],{duration:ms||320})}
 // bigger moments
 function shockwave(pt,col,R,d){VFX.add(d||0,650,(c,p)=>{c.globalCompositeOperation='lighter';const e=1-Math.pow(1-p,3);c.globalAlpha=1-p;c.strokeStyle=col;c.shadowColor=col;c.shadowBlur=20;c.lineWidth=12*(1-p)+1;c.beginPath();c.arc(pt.x,pt.y,20+e*R,0,TAU);c.stroke();c.lineWidth=3*(1-p);c.beginPath();c.arc(pt.x,pt.y,10+e*R*.6,0,TAU);c.stroke()})}
-function snapFx(){if(RM)return;const pt={x:innerWidth/2,y:innerHeight*.45};shockwave(pt,'#ffc233',Math.max(innerWidth,innerHeight)*.7);shockwave(pt,'#ff7a1a',innerWidth*.5,120);spray(pt.x,pt.y,50,{col:['#ffc233','#fff','#ff7a1a'],sp:[200,600],life:[.4,.8],size:[2,4],kind:'spark',drag:.08});shake(7,420)}
+function snapFx(){if(RM)return;const pt={x:innerWidth/2,y:innerHeight*.45};shockwave(pt,'#7fe9ff',Math.max(innerWidth,innerHeight)*.7);shockwave(pt,'#ffffff',innerWidth*.5,120);spray(pt.x,pt.y,50,{col:['#bff4ff','#fff','#33e1ff'],sp:[200,600],life:[.4,.8],size:[2,4],kind:'spark',drag:.08});shake(7,420);
+  const w=document.createElement('img');w.src='art/ui/fx-hightide.webp';w.alt='';w.className='tidefx';document.body.appendChild(w);
+  w.animate([{transform:'translate(-110%,-50%) scale(.9)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15)',opacity:1,offset:.45},{transform:'translate(10%,-58%) scale(1.25)',opacity:0}],{duration:1100,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>w.remove()}
 function tideFx(){if(RM)return;VFX.add(0,1600,(c,p)=>{const H=VFX.h,W=VFX.w,lv=H*(1-Math.sin(p*Math.PI)*.42);c.globalAlpha=.55*Math.sin(p*Math.PI);
   for(let k=0;k<3;k++){c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+20;x+=20)c.lineTo(x,lv+k*26+Math.sin(x*.02+p*9+k*2)*14);c.lineTo(W,H);c.closePath();const g=c.createLinearGradient(0,lv,0,H);g.addColorStop(0,['#5fd0ff','#1c8ad8','#0a3a6a'][k]);g.addColorStop(1,'#05060c');c.fillStyle=g;c.fill()}
   c.globalAlpha=Math.sin(p*Math.PI);c.strokeStyle='#e8fbff';c.lineWidth=2;c.beginPath();for(let x=0;x<=W+20;x+=20)c.lineTo(x,lv+Math.sin(x*.02+p*9)*14);c.stroke()});
