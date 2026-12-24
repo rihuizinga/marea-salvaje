@@ -4,8 +4,8 @@ A simple card battle game for the browser, in English and Spanish. Play cards at
 
 - 49 cards and 23 places. Each card shows icons for what it does (⚡ when played, ∞ always, ⌛ end of turn), and many cards have an opposite card. 20 cards are earnable: upgrade cards to raise your **collection level**, or climb a **tier**, to unlock them.
 - A game lasts six turns (seven at Endless tide), and one place is revealed each turn, left to right. Each player can have up to 4 cards at a place.
-- **Snap** doubles the cubes at stake at the end of the turn, and each player can snap once. The last turn doubles them again. **Retreat** ends the game and you lose only the current cubes.
-- Cubes set your tier, from Recruit to Legend, and each new tier gives you a card and coins. Wins earn coins and boosts. Spend them to upgrade a card's look: frame break, 3D depth, animated, shine and gold.
+- **High Tide** doubles the pearls at stake at the end of the turn, and each player can call it once. The last turn doubles them again. **Ebb away** ends the game and you lose only the pearls at stake now.
+- Pearls set your tier, from Recruit to Legend, and each new tier gives you a card and coins. Wins earn coins and boosts. Spend them to upgrade a card's look: frame break, 3D depth, animated, shine and gold.
 - **Friends**: everyone gets a 6-letter friend code. You can add a friend by code or share link, or after an online game. Then you can challenge friends who have the game open, and see a leaderboard of you and your friends. Friend info travels directly between players through PeerJS, so this leaderboard covers only your friends. A worldwide leaderboard would need a server.
 - **Play a friend online**: one player creates a game and shares the 5-letter code or the invite link. Players connect directly with each other through PeerJS (`peerjs.min.js`, MIT licence, see `PEERJS-LICENSE`), using its free public connection service. No server of your own is needed.
 - Sounds are made in the browser, so there are no sound files. Vibration works on Android, and on iPhone with iOS 18 or later. Both can be turned off on the home screen.
