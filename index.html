@@ -1008,6 +1008,16 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 #dkw{padding:7px 5px 8px}
 #dks .qa.rm{width:20px;height:20px;right:-4px;bottom:-4px}
 }
+/* upgrade button: same art family as the other buttons */
+.btn.upb,#over .btn.upb,#overp .oact .btn.upb{background:url(art/ui/ui-btn-upgrade.webp) center/100% 100% no-repeat!important;clip-path:none!important;box-shadow:none!important;border-radius:0;color:#fff;text-shadow:0 2px 2px #022b0c,0 0 6px #022b0c}
+.btn.upb:not(:disabled){animation:upgl 1s ease-in-out infinite alternate}
+.btn.upb:disabled,#over .btn.upb:disabled,#overp .oact .btn.upb:disabled{background-image:url(art/ui/ui-btn-upgrade-off.webp)!important;color:#c3cde4;text-shadow:0 1px 2px #000;opacity:1!important}
+#cm .btn.upb{font-size:clamp(17px,5.3vw,22px);padding:0 13%;gap:6px;white-space:nowrap}
+#cm .btn.upb .ucost{margin-left:2px;gap:4px}#cm .btn.upb .ucost>span{font-size:clamp(12.5px,3.8vw,16px);letter-spacing:.02em;padding:3px clamp(4px,1.7vw,7px);background:#0006}
+#cm .btn.upb .ubi{width:15px;height:15px}
+.btn.upb .upn{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:8px;padding:0 5px;border-radius:12px;background:#0007;font-size:17px;line-height:1;letter-spacing:0}
+@keyframes upgl{from{filter:drop-shadow(0 3px 0 #0008)}to{filter:drop-shadow(0 3px 0 #0008) drop-shadow(0 0 9px #4ee07aaa) brightness(1.08)}}
+@media (prefers-reduced-motion:reduce){.btn.upb:not(:disabled){animation:none}}
 .cmbt{align-items:stretch}
 .cmbt .btn.upb,.cmbt .btn.dkb{width:100%!important;max-width:420px!important;align-self:center;height:58px;min-height:0;margin:0!important}
 .cmbt .btn.dkb{font-size:22px}
@@ -2727,7 +2737,7 @@ function cmUI(){
   $('#cmb').innerHTML=`<div class="cmc"><div class="big" id="bigc">${cardH(id,{lv,name:1})}</div>
    <p class="cmt">${tx(id)}</p>
    <div class="toast">${cmMsg}</div></div>
-   <div class="cmbt">${n?`<button class="btn upb" id="upg" type="button" ${canUp(id)?'':'disabled'}>${canUp(id)?UPS:''}${tr('upB')}<span class="ucost"><span class="${s.bo>=n.b?'ok':''}"><img class="ubi" src="art/ui/icon-boost.webp" alt="">${s.bo}/${n.b}<small class="uw">${LI()?'impulsos':'boosts'}</small></span><span class="${save.coins>=n.c?'ok':''}"><i class="ci"></i>${n.c}</span></span></button>`
+   <div class="cmbt">${n?`<button class="btn upb" id="upg" type="button" ${canUp(id)?'':'disabled'}>${tr('upB')}<span class="ucost"><span class="${s.bo>=n.b?'ok':''}"><img class="ubi" src="art/ui/icon-boost.webp" alt="">${s.bo}/${n.b}<small class="uw">${LI()?'impulsos':'boosts'}</small></span><span class="${save.coins>=n.c?'ok':''}"><i class="ci"></i>${n.c}</span></span></button>`
    :`<p class="ready">${tr('fullup')}</p>`}
    <button class="btn ${inD?'dark':''} dkb" id="dk" type="button">${tr(inD?'remove':'add')}</button><button class="cmlink" id="cmx" type="button">${tr('close')}</button></div>${cmList?navH(cmList.indexOf(id),cmList.length):''}`;
   tiltOn($('#bigc .card'));
@@ -2813,7 +2823,7 @@ function overUI(){
    <div class="oact">
     <p class="ost fra" id="fra" hidden></p><p class="ost">${netGone?tr('lostconn'):wantAgain?tr('waitre'):friendWants?tr('friendwants'):''}</p>
     ${main}
-    ${readyCount()?`<button class="btn upb" id="toup" type="button">${UPS}${tr('upgrade')}<span class="badge up">${tr('ready',{n:readyCount()})}</span></button>`:`<button class="btn alt" id="toup" type="button">${tr('upgrade')}</button>`}
+    ${readyCount()?`<button class="btn upb" id="toup" type="button" aria-label="${tr('upgrade')}, ${tr('ready',{n:readyCount()})}">${tr('upgrade')}<span class="upn">${readyCount()}</span></button>`:`<button class="btn alt" id="toup" type="button">${tr('upgrade')}</button>`}
     <div class="olinks"><button class="ghost lnk" id="seeb" type="button">${tr('viewb')}</button>${canAdd?`<button class="ghost lnk" id="addf" type="button">+ ${tr('addfriend')}</button>`:''}${onl?(netGone?'':`<button class="ghost lnk" id="leave" type="button">${tr('leave')}</button>`):`<button class="ghost lnk" id="home2" type="button">${tr('home')}</button>`}</div>
    </div>`;frAwayUI();if(anim)cubeAnim();
 }
