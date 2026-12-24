@@ -10,7 +10,7 @@ A simple card battle game for the browser, in English and Spanish. Play cards at
 - **Play a friend online**: one player creates a game and shares the 5-letter code or the invite link. Players connect directly with each other through PeerJS (`peerjs.min.js`, MIT licence, see `PEERJS-LICENSE`), using its free public connection service. No server of your own is needed.
 - Sounds are made in the browser, so there are no sound files. Vibration works on Android, and on iPhone with iOS 18 or later. Both can be turned off on the home screen.
 
-There's no build step. Progress is saved in each player's browser.
+There’s no build step. Progress is saved in each player’s browser, and can be moved with a private link or an account.
 
 ## Put it on GitHub Pages (account: rihuizinga)
 
@@ -34,3 +34,30 @@ git push -u origin main
 Then do step 4 above.
 
 Check that git is signed in as rihuizinga and not a work account: `git config user.email` sets the commit author, and the push uses whatever GitHub login your computer has saved.
+
+## Turn on accounts (optional)
+
+Without this, players can keep their progress with a private link (Settings → Save my progress). With it, they can create an account with email and password, and their progress is saved online.
+
+1. Go to https://console.firebase.google.com with a **personal** Google account and create a project. The free Spark plan is enough. You can skip Google Analytics.
+2. **Build → Authentication → Get started → Email/Password**: switch it on.
+3. **Build → Firestore Database → Create database**: pick a location near your players and start in production mode.
+4. On the **Rules** tab, paste this and click **Publish**. It makes every save readable and writable only by its own player:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /saves/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data', 'at'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 200000;
+    }
+  }
+}
+```
+
+5. **Project settings → General → Your apps → Web app**: register an app and copy `apiKey` and `projectId` into `const FB={key:'',project:''}` in `index.html`. Both values are public by design.
+6. Before you invite players, publish a short privacy note, because you will be storing email addresses.

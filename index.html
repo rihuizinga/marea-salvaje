@@ -330,10 +330,45 @@ header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .conf{position:fixed;left:50%;top:42%;width:9px;height:14px;z-index:60;pointer-events:none;animation:conf 1.2s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes conf{to{transform:translate(var(--dx),calc(var(--dy) + 420px)) rotate(var(--r));opacity:0}}
 /* banner, toast, invite */
+
+/* first visit: welcome, then name and character */
+#ob{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 20px max(22px,env(safe-area-inset-bottom));background:linear-gradient(#05060c66,#05060ccc),url(art/ui/board-bg.webp) center/cover no-repeat,#05060c;overflow:hidden auto;text-align:center}
+#ob.on{display:flex}#ob.out{opacity:0;transition:opacity .35s}
+#ob .obs{display:none;flex:1;flex-direction:column;align-items:center;width:100%;max-width:440px;gap:14px}
+#ob .obs.on{display:flex;animation:scrIn .35s ease-out}
+#ob .oblogo{width:min(88vw,400px);height:auto;margin-top:auto;filter:drop-shadow(0 8px 18px #000c)}
+#ob .obfan{display:flex;justify-content:center;width:100%;margin:10px 0 auto;padding-top:26px}
+#ob .obfan .card{width:min(31%,132px);margin:0 -1.5%;animation:obin .6s cubic-bezier(.2,1.3,.4,1) backwards}
+#ob .obfan .card:nth-child(1){rotate:-10deg;translate:0 10px;animation-delay:.15s}#ob .obfan .card:nth-child(2){z-index:1;animation-delay:.3s}#ob .obfan .card:nth-child(3){rotate:10deg;translate:0 10px;animation-delay:.45s}
+@keyframes obin{from{opacity:0;transform:translateY(60px) scale(.8)}}
+#ob .obt{margin:0;font-weight:800;font-size:18px;line-height:1.3;color:#e8f6ff;text-wrap:balance;text-shadow:0 2px 6px #000}
+#ob h2{margin:auto 0 0;font:400 38px/1 'Bebas Neue',sans-serif;letter-spacing:.05em;color:#fff}
+#ob .btn{width:min(100%,320px);height:62px;font-size:26px;flex:none}
+#ob .lk,#acm .lk{background:none;border:0;min-height:44px;padding:4px 12px;color:#a9dff0;font:700 16px/1.2 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;text-transform:none;letter-spacing:0}
+#ob .oblang{position:absolute;right:14px;top:max(12px,env(safe-area-inset-top))}
+#ob .obav{width:128px;height:128px}#ob .obav .av{width:100%;height:100%;display:block}
+#ob .obpick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:340px}
+#ob .obpick button{background:none;border:0;padding:0;opacity:.55;transition:transform .2s,opacity .2s}#ob .obpick .av{width:100%;height:auto;aspect-ratio:1;display:block}
+#ob .obpick .on{opacity:1;transform:scale(1.12);filter:drop-shadow(0 0 9px #33e1ff)}
+#ob .obn{display:flex;gap:8px;width:min(100%,320px);margin-bottom:auto}
+#ob .obn input,#acm input{flex:1;width:100%;min-width:0;text-align:center;text-transform:none;letter-spacing:0;font-weight:800;font-size:20px;min-height:54px;border-radius:10px;background:#04101fe0;border:2px solid #33e1ff70;color:#fff}
+#acm input{text-align:left;font-size:17px;font-weight:600}
+#ob .obn button{flex:none;width:54px;border-radius:10px;border:2px solid #ffffff30;background:#04101fe0;display:grid;place-items:center}#ob .obn button img{width:30px;height:30px}
+/* account */
+#acm{z-index:72;overflow-y:auto!important}#acm .mbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:100%;box-sizing:border-box;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#acm .acw{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1f;text-align:left}#acm .acw .av{width:64px;height:64px;flex:none}#acm .acw b{display:block;font-size:20px}#acm .acw small{display:block;color:#a9dff0;font-size:14px;margin-top:2px}
+#acm p{margin:0;max-width:340px;font-size:16px;line-height:1.4;color:#d8ecf6;text-wrap:balance}
+#acm form{display:flex;flex-direction:column;gap:10px;width:min(100%,320px)}#acm .btn{width:min(100%,320px);height:58px;font-size:22px;flex:none;align-self:center}
+#acm .ace{color:#ff9aa2;font-weight:700;min-height:20px;font-size:15px}#acm .ace.ok{color:#8dffb0}#acm .fine{font-size:13px;color:#9fb4c8}
+@media (max-height:700px){#ob .obav{width:96px;height:96px}#ob .obs{gap:10px}}
+@media (prefers-reduced-motion:reduce){#ob .obfan .card,#ob .obs.on{animation:none}}
+#tip{position:fixed;left:50%;top:30%;z-index:44;width:max-content;max-width:min(84vw,420px);padding:11px 20px;border-radius:14px;background:#04101ff2;border:1px solid #33e1ff80;box-shadow:0 8px 26px #000b,0 0 18px #33e1ff40;color:#fff;font-weight:800;font-size:17px;line-height:1.25;text-align:center;text-wrap:balance;pointer-events:none;opacity:0;transform:translate(-50%,8px) scale(.96);transition:opacity .25s,transform .25s}
+#tip.on{opacity:1;transform:translate(-50%,0)}
+#banner small{display:block;font:800 17px/1.2 system-ui,sans-serif;letter-spacing:0;text-align:center;color:#fff;text-shadow:0 2px 4px #000;margin-top:4px}
 #banner{position:fixed;left:0;right:0;top:38%;z-index:45;display:flex;justify-content:center;pointer-events:none;opacity:0}
 #banner span{font:400 clamp(44px,12vw,84px)/1 'Bebas Neue',sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 4px 0 #05060c,0 0 30px #33e1ff;transform:skewX(-8deg);padding:6px 40px;background:linear-gradient(90deg,transparent,#05060ccc 20%,#05060ccc 80%,transparent)}
 #banner.big span{color:#ffc233;text-shadow:0 4px 0 #05060c,0 0 30px #ff7a1a}
-#banner.on{animation:ban 1.25s cubic-bezier(.2,.9,.3,1) forwards}
+#banner.long span{white-space:nowrap;padding:6px 26px;font-size:clamp(44px,15vw,84px)}#banner.on{animation:ban 1.25s cubic-bezier(.2,.9,.3,1) forwards}#banner.long{animation-duration:2.4s}
 @keyframes ban{0%{opacity:0;transform:scale(2.2)}15%{opacity:1;transform:scale(1)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateX(30%)}}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 80px));visibility:hidden;z-index:70;background:#141a2e;border:1px solid #33e1ff80;border-left:4px solid #33e1ff;padding:10px 16px;font-weight:700;transition:transform .3s;max-width:90vw}
 #toast.on{transform:translate(-50%,0);visibility:visible}
@@ -1084,7 +1119,7 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .p.dn{filter:hue-rotate(-28deg) saturate(1.4) drop-shadow(0 1cqw 1cqw #0008)}
 #energy{background:url(art/ui/ui-energy-big.webp) center/contain no-repeat;border:0;border-radius:0;box-shadow:none;width:64px;height:64px}
 #cube .cx{clip-path:none;background:url(art/ui/ui-hightide.webp) center/contain no-repeat;width:64px;height:64px;filter:drop-shadow(0 3px 6px #000a)}
-#cube .cx b{clip-path:none;background:none;width:auto;height:auto}
+#cube .cx b{clip-path:none;width:44px;height:44px;border-radius:50%;padding:4px 0 0;box-sizing:border-box;background:radial-gradient(circle,#03142be0 30%,#03142b99 58%,#03142b00 74%);font-size:38px;color:#fff;-webkit-text-stroke:3px #03101f;paint-order:stroke fill;text-shadow:0 2px 4px #000}#cube .cx b.w2{font-size:31px}
 #cube .cs::before{content:'';display:inline-block;width:18px;height:18px;margin:-3px 4px 0 -4px;vertical-align:middle;background:url(art/ui/icon-pearl.webp) center/contain no-repeat}
 .hx{clip-path:none;background:url(art/ui/ui-loc-lose.webp) center/contain no-repeat}
 .hx.e{background-image:url(art/ui/ui-loc-tie.webp)}
@@ -1213,7 +1248,7 @@ body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
     <div class="who op"><span class="wn"><b id="nmo"></b><small id="opsub"></small></span><span class="av" id="avo"></span></div>
   </header>
     <main id="board"></main>
-    <div id="info"></div>
+    <div id="info"></div><div id="tip" role="status"></div>
   <div id="hand"></div>
   <footer>
     <button class="btn dark" id="retreat" type="button" data-t="retreat">Ebb away</button>
@@ -1275,12 +1310,22 @@ body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
 <div id="topbar"><button type="button" id="tbme"><span class="av" id="avb"></span><span class="tbn"><b id="tbname"></b><small id="tbtier"></small></span></button><span class="tbsp"></span><span class="pill" id="tbcube"></span><span class="pill coin" id="tbcoin"></span><button class="tbi" id="tbset" type="button" data-tl="settings"><img class="tbim" src="art/ui/icon-settings.webp" alt=""></button></div>
 <div class="sheet" id="fsh" role="dialog" aria-modal="true"><div class="shb"><div class="shg"></div><div class="fsh-h"><h3 id="fsht"></h3><button type="button" id="frst"></button></div><div id="fst"></div><button type="button" class="btn" id="fdone"></button><span hidden><button id="fab"></button><button id="fth"></button></span></div></div>
 <div class="sheet" id="pick" role="dialog" aria-modal="true"><div class="shb"><div class="shg"></div><h3 id="pickt"></h3><div id="pickl"></div></div></div>
+<div id="ob" role="dialog" aria-modal="true" aria-label="Wild Tide">
+  <section class="obs" id="ob1"><button class="lk oblang" id="oblang" type="button"></button>
+    <img class="oblogo" src="art/ui/logo-wildtide.webp" alt="Wild Tide" width="960" height="400"><div class="obfan" id="obfan"></div>
+    <p class="obt" data-ob="hi"></p><button class="btn" id="obgo" type="button" data-ob="start"></button><button class="lk" id="obhave" type="button"></button></section>
+  <section class="obs" id="ob2"><h2 data-ob="who"></h2><div class="obav" id="obav"></div><div class="obpick" id="obpick"></div>
+    <div class="obn"><input id="obname" maxlength="12" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button type="button" id="obdice"><img src="art/ui/icon-swap.webp" alt=""></button></div>
+    <button class="btn" id="obplay" type="button" data-ob="play1"></button></section>
+</div>
+<div class="modal" id="acm" role="dialog" aria-modal="true"><div class="mbox" id="acb"></div></div>
 <div class="modal" id="setm"><div class="mbox"><h3 data-t="settings"></h3>
   <div class="setl">
     <div class="setr"><span data-t="sound"></span><button class="ghost icon" id="snd" type="button"><img class="w" src="art/ui/icon-sound-on.webp" alt=""><img class="x" src="art/ui/icon-sound-off.webp" alt=""></button></div>
     <div class="setr"><span data-t="vibr"></span><button class="ghost icon" id="hap" type="button"><img class="w" src="art/ui/icon-vibrate-on.webp" alt=""><img class="x" src="art/ui/icon-vibrate-off.webp" alt=""></button></div>
     <div class="setr"><span data-t="artonly"></span><button class="ghost icon" id="arto" type="button"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path class="w" d="M7 17l3-4 2 2 3-4 2 6z" fill="currentColor"/><path class="x" d="M3 21L21 3" stroke="currentColor" stroke-width="2"/></svg></button></div>
     <div class="setr"><span data-t="langl"></span><button class="ghost lang" type="button">ES</button></div>
+    <button class="setr setb" id="setac" type="button"><span></span><b>›</b></button>
     <button class="setr setb" id="howo2" type="button"><span data-t="howto"></span><b>›</b></button>
   </div>
   <div class="row"><button class="btn alt" id="setx" type="button" data-t="close"></button></div>
@@ -1350,7 +1395,7 @@ const E=(x,y,d=7,r=3)=>[[x-d,1],[x+d,-1]].map(([c,k])=>{const f=v=>(c+v*k).toFix
 
 /* ---------- words ---------- */
 const T={
-en:{joiningc:'Joining game {c}',cancel:'Cancel',artonly:'Only cards with art',m_big20:'Win a location with 20+ power',m_big20n:'Win a location with 20+ power ({n}×)',m_solo:'Win a location with only 1 card there',m_solon:'Win {n} locations with only 1 card there',m_low10:'Win a location with max 10 power',m_low10n:'Win {n} locations with max 10 power',m_full:'Win a location where you have 4 cards',m_fulln:'Win {n} locations where you have 4 cards',m_close:'Win a location by exactly 1 power',m_closen:'Win {n} locations by exactly 1 power',m_alwg:'Play {t} “Always” cards in one game',m_alwgn:'Play {t} “Always” cards in one game ({n}×)',m_whenp:'Play {n} “When played” cards',m_destroy:'Play {n} cards that destroy',m_move:'Play {n} cards that move',m_cheapw:'Win a game using only cards that cost 3 or less',m_cheapwn:'Win {n} games using only cards that cost 3 or less',m_bigg:'Play 3 cards that cost 5+ in one game',m_biggn:'Play 3 cards that cost 5+ in one game ({n}×)',ms:'Missions',ms_d:'Daily',ms_w:'Weekly',ms_dleft:'New missions in {h}h',ms_wleft:'New missions in {d}d {h}h',ms_swap:'Swap',ms_swapq:'Swap this mission? (1 free per {p})',ms_day:'day',ms_week:'week',ms_noswap:'Free swap used. New one {p}.',ms_tom:'tomorrow',ms_nextw:'next week',ms_done:'Done',ms_bonus_d:'Finish all 3 daily missions',ms_bonus_w:'Finish all 5 weekly missions',ms_bonusw_rw:'New card',ms_prog:'Missions',ms_complete:'Mission complete! Collect it in Rewards › Missions',ms_new:'Swapped!',m_games:'Play {n} games',m_games1:'Play a game',m_wins:'Win {n} games',m_wins1:'Win a game',m_cards:'Play {n} cards',m_big:'Play {n} cards that cost 5 or more',m_cheap:'Play {n} cards that cost 1 or 2',m_locs:'Win {n} locations',m_big10:'Win a location with 10+ power ({n}×)',m_big101:'Win a location with 10+ power',m_sweep:'Win all 3 locations in one game',m_sweepn:'Win all 3 locations in a game ({n}×)',m_snapwin:'Call High Tide and win a game',m_snapwinn:'Call High Tide and win {n} games',m_cubes:'Win {n} pearls',m_power:'Score {n} total power at locations',m_online:'Play {n} games online',m_online1:'Play a game online',f_reset:'Reset',viewb:'View board',backres:'Results',shop:'Shop',sh_packs:'Packs',sh_cards:'Cards',sh_avs:'Profile pictures',sh_new:'New offers in {h}h',sh_see:'What’s inside?',sh_buy:'Buy',sh_sure:'Sure?',sh_poor:'Not enough coins',sh_none:'You have them all!',sh_inside:'One random card from these {n}',sh_odds:'{p}% each',sh_dupe:'Already yours: +{n} boosts',sh_isnew:'NEW',sh_bought:'Bought!',pk4:'Mystery pack',pk4s:'1 random card, any cost',pk5:'Mega pack',pk5s:'3 cards, any cost',pk6:'Boost pack',pk6s:'Boosters for 3 of your cards',pk7:'Theme pack',pk7s:'Today: {t}',sh_megan:'You get 3 different cards from these.',sh_boostn:'3 of these get +{n} boosters each.',pk1:'Tide pack',pk2:'Deep pack',pk3:'Legend pack',pk1s:'Cheap cards (1-2 energy)',pk2s:'Mid cards (3-4 energy)',pk3s:'Big cards (5-6 energy)',sh_open:'Open for {n}',rwready:'Reward ready! Claim it on the Rewards page',claim:'Claim',claimall:'Claim all ({n})',rwfree:'{n} to claim',rwfirst:'Claim the earlier reward first',start:'Start',rwwait:'Collection level {n}! Close this card to get your reward',settings:'Settings',vibr:'Vibration',langl:'Language',howto:'How to play',gotit:'Got it',dkcount:'Deck <em>{n}/12</em>',dkadd:'Add {n} more to play',dkhint:'Drag a card here or tap +',dkhas:'Already in your deck',dkfullswap:'Deck full: drop it on a card to swap',dkswap:'{a} in, {b} out',dkin:'{c} added',dkout:'{c} removed',dklock:'Locked: earn it in Rewards',f_all:'All',f_out:'Not in deck',f_in:'In deck',f_up:'Can upgrade',f_lock:'Locked',f_anyc:'Any cost',f_ab:'Ability',f_sort:'Sort',ab_all:'All',ab_play:'When played',ab_always:'Always',ab_end:'End of turn',ab_destroy:'Destroy',ab_move:'Move',ab_energy:'Energy',ab_cards:'Draw & discard',ab_boost:'Add power',ab_weaken:'Weaken',ab_none:'No ability',so_cost:'Cost: low',so_costd:'Cost: high',so_pow:'Power',so_name:'Name',so_lv:'Level',so_up:'Can upgrade',nomatch:'No cards match',deckleft:'Deck: {n} cards',claim:'Claim',navcards:'Cards',firstrev:'Reveals first this turn',avtitle:'Profile picture',avpick:'Tap a picture to use it.',avinuse:'In use',avuse:'Use this picture',avfree:'Free',avcardhow:'Unlock the card {c} to use this picture.',avtrack:'Unlocks at collection level {n}.',avtierhow:'Unlocks when you get the card for reaching {t}.',avcount:'{a} of {b} unlocked',done:'Done',waithost:'Waiting for your friend… If they are sending the invite in another app, it connects as soon as they come back to the game.',backon:'You are back. Your code still works.',shareinv:'Send invite',stayhere:'You can switch to WhatsApp to send it. Come back here and the game starts when your friend joins.',invtxt:'Play Wild Tide with me! Game code: {c}',avpic:'Profile picture',willget:'Reward at collection level {n}',willtier:'Reward for reaching {t}',got:'Earned',grwin:'Victory bonus!',grplay:'For playing',neverseen:'Never seen before',yourcard:'Your card',theircard:'Opponent’s card',rttitle:'Reward track',rtcol:'Collection',rttier:'Tiers',rthow:'every card upgrade = +1 level',nextup:'NEXT',cubesw:'pearls',rw_tier:'New card + {n} coins',rw_boost:'+{n} boosts for a card',seeall:'See all rewards',moved:'{c} moved. It can’t move again.',hidloc:'Hidden place',revon:'Revealed on turn {n}',vs:'Opposite card: {c}',home:'Home',friends:'Friends',fcode:'Your friend code',sharelink:'Share link',fadd:'Add',fph:'FRIEND CODE',challenge:'Challenge',onl:'online',offl:'offline',chk:'checking…',nofriends:'No friends yet. Share your code, or add someone after an online game.',added:'Friend added!',already:'Already your friend.',selfcode:'That is your own code.',badfcode:'Friend codes have 6 letters.',invfrom:'challenges you!',accept:'Play',declined:'{n} can’t play right now.',invsent:'Invite sent. Waiting for your friend…',addfriend:'Add friend',friendadded:'{n} added you as a friend!',lbtab:'Leaderboard',fltab:'Friends',frnote:'Friends and online play need the GitHub Pages version.',sharetxt:'Add me as a friend in Wild Tide!',remove:'Remove',tierup:'Tier up: {t}!',tonext:'{a}/{b} pearls to {t}',maxtier:'Top tier reached!',collv:'Collection level {n}',nextrw:'next reward:',rw_card:'New card: {c}',rw_avatar:'New profile picture!',newcard:'New card!',reward:'Reward',great:'Great!',locked:'Locked',lockhow:'Earn this card by upgrading cards (collection level rewards) or by reaching a new tier.',sound:'Sound',vib:'Vibration',turnb:'Turn {n}',lastb:'Final turn',colreward:'Collection level {n}',turnS:'Turn {n}/{m}',leaveq:'Tap your name again to leave this online game.',you:'You',cpu:'Computer',friend:'Online friend',avlbl:'Change picture',namelbl:'Your name',menu:'Menu',leave:'Leave',turn:'Turn {n} of {m}',final:'Final: {n}',snap:'High Tide ×2',snapped:'High Tide!',retreat:'Ebb away',end:'End turn',endlast:'Final turn',energy:'energy',
+en:{opptide:'{n} doubled the pearls!',tp1:'Drag a card to one of the three places',tp1b:'Now tap End turn',tp2:'More energy each turn. Spend it!',tp3:'Win 2 of the 3 places to win the game',tp4:'Winning? Call High Tide!',tp5:'Losing badly? Ebb away',tp6:'Last turn! Use all your energy',joiningc:'Joining game {c}',cancel:'Cancel',artonly:'Only cards with art',m_big20:'Win a location with 20+ power',m_big20n:'Win a location with 20+ power ({n}×)',m_solo:'Win a location with only 1 card there',m_solon:'Win {n} locations with only 1 card there',m_low10:'Win a location with max 10 power',m_low10n:'Win {n} locations with max 10 power',m_full:'Win a location where you have 4 cards',m_fulln:'Win {n} locations where you have 4 cards',m_close:'Win a location by exactly 1 power',m_closen:'Win {n} locations by exactly 1 power',m_alwg:'Play {t} “Always” cards in one game',m_alwgn:'Play {t} “Always” cards in one game ({n}×)',m_whenp:'Play {n} “When played” cards',m_destroy:'Play {n} cards that destroy',m_move:'Play {n} cards that move',m_cheapw:'Win a game using only cards that cost 3 or less',m_cheapwn:'Win {n} games using only cards that cost 3 or less',m_bigg:'Play 3 cards that cost 5+ in one game',m_biggn:'Play 3 cards that cost 5+ in one game ({n}×)',ms:'Missions',ms_d:'Daily',ms_w:'Weekly',ms_dleft:'New missions in {h}h',ms_wleft:'New missions in {d}d {h}h',ms_swap:'Swap',ms_swapq:'Swap this mission? (1 free per {p})',ms_day:'day',ms_week:'week',ms_noswap:'Free swap used. New one {p}.',ms_tom:'tomorrow',ms_nextw:'next week',ms_done:'Done',ms_bonus_d:'Finish all 3 daily missions',ms_bonus_w:'Finish all 5 weekly missions',ms_bonusw_rw:'New card',ms_prog:'Missions',ms_complete:'Mission complete! Collect it in Rewards › Missions',ms_new:'Swapped!',m_games:'Play {n} games',m_games1:'Play a game',m_wins:'Win {n} games',m_wins1:'Win a game',m_cards:'Play {n} cards',m_big:'Play {n} cards that cost 5 or more',m_cheap:'Play {n} cards that cost 1 or 2',m_locs:'Win {n} locations',m_big10:'Win a location with 10+ power ({n}×)',m_big101:'Win a location with 10+ power',m_sweep:'Win all 3 locations in one game',m_sweepn:'Win all 3 locations in a game ({n}×)',m_snapwin:'Call High Tide and win a game',m_snapwinn:'Call High Tide and win {n} games',m_cubes:'Win {n} pearls',m_power:'Score {n} total power at locations',m_online:'Play {n} games online',m_online1:'Play a game online',f_reset:'Reset',viewb:'View board',backres:'Results',shop:'Shop',sh_packs:'Packs',sh_cards:'Cards',sh_avs:'Profile pictures',sh_new:'New offers in {h}h',sh_see:'What’s inside?',sh_buy:'Buy',sh_sure:'Sure?',sh_poor:'Not enough coins',sh_none:'You have them all!',sh_inside:'One random card from these {n}',sh_odds:'{p}% each',sh_dupe:'Already yours: +{n} boosts',sh_isnew:'NEW',sh_bought:'Bought!',pk4:'Mystery pack',pk4s:'1 random card, any cost',pk5:'Mega pack',pk5s:'3 cards, any cost',pk6:'Boost pack',pk6s:'Boosters for 3 of your cards',pk7:'Theme pack',pk7s:'Today: {t}',sh_megan:'You get 3 different cards from these.',sh_boostn:'3 of these get +{n} boosters each.',pk1:'Tide pack',pk2:'Deep pack',pk3:'Legend pack',pk1s:'Cheap cards (1-2 energy)',pk2s:'Mid cards (3-4 energy)',pk3s:'Big cards (5-6 energy)',sh_open:'Open for {n}',rwready:'Reward ready! Claim it on the Rewards page',claim:'Claim',claimall:'Claim all ({n})',rwfree:'{n} to claim',rwfirst:'Claim the earlier reward first',start:'Start',rwwait:'Collection level {n}! Close this card to get your reward',settings:'Settings',vibr:'Vibration',langl:'Language',howto:'How to play',gotit:'Got it',dkcount:'Deck <em>{n}/12</em>',dkadd:'Add {n} more to play',dkhint:'Drag a card here or tap +',dkhas:'Already in your deck',dkfullswap:'Deck full: drop it on a card to swap',dkswap:'{a} in, {b} out',dkin:'{c} added',dkout:'{c} removed',dklock:'Locked: earn it in Rewards',f_all:'All',f_out:'Not in deck',f_in:'In deck',f_up:'Can upgrade',f_lock:'Locked',f_anyc:'Any cost',f_ab:'Ability',f_sort:'Sort',ab_all:'All',ab_play:'When played',ab_always:'Always',ab_end:'End of turn',ab_destroy:'Destroy',ab_move:'Move',ab_energy:'Energy',ab_cards:'Draw & discard',ab_boost:'Add power',ab_weaken:'Weaken',ab_none:'No ability',so_cost:'Cost: low',so_costd:'Cost: high',so_pow:'Power',so_name:'Name',so_lv:'Level',so_up:'Can upgrade',nomatch:'No cards match',deckleft:'Deck: {n} cards',claim:'Claim',navcards:'Cards',firstrev:'Reveals first this turn',avtitle:'Profile picture',avpick:'Tap a picture to use it.',avinuse:'In use',avuse:'Use this picture',avfree:'Free',avcardhow:'Unlock the card {c} to use this picture.',avtrack:'Unlocks at collection level {n}.',avtierhow:'Unlocks when you get the card for reaching {t}.',avcount:'{a} of {b} unlocked',done:'Done',waithost:'Waiting for your friend… If they are sending the invite in another app, it connects as soon as they come back to the game.',backon:'You are back. Your code still works.',shareinv:'Send invite',stayhere:'You can switch to WhatsApp to send it. Come back here and the game starts when your friend joins.',invtxt:'Play Wild Tide with me! Game code: {c}',avpic:'Profile picture',willget:'Reward at collection level {n}',willtier:'Reward for reaching {t}',got:'Earned',grwin:'Victory bonus!',grplay:'For playing',neverseen:'Never seen before',yourcard:'Your card',theircard:'Opponent’s card',rttitle:'Reward track',rtcol:'Collection',rttier:'Tiers',rthow:'every card upgrade = +1 level',nextup:'NEXT',cubesw:'pearls',rw_tier:'New card + {n} coins',rw_boost:'+{n} boosts for a card',seeall:'See all rewards',moved:'{c} moved. It can’t move again.',hidloc:'Hidden place',revon:'Revealed on turn {n}',vs:'Opposite card: {c}',home:'Home',friends:'Friends',fcode:'Your friend code',sharelink:'Share link',fadd:'Add',fph:'FRIEND CODE',challenge:'Challenge',onl:'online',offl:'offline',chk:'checking…',nofriends:'No friends yet. Share your code, or add someone after an online game.',added:'Friend added!',already:'Already your friend.',selfcode:'That is your own code.',badfcode:'Friend codes have 6 letters.',invfrom:'challenges you!',accept:'Play',declined:'{n} can’t play right now.',invsent:'Invite sent. Waiting for your friend…',addfriend:'Add friend',friendadded:'{n} added you as a friend!',lbtab:'Leaderboard',fltab:'Friends',frnote:'Friends and online play need the GitHub Pages version.',sharetxt:'Add me as a friend in Wild Tide!',remove:'Remove',tierup:'Tier up: {t}!',tonext:'{a}/{b} pearls to {t}',maxtier:'Top tier reached!',collv:'Collection level {n}',nextrw:'next reward:',rw_card:'New card: {c}',rw_avatar:'New profile picture!',newcard:'New card!',reward:'Reward',great:'Great!',locked:'Locked',lockhow:'Earn this card by upgrading cards (collection level rewards) or by reaching a new tier.',sound:'Sound',vib:'Vibration',turnb:'Turn {n}',lastb:'Final turn',colreward:'Collection level {n}',turnS:'Turn {n}/{m}',leaveq:'Tap your name again to leave this online game.',you:'You',cpu:'Computer',friend:'Online friend',avlbl:'Change picture',namelbl:'Your name',menu:'Menu',leave:'Leave',turn:'Turn {n} of {m}',final:'Final: {n}',snap:'High Tide ×2',snapped:'High Tide!',retreat:'Ebb away',end:'End turn',endlast:'Final turn',energy:'energy',
 oppcards:"Opponent's cards",friendcards:"Friend's cards",yourcards:'Your cards',
 tagline:'A quick card battle for everyone. Play cards at three places. After six turns, whoever has more power at two of them wins.',
 s1t:'1. Pick a card',s1:'Each turn you get energy: 1 on turn 1, 2 on turn 2, up to 6. The blue number on a card is what it costs. You have 60 seconds per turn.',
@@ -1382,7 +1427,7 @@ artnote:'Online play needs the GitHub Pages version of the game. It does not wor
 create:'Create a game',createsub:'Get a code to send to your friend.',createB:'Create game',join:'Join a game',joinsub:'Type the code your friend sent you.',joinB:'Join',
 setting:'Setting up…',sendcode:'Send this code to your friend:',copy:'Copy invite link',copied:'Copied!',waiting:'Waiting for your friend to join…',connecting:'Connecting…',
 nogame:'No game found with that code.',neterr:'Could not reach the game server. Try again in a moment.',gamebusy:'That game already started with someone else.',lostconn:'Your friend left the game.',badcode:'Type the 5-letter code.'},
-es:{joiningc:'Uniéndote a la partida {c}',cancel:'Cancelar',gamebusy:'Esa partida ya empezó con otra persona.',artonly:'Solo cartas con arte',m_big20:'Gana un lugar con 20+ de poder',m_big20n:'Gana un lugar con 20+ de poder ({n}×)',m_solo:'Gana un lugar con solo 1 carta tuya',m_solon:'Gana {n} lugares con solo 1 carta tuya',m_low10:'Gana un lugar con 10 de poder como máximo',m_low10n:'Gana {n} lugares con 10 de poder como máximo',m_full:'Gana un lugar donde tengas 4 cartas',m_fulln:'Gana {n} lugares donde tengas 4 cartas',m_close:'Gana un lugar por solo 1 de poder',m_closen:'Gana {n} lugares por solo 1 de poder',m_alwg:'Juega {t} cartas “Siempre” en una partida',m_alwgn:'Juega {t} cartas “Siempre” en una partida ({n}×)',m_whenp:'Juega {n} cartas “Al jugarla”',m_destroy:'Juega {n} cartas que destruyen',m_move:'Juega {n} cartas que mueven',m_cheapw:'Gana una partida usando solo cartas de coste 3 o menos',m_cheapwn:'Gana {n} partidas usando solo cartas de coste 3 o menos',m_bigg:'Juega 3 cartas de coste 5+ en una partida',m_biggn:'Juega 3 cartas de coste 5+ en una partida ({n}×)',ms:'Misiones',ms_d:'Diarias',ms_w:'Semanales',ms_dleft:'Nuevas misiones en {h} h',ms_wleft:'Nuevas misiones en {d} d {h} h',ms_swap:'Cambiar',ms_swapq:'¿Cambiar esta misión? (1 gratis por {p})',ms_day:'día',ms_week:'semana',ms_noswap:'Cambio gratis usado. Otro {p}.',ms_tom:'mañana',ms_nextw:'la próxima semana',ms_done:'Hecha',ms_bonus_d:'Completa las 3 misiones diarias',ms_bonus_w:'Completa las 5 misiones semanales',ms_bonusw_rw:'Carta nueva',ms_prog:'Misiones',ms_complete:'¡Misión completada! Recógela en Recompensas › Misiones',ms_new:'¡Cambiada!',m_games:'Juega {n} partidas',m_games1:'Juega una partida',m_wins:'Gana {n} partidas',m_wins1:'Gana una partida',m_cards:'Juega {n} cartas',m_big:'Juega {n} cartas de coste 5 o más',m_cheap:'Juega {n} cartas de coste 1 o 2',m_locs:'Gana {n} lugares',m_big10:'Gana un lugar con 10+ de poder ({n}×)',m_big101:'Gana un lugar con 10+ de poder',m_sweep:'Gana los 3 lugares en una partida',m_sweepn:'Gana los 3 lugares en una partida ({n}×)',m_snapwin:'Llama a la Marea alta y gana una partida',m_snapwinn:'Llama a la Marea alta y gana {n} partidas',m_cubes:'Gana {n} perlas',m_power:'Suma {n} de poder total en los lugares',m_online:'Juega {n} partidas online',m_online1:'Juega una partida online',f_reset:'Borrar filtros',viewb:'Ver tablero',backres:'Resultados',shop:'Tienda',sh_packs:'Sobres',sh_cards:'Cartas',sh_avs:'Imágenes de perfil',sh_new:'Nuevas ofertas en {h} h',sh_see:'¿Qué trae?',sh_buy:'Comprar',sh_sure:'¿Seguro?',sh_poor:'No tienes monedas suficientes',sh_none:'¡Las tienes todas!',sh_inside:'Una carta al azar de estas {n}',sh_odds:'{p}% cada una',sh_dupe:'Ya es tuya: +{n} mejoras',sh_isnew:'NUEVA',sh_bought:'¡Comprado!',pk4:'Sobre misterio',pk4s:'1 carta al azar, cualquier coste',pk5:'Sobre mega',pk5s:'3 cartas, cualquier coste',pk6:'Sobre mejora',pk6s:'Mejoras para 3 de tus cartas',pk7:'Sobre temático',pk7s:'Hoy: {t}',sh_megan:'Recibes 3 cartas distintas de estas.',sh_boostn:'3 de estas reciben +{n} mejoras cada una.',pk1:'Sobre marea',pk2:'Sobre abismo',pk3:'Sobre leyenda',pk1s:'Cartas baratas (1-2 de energía)',pk2s:'Cartas medias (3-4 de energía)',pk3s:'Cartas grandes (5-6 de energía)',sh_open:'Abrir por {n}',rwready:'¡Premio listo! Recógelo en Recompensas',claim:'Recoger',claimall:'Recoger todo ({n})',rwfree:'{n} por recoger',rwfirst:'Recoge primero el premio anterior',start:'Inicio',rwwait:'¡Nivel de colección {n}! Cierra esta carta para recibir tu premio',settings:'Ajustes',vibr:'Vibración',langl:'Idioma',howto:'Cómo se juega',gotit:'Entendido',dkcount:'Mazo <em>{n}/12</em>',dkadd:'Añade {n} más para jugar',dkhint:'Arrastra una carta aquí o toca +',dkhas:'Ya está en tu mazo',dkfullswap:'Mazo lleno: suéltala sobre una carta para cambiarla',dkswap:'Entra {a}, sale {b}',dkin:'{c} añadida',dkout:'{c} quitada',dklock:'Bloqueada: consíguela en Premios',f_all:'Todas',f_out:'Fuera del mazo',f_in:'En el mazo',f_up:'Mejorables',f_lock:'Bloqueadas',f_anyc:'Cualquier coste',f_ab:'Habilidad',f_sort:'Orden',ab_all:'Todas',ab_play:'Al jugarla',ab_always:'Siempre',ab_end:'Fin de turno',ab_destroy:'Destruir',ab_move:'Mover',ab_energy:'Energía',ab_cards:'Robar y descartar',ab_boost:'Dar poder',ab_weaken:'Debilitar',ab_none:'Sin habilidad',so_cost:'Coste: menor',so_costd:'Coste: mayor',so_pow:'Poder',so_name:'Nombre',so_lv:'Nivel',so_up:'Mejorables',nomatch:'Ninguna carta coincide',deckleft:'Mazo: {n} cartas',claim:'Reclamar',navcards:'Cartas',firstrev:'Revela primero este turno',avtitle:'Imagen de perfil',avpick:'Toca una imagen para usarla.',avinuse:'En uso',avuse:'Usar esta imagen',avfree:'Gratis',avcardhow:'Desbloquea la carta {c} para usar esta imagen.',avtrack:'Se desbloquea en el nivel de colección {n}.',avtierhow:'Se desbloquea al conseguir la carta por llegar a {t}.',avcount:'{a} de {b} desbloqueadas',done:'Listo',waithost:'Esperando a tu amigo… Si está enviando la invitación en otra app, se conecta en cuanto vuelva al juego.',backon:'Has vuelto. Tu código sigue funcionando.',shareinv:'Enviar invitación',stayhere:'Puedes ir a WhatsApp para enviarla. Vuelve aquí y la partida empieza cuando tu amigo se una.',invtxt:'¡Juega a Wild Tide conmigo! Código: {c}',avpic:'Imagen de perfil',willget:'Recompensa en el nivel de colección {n}',willtier:'Recompensa al llegar a {t}',got:'Conseguida',grwin:'¡Bonus de victoria!',grplay:'Por jugar',neverseen:'Nunca vista antes',yourcard:'Tu carta',theircard:'Carta rival',rttitle:'Recompensas',rtcol:'Colección',rttier:'Rangos',rthow:'cada mejora de carta = +1 nivel',nextup:'SIGUIENTE',cubesw:'perlas',rw_tier:'Nueva carta + {n} monedas',rw_boost:'+{n} impulsos para una carta',seeall:'Ver todas',moved:'{c} se ha movido. Ya no puede moverse más.',hidloc:'Lugar oculto',revon:'Se revela en el turno {n}',vs:'Carta opuesta: {c}',home:'Inicio',friends:'Amigos',fcode:'Tu código de amigo',sharelink:'Compartir',fadd:'Añadir',fph:'CÓDIGO',challenge:'Retar',onl:'conectado',offl:'desconectado',chk:'comprobando…',nofriends:'Aún no tienes amigos. Comparte tu código, o añade a alguien tras una partida online.',added:'¡Amigo añadido!',already:'Ya es tu amigo.',selfcode:'Ese es tu propio código.',badfcode:'Los códigos de amigo tienen 6 letras.',invfrom:'¡te reta!',accept:'Jugar',declined:'{n} no puede jugar ahora.',invsent:'Invitación enviada. Esperando a tu amigo…',addfriend:'Añadir amigo',friendadded:'¡{n} te ha añadido como amigo!',lbtab:'Clasificación',fltab:'Amigos',frnote:'Los amigos y el juego online necesitan la versión de GitHub Pages.',sharetxt:'¡Añádeme como amigo en Wild Tide!',remove:'Quitar',tierup:'¡Subes a {t}!',tonext:'{a}/{b} perlas para {t}',maxtier:'¡Rango máximo!',collv:'Nivel de colección {n}',nextrw:'próxima recompensa:',rw_card:'Nueva carta: {c}',rw_avatar:'¡Nueva imagen de perfil!',newcard:'¡Nueva carta!',reward:'Recompensa',great:'¡Genial!',locked:'Bloqueada',lockhow:'Consigue esta carta mejorando cartas (recompensas de nivel de colección) o subiendo de rango.',sound:'Sonido',vib:'Vibración',turnb:'Turno {n}',lastb:'Último turno',colreward:'Nivel de colección {n}',turnS:'Turno {n}/{m}',leaveq:'Toca tu nombre otra vez para salir de esta partida online.',you:'Tú',cpu:'Ordenador',friend:'Amigo online',avlbl:'Cambiar imagen',namelbl:'Tu nombre',menu:'Menú',leave:'Salir',turn:'Turno {n} de {m}',final:'Final: {n}',snap:'Marea alta ×2',snapped:'¡Marea alta!',retreat:'Bajamar',end:'Terminar turno',endlast:'Último turno',energy:'energía',
+es:{opptide:'¡{n} ha doblado las perlas!',tp1:'Arrastra una carta a uno de los tres lugares',tp1b:'Ahora toca Terminar turno',tp2:'Más energía cada turno. ¡Gástala!',tp3:'Gana 2 de los 3 lugares para ganar la partida',tp4:'¿Ganando? ¡Llama a la Marea alta!',tp5:'¿Perdiendo mucho? Usa Bajamar',tp6:'¡Último turno! Usa toda tu energía',joiningc:'Uniéndote a la partida {c}',cancel:'Cancelar',gamebusy:'Esa partida ya empezó con otra persona.',artonly:'Solo cartas con arte',m_big20:'Gana un lugar con 20+ de poder',m_big20n:'Gana un lugar con 20+ de poder ({n}×)',m_solo:'Gana un lugar con solo 1 carta tuya',m_solon:'Gana {n} lugares con solo 1 carta tuya',m_low10:'Gana un lugar con 10 de poder como máximo',m_low10n:'Gana {n} lugares con 10 de poder como máximo',m_full:'Gana un lugar donde tengas 4 cartas',m_fulln:'Gana {n} lugares donde tengas 4 cartas',m_close:'Gana un lugar por solo 1 de poder',m_closen:'Gana {n} lugares por solo 1 de poder',m_alwg:'Juega {t} cartas “Siempre” en una partida',m_alwgn:'Juega {t} cartas “Siempre” en una partida ({n}×)',m_whenp:'Juega {n} cartas “Al jugarla”',m_destroy:'Juega {n} cartas que destruyen',m_move:'Juega {n} cartas que mueven',m_cheapw:'Gana una partida usando solo cartas de coste 3 o menos',m_cheapwn:'Gana {n} partidas usando solo cartas de coste 3 o menos',m_bigg:'Juega 3 cartas de coste 5+ en una partida',m_biggn:'Juega 3 cartas de coste 5+ en una partida ({n}×)',ms:'Misiones',ms_d:'Diarias',ms_w:'Semanales',ms_dleft:'Nuevas misiones en {h} h',ms_wleft:'Nuevas misiones en {d} d {h} h',ms_swap:'Cambiar',ms_swapq:'¿Cambiar esta misión? (1 gratis por {p})',ms_day:'día',ms_week:'semana',ms_noswap:'Cambio gratis usado. Otro {p}.',ms_tom:'mañana',ms_nextw:'la próxima semana',ms_done:'Hecha',ms_bonus_d:'Completa las 3 misiones diarias',ms_bonus_w:'Completa las 5 misiones semanales',ms_bonusw_rw:'Carta nueva',ms_prog:'Misiones',ms_complete:'¡Misión completada! Recógela en Recompensas › Misiones',ms_new:'¡Cambiada!',m_games:'Juega {n} partidas',m_games1:'Juega una partida',m_wins:'Gana {n} partidas',m_wins1:'Gana una partida',m_cards:'Juega {n} cartas',m_big:'Juega {n} cartas de coste 5 o más',m_cheap:'Juega {n} cartas de coste 1 o 2',m_locs:'Gana {n} lugares',m_big10:'Gana un lugar con 10+ de poder ({n}×)',m_big101:'Gana un lugar con 10+ de poder',m_sweep:'Gana los 3 lugares en una partida',m_sweepn:'Gana los 3 lugares en una partida ({n}×)',m_snapwin:'Llama a la Marea alta y gana una partida',m_snapwinn:'Llama a la Marea alta y gana {n} partidas',m_cubes:'Gana {n} perlas',m_power:'Suma {n} de poder total en los lugares',m_online:'Juega {n} partidas online',m_online1:'Juega una partida online',f_reset:'Borrar filtros',viewb:'Ver tablero',backres:'Resultados',shop:'Tienda',sh_packs:'Sobres',sh_cards:'Cartas',sh_avs:'Imágenes de perfil',sh_new:'Nuevas ofertas en {h} h',sh_see:'¿Qué trae?',sh_buy:'Comprar',sh_sure:'¿Seguro?',sh_poor:'No tienes monedas suficientes',sh_none:'¡Las tienes todas!',sh_inside:'Una carta al azar de estas {n}',sh_odds:'{p}% cada una',sh_dupe:'Ya es tuya: +{n} mejoras',sh_isnew:'NUEVA',sh_bought:'¡Comprado!',pk4:'Sobre misterio',pk4s:'1 carta al azar, cualquier coste',pk5:'Sobre mega',pk5s:'3 cartas, cualquier coste',pk6:'Sobre mejora',pk6s:'Mejoras para 3 de tus cartas',pk7:'Sobre temático',pk7s:'Hoy: {t}',sh_megan:'Recibes 3 cartas distintas de estas.',sh_boostn:'3 de estas reciben +{n} mejoras cada una.',pk1:'Sobre marea',pk2:'Sobre abismo',pk3:'Sobre leyenda',pk1s:'Cartas baratas (1-2 de energía)',pk2s:'Cartas medias (3-4 de energía)',pk3s:'Cartas grandes (5-6 de energía)',sh_open:'Abrir por {n}',rwready:'¡Premio listo! Recógelo en Recompensas',claim:'Recoger',claimall:'Recoger todo ({n})',rwfree:'{n} por recoger',rwfirst:'Recoge primero el premio anterior',start:'Inicio',rwwait:'¡Nivel de colección {n}! Cierra esta carta para recibir tu premio',settings:'Ajustes',vibr:'Vibración',langl:'Idioma',howto:'Cómo se juega',gotit:'Entendido',dkcount:'Mazo <em>{n}/12</em>',dkadd:'Añade {n} más para jugar',dkhint:'Arrastra una carta aquí o toca +',dkhas:'Ya está en tu mazo',dkfullswap:'Mazo lleno: suéltala sobre una carta para cambiarla',dkswap:'Entra {a}, sale {b}',dkin:'{c} añadida',dkout:'{c} quitada',dklock:'Bloqueada: consíguela en Premios',f_all:'Todas',f_out:'Fuera del mazo',f_in:'En el mazo',f_up:'Mejorables',f_lock:'Bloqueadas',f_anyc:'Cualquier coste',f_ab:'Habilidad',f_sort:'Orden',ab_all:'Todas',ab_play:'Al jugarla',ab_always:'Siempre',ab_end:'Fin de turno',ab_destroy:'Destruir',ab_move:'Mover',ab_energy:'Energía',ab_cards:'Robar y descartar',ab_boost:'Dar poder',ab_weaken:'Debilitar',ab_none:'Sin habilidad',so_cost:'Coste: menor',so_costd:'Coste: mayor',so_pow:'Poder',so_name:'Nombre',so_lv:'Nivel',so_up:'Mejorables',nomatch:'Ninguna carta coincide',deckleft:'Mazo: {n} cartas',claim:'Reclamar',navcards:'Cartas',firstrev:'Revela primero este turno',avtitle:'Imagen de perfil',avpick:'Toca una imagen para usarla.',avinuse:'En uso',avuse:'Usar esta imagen',avfree:'Gratis',avcardhow:'Desbloquea la carta {c} para usar esta imagen.',avtrack:'Se desbloquea en el nivel de colección {n}.',avtierhow:'Se desbloquea al conseguir la carta por llegar a {t}.',avcount:'{a} de {b} desbloqueadas',done:'Listo',waithost:'Esperando a tu amigo… Si está enviando la invitación en otra app, se conecta en cuanto vuelva al juego.',backon:'Has vuelto. Tu código sigue funcionando.',shareinv:'Enviar invitación',stayhere:'Puedes ir a WhatsApp para enviarla. Vuelve aquí y la partida empieza cuando tu amigo se una.',invtxt:'¡Juega a Wild Tide conmigo! Código: {c}',avpic:'Imagen de perfil',willget:'Recompensa en el nivel de colección {n}',willtier:'Recompensa al llegar a {t}',got:'Conseguida',grwin:'¡Bonus de victoria!',grplay:'Por jugar',neverseen:'Nunca vista antes',yourcard:'Tu carta',theircard:'Carta rival',rttitle:'Recompensas',rtcol:'Colección',rttier:'Rangos',rthow:'cada mejora de carta = +1 nivel',nextup:'SIGUIENTE',cubesw:'perlas',rw_tier:'Nueva carta + {n} monedas',rw_boost:'+{n} impulsos para una carta',seeall:'Ver todas',moved:'{c} se ha movido. Ya no puede moverse más.',hidloc:'Lugar oculto',revon:'Se revela en el turno {n}',vs:'Carta opuesta: {c}',home:'Inicio',friends:'Amigos',fcode:'Tu código de amigo',sharelink:'Compartir',fadd:'Añadir',fph:'CÓDIGO',challenge:'Retar',onl:'conectado',offl:'desconectado',chk:'comprobando…',nofriends:'Aún no tienes amigos. Comparte tu código, o añade a alguien tras una partida online.',added:'¡Amigo añadido!',already:'Ya es tu amigo.',selfcode:'Ese es tu propio código.',badfcode:'Los códigos de amigo tienen 6 letras.',invfrom:'¡te reta!',accept:'Jugar',declined:'{n} no puede jugar ahora.',invsent:'Invitación enviada. Esperando a tu amigo…',addfriend:'Añadir amigo',friendadded:'¡{n} te ha añadido como amigo!',lbtab:'Clasificación',fltab:'Amigos',frnote:'Los amigos y el juego online necesitan la versión de GitHub Pages.',sharetxt:'¡Añádeme como amigo en Wild Tide!',remove:'Quitar',tierup:'¡Subes a {t}!',tonext:'{a}/{b} perlas para {t}',maxtier:'¡Rango máximo!',collv:'Nivel de colección {n}',nextrw:'próxima recompensa:',rw_card:'Nueva carta: {c}',rw_avatar:'¡Nueva imagen de perfil!',newcard:'¡Nueva carta!',reward:'Recompensa',great:'¡Genial!',locked:'Bloqueada',lockhow:'Consigue esta carta mejorando cartas (recompensas de nivel de colección) o subiendo de rango.',sound:'Sonido',vib:'Vibración',turnb:'Turno {n}',lastb:'Último turno',colreward:'Nivel de colección {n}',turnS:'Turno {n}/{m}',leaveq:'Toca tu nombre otra vez para salir de esta partida online.',you:'Tú',cpu:'Ordenador',friend:'Amigo online',avlbl:'Cambiar imagen',namelbl:'Tu nombre',menu:'Menú',leave:'Salir',turn:'Turno {n} de {m}',final:'Final: {n}',snap:'Marea alta ×2',snapped:'¡Marea alta!',retreat:'Bajamar',end:'Terminar turno',endlast:'Último turno',energy:'energía',
 oppcards:'Cartas del rival',friendcards:'Cartas de tu amigo',yourcards:'Tus cartas',
 tagline:'Una batalla de cartas rápida para todos. Juega cartas en tres lugares. Tras seis turnos, gana quien tenga más poder en dos de ellos.',
 s1t:'1. Elige una carta',s1:'Cada turno recibes energía: 1 en el turno 1, 2 en el turno 2, hasta 6. El número azul de una carta es su coste. Tienes 60 segundos por turno.',
@@ -1779,7 +1824,7 @@ if(!Array.isArray(save.viewed))save.viewed=[];delete save.seen;
 const view=id=>{if(id&&!save.viewed.includes(id)){save.viewed.push(id);persist()}};
 if(typeof save.maxTier!=='number')save.maxTier=tierOf(save.cubes);if(typeof save.tierCl!=='number')save.tierCl=save.maxTier;
 if(save.games===0&&!save.seeded){save.cards.fox.bo=4;save.seeded=true}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}try{tbUI()}catch(e){}};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}try{tbUI()}catch(e){}try{cloudDirty()}catch(e){}};
 const need=id=>{const s=save.cards[id];return s.lv>=6?null:NEED[s.lv]};
 const locked=id=>NEWC.includes(id)&&!save.unl.includes(id);
 const canUp=id=>{if(locked(id))return false;const n=need(id);return !!n&&save.cards[id].bo>=n.b&&save.coins>=n.c};
@@ -1942,16 +1987,20 @@ function newGame(){
   const locs=tut?['meadow','bridge','peak']:shuffle(Object.keys(LOC)).slice(0,3);
   let uid=1;
   const mk=(id,s,lv)=>({k:uid++,id,s,b:0,rev:false,lv:Math.max(1,Math.min(6,lv|0||1))});
-  const adeck=mode==='solo'?shuffle(IDS.slice()).slice(0,12):remote.deck;
-  const alv=id=>mode==='solo'?1+Math.floor(Math.random()*4):remote.lv[id];
+  const sk=mode==='solo'?botSkill():0,adeck=mode==='solo'?botDeck(sk):remote.deck;
+  const alv=id=>mode==='solo'?Math.max(1,Math.min(6,sk-1+Math.floor(Math.random()*3))):remote.lv[id];
   const dp=shuffle(save.deck.map(i=>mk(i,'p',save.cards[i].lv))),da=shuffle(adeck.map(i=>mk(i,'a',alv(i))));
   for(const d of[dp,da]){const i=d.findIndex(x=>DEF[x.id].c===1);if(i>=0)[d[i],d[d.length-1]]=[d[d.length-1],d[i]]}
-  g={gid:Math.random().toString(36).slice(2),turn:0,phase:'play',locs:locs.map(id=>({id,cards:{p:[],a:[]}})),hand:{p:[],a:[]},deck:{p:dp,a:da},queue:[],en:{p:0,a:0},played:{p:[],a:[]},tut,who:{p:{n:cleanName(save.name),av:save.av,fid:save.fid,c:save.cubes|0},a:mode==='solo'?{n:rnd(BOTS),av:rnd(AVB),c:Math.max(0,(save.cubes|0)+Math.round((Math.random()-.5)*20))}:{n:remote.name||'',av:remote.av,fid:remote.fid,c:remote.c|0}},uid:100,cubes:1,pend:0,snapped:{p:false,a:false},first:'p',res:null};
+  g={gid:Math.random().toString(36).slice(2),turn:0,phase:'play',locs:locs.map(id=>({id,cards:{p:[],a:[]}})),hand:{p:[],a:[]},deck:{p:dp,a:da},queue:[],en:{p:0,a:0},played:{p:[],a:[]},tut,sk,who:{p:{n:cleanName(save.name),av:save.av,fid:save.fid,c:save.cubes|0},a:mode==='solo'?{n:rnd(BOTS),av:rnd(AVB),c:Math.max(0,(save.cubes|0)+Math.round((Math.random()-.5)*20))}:{n:remote.name||'',av:remote.av,fid:remote.fid,c:remote.c|0}},uid:100,cubes:1,pend:0,snapped:{p:false,a:false},first:'p',res:null};
   for(let i=0;i<2;i++){draw('p');draw('a')}
   doneGid=null;local=null;wantAgain=false;friendWants=false;remote.again=false;awayEnd=0;frAway=0;awaySent=false;remote.plays=null;sel=null;waiting=false;busy=false;
   show(null);startTurn();
 }
+// one short line in the middle of the board, only in the very first game
+function tip(k,ms){clearTimeout(tip.t);const t=$('#tip');if(!k){t.classList.remove('on');return}
+  tip.t=setTimeout(()=>{if(!g||!g.tut||cur||g.phase!=='play')return;const b=$('#board').getBoundingClientRect();t.style.top=Math.round(b.top+b.height*.13)+'px';t.textContent=tr(k);t.classList.add('on');if(ms)tip.t=setTimeout(()=>t.classList.remove('on'),ms)},ms===0?0:1500)}
 function turnMsg(){
+  if(g.tut)tip('tp'+Math.min(6,g.turn),g.turn===1?undefined:6000);
   if(g.tut&&g.turn===1)say(()=>tr('t1'),1);
   else if(g.tut&&g.turn===2)say(()=>tr('t2'),1);
   else if(g.turn===maxT()){say(()=>tr('last'),g.tut);quiet=!g.tut}
@@ -1992,7 +2041,7 @@ function play(k,li){if(g?.pdraw)return;
   if(!g||g.phase!=='play'||waiting)return;
   if(place(k,li)){
     fx('place');sel=null;const e=g.en[ME],id=g.locs[li].cards[ME].find(y=>y.k===k).id;
-    if(g.tut&&g.turn<=2)say(()=>tr(e>0?'nice':'nice0',{e}),1);
+    if(g.tut&&g.turn===1)tip('tp1b',0);if(g.tut&&g.turn<=2)say(()=>tr(e>0?'nice':'nice0',{e}),1);
     else say(()=>tr('readyc',{c:nm(id)}));
   }else{fx('err');flyFrom=null}
   render();
@@ -2000,64 +2049,110 @@ function play(k,li){if(g?.pdraw)return;
 function unplay(k){
   for(const L of g.locs){const x=L.cards[ME].find(y=>y.k===k&&y.pend);if(x){L.cards[ME].splice(L.cards[ME].indexOf(x),1);g.hand[ME].push(x);delete x.pend;g.en[ME]+=x.paid??DEF[x.id].c;g.queue=g.queue.filter(q=>q.k!==k);const id=x.id;say(()=>tr('backc',{c:nm(id)}));return render()}}
 }
-function aiTurn(){
-  let e=g.en.a;const add=[0,0,0];
-  const h=g.hand.a.slice().sort((a,b)=>DEF[b.id].c-DEF[a.id].c+(Math.random()-.5)*1.6);
+/* ---------- the computer opponent: decks with a plan, and a skill level that follows your tier ---------- */
+// skill 0 = your first games, then one step per tier (Recruit 1 ... Legend 8)
+const botSkill=()=>save.games<3?0:1+tierOf(save.cubes);
+// from/to: the skill levels that use this deck. Order and strength were measured by simulating games
+const BDECK=[
+ {from:0,to:1,d:'sprout crab knight frog toad ivy twincrab tortoise elder lion oak kraken'.split(' ')}, // saplings: small and simple
+ {from:0,to:2,d:'sprout crab knight frog toad ivy tortoise elder lion oak seer twincrab'.split(' ')}, // garden: small cards that grow together
+ {from:1,to:2,d:'moth fox bee lurker eel golem ox squid shark drake thunderbird leviathan'.split(' ')}, // hunters: goes after your cards
+ {from:2,to:3,d:'crab sprout bottle frog owl keeper heron tortoise eagle bell oak golem'.split(' ')}, // tide pool: a bit of everything
+ {from:3,to:4,d:'mole hopper frog owl pearl diver gull heron ox siren oak seer'.split(' ')}, // shoal: draws and strengthens its hand
+ {from:4,to:5,d:'wisp moth seal ray heron eagle troll drum angler whalesong leviathan colossus'.split(' ')}, // big fish: high power
+ {from:5,to:6,d:'wisp hopper guardian keeper pearl diver piper siren riptide troll phoenix leviathan'.split(' ')}, // rising swell: a stronger hand every turn
+ {from:5,to:6,d:'moth hare fox seal gull eel eagle ox drake whalesong whale leviathan'.split(' ')}, // cold current: weakens you, then lands big cards
+ {from:6,to:7,d:'hare leech bee captain eel gull ox wolf bell squid drake whale'.split(' ')}, // undertow: makes your cards weaker
+ {from:7,to:7,d:'hare moth leech seal gull eel eagle ox bell drake whalesong leviathan'.split(' ')}, // riptide: weakens and outgrows
+ {from:7,to:8,d:'wisp moth seal ray nest heron eagle drum troll whalesong leviathan whale'.split(' ')}, // deep sea: only heavy hitters
+ {from:8,to:8,d:'hopper crab seal pearl ray diver piper siren riptide phoenix whalesong leviathan'.split(' ')}, // spring tide: a stronger hand and big finishers
+ {from:8,to:8,d:'hopper crab seal pearl ray nest heron siren drum phoenix whalesong leviathan'.split(' ')}, // giants: the toughest deck
+];
+// noise: how often it misjudges; skip: chance to forget a card; tries: how many plans it compares
+const BSK=[[14,.34,1],[9,.18,1],[6,.08,1],[4,.03,1],[3,0,2],[2.5,0,5],[2,0,12],[1.5,0,30],[1,0,60]];
+function botDeck(sk){
+  const o=BDECK.filter(b=>sk>=b.from&&sk<=b.to),d=[...new Set(rnd(o).d)].filter(i=>IDS.includes(i));
+  const rest=shuffle(IDS.filter(i=>!d.includes(i)&&!DEF[i].tok));while(d.length<12&&rest.length)d.push(rest.pop());
+  return d.slice(0,12);
+}
+// how much extra a card is worth at a place, in points of power
+function botSyn(x,li,S,T,left){
+  let s=0;
+  if(['knight','lion','oak'].includes(x.id))s+=g.locs[li].cards[S].length*1.5;
+  if(x.id==='tortoise')s+=(g.locs[li].cards[S].length+rv(li,T).length)*1;
+  if(x.id==='ox')s+=rv(li,T).filter(y=>DEF[y.id].c<=3).length*2;
+  if(x.id==='moth'){const t=strongest(li,T);s+=t?Math.min(6,pw(li,t))-2:-4}
+  if(x.id==='bell')s+=rv(li,T).length*1.5+(6-g.turn);
+  if(x.id==='troll')s-=g.locs[li].cards[S].length*1.5;
+  if(x.id==='heron'&&g.locs[li].cards[S].length===0)s+=4;
+  if(x.id==='abyss')s+=rv(li,S).length?rv(li,S).length*2-2:-4;
+  if(x.id==='mirrorjelly')s+=rv(li,S).length?3:-5;
+  if(x.id==='riptide')s+=g.hand[S].filter(y=>y!==x&&DEF[y.id].c>=4).length;
+  if(['guardian','hopper','keeper','siren'].includes(x.id))s+=1;
+  if(x.id==='drum')s-=g.locs[li].cards[S].length*1.5;
+  if(x.id==='captain')s+=rv(li,T).length*1.5;
+  if(x.id==='hermit')s+=rv(li,S).length;
+  if(x.id==='undertow')s+=rv(li,S).length?1:-4;
+  if(x.id==='golem'){const w=[...rv(li,S),...rv(li,T)].sort((u,v)=>pw(li,u)-pw(li,v))[0];s+=!w?-3:w.s===T?3:-4}
+  if(x.id==='echo')s+=g.turn>=maxT()-1?2:0;
+  if(['lsprite','stormcaller'].includes(x.id))s+=g.queue.filter(q=>q.s===S).length*1.5;
+  if(x.id==='thunderbird')s+=left===0?3:0;
+  if(x.id==='countess')s+=rv(li,S).length?2:-4;
+  if(x.id==='raven')s+=(g.lost||{})[S]?2:-3;
+  if(x.id==='ivy')s+=(cap(li)-g.locs[li].cards[S].length-1)*1.2;
+  if(x.id==='elder')s+=rv(li,S).filter(y=>pw(li,y)===1).length*1.5;
+  if(['gguard','wsprite','sage'].includes(x.id))s+=rv(li,S).length?1:-1;
+  if(x.id==='coven')s+=(g.chg||0)*1.5;
+  if(x.id==='owl')s+=g.allRev?-1:2;
+  if(x.id==='dancer')s+=((g.dsc||{})[S]||0)*1.5;
+  if(x.id==='squire')s+=g.hand[S].length>2?1:-2;
+  if(['merchant','stargazer','teller','eye','rogue','hare'].includes(x.id))s+=1;
+  if(x.id==='whalesong')s+=rv(li,T).length<cap(li)?2:0;
+  if(x.id==='petrel')s+=rv(li,T).length<cap(li)?1:-4;
+  if(x.id==='pearl')s+=(maxT()-g.turn)*.5;
+  if(x.id==='moonjelly')s+=rv(li,S).some(y=>OR[y.id])?3:-4;
+  if(x.id==='ghostship')s+=(g.dest||0)*2-2;
+  if(['lurker','angler','clam','ray'].includes(x.id))s+=rv(li,T).length?2:-1;
+  if(['drake','bee','fox','whale','shark','squid','eel','parrot','monkey','wolf'].includes(x.id))s+=rv(li,T).length*1.5;
+  return s;
+}
+function botPlan(S,T,sk){
+  const [noise,skip]=BSK[sk],smart=sk>=4,add=[0,0,0],cnt=g.locs.map(L=>L.cards[S].length),base=g.locs.map((L,li)=>tot(li,S)-tot(li,T));
+  let e=g.en[S],q=0;const m=[];
+  const h=g.hand[S].slice().sort((a,b)=>DEF[b.id].c-DEF[a.id].c+(Math.random()-.5)*(smart?6:1.6));
   for(const x of h){
-    const d=DEF[x.id],xc=cst(x,'a');if(xc>e)continue;let best=-1,bs=-1e9;
+    const d=DEF[x.id],xc=cst(x,S);if(xc>e||Math.random()<skip)continue;let best=-1,bs=-1e9,bp=0;
     for(let li=0;li<3;li++){
-      const L=g.locs[li];if(L.cards.a.length>=cap(li)||!allowed(li,x.id,'a'))continue;
-      const diff=tot(li,'a')+add[li]-tot(li,'p');
-      const p=d.p+(lid(li)==='bridge'?1:0)-(lid(li)==='flats'?1:0)+(lid(li)==='peak'&&d.c>=5?3:0)+(lid(li)==='mirror'&&d.c===1?2:0)+(lid(li)==='forge'&&d.c<=3?2:0)+(lid(li)==='reef'&&d.c===2?2:0)-(lid(li)==='volcano'&&d.c>=4?2:0)+(lid(li)==='light'&&L.cards.a.length===0?3:0)+(lid(li)==='shrine'&&g.turn===6?3:0);
-      const n=diff+p;let s=Math.random()*3;
+      if(cnt[li]>=cap(li)||!allowed(li,x.id,S))continue;
+      const diff=base[li]+add[li],L=lid(li);
+      const pp=d.p+(x.b|0)+(L==='bridge'?1:0)-(L==='flats'?1:0)+(L==='peak'&&d.c>=5?3:0)+(L==='mirror'&&d.c===1?2:0)+(L==='forge'&&d.c<=3?2:0)+(L==='reef'&&d.c===2?2:0)-(L==='volcano'&&d.c>=4?2:0)+(L==='light'&&cnt[li]===0?3:0)+(L==='shrine'&&g.turn===6?3:0);
+      const n=diff+pp,sy=botSyn(x,li,S,T,e-xc);let s=Math.random()*noise+sy;
       if(diff<=0&&n>0)s+=10;if(diff>0)s+=diff<6?4:-6;if(n<-12)s-=8;if(n<=0&&n>-8)s+=3;
-      if(['knight','lion','oak'].includes(x.id))s+=L.cards.a.length*1.5;
-      if(x.id==='tortoise')s+=(L.cards.a.length+L.cards.p.length)*1;
-      if(x.id==='ox')s+=rv(li,'p').filter(y=>DEF[y.id].c<=3).length*2;
-      if(x.id==='moth'){const t=strongest(li,'p');s+=t?Math.min(6,pw(li,t))-2:-4}
-      if(x.id==='bell')s+=rv(li,'p').length*1.5+(6-g.turn);
-      if(x.id==='troll')s-=L.cards.a.length*1.5;
-      if(x.id==='heron'&&L.cards.a.length===0)s+=4;
-      if(x.id==='abyss')s+=rv(li,'a').length?rv(li,'a').length*2-2:-4;
-      if(x.id==='mirrorjelly')s+=rv(li,'a').length?3:-5;
-      if(x.id==='riptide')s+=g.hand.a.filter(y=>y!==x&&DEF[y.id].c>=4).length;
-      if(['guardian','hopper','keeper','siren'].includes(x.id))s+=1;
-      if(x.id==='drum')s-=L.cards.a.length*1.5;
-      if(x.id==='captain')s+=rv(li,'p').length*1.5;
-      if(x.id==='hermit')s+=rv(li,'a').length;
-      if(x.id==='undertow')s+=rv(li,'a').length?1:-4;
-      if(x.id==='golem'){const w=[...rv(li,'a'),...rv(li,'p')].sort((u,v)=>pw(li,u)-pw(li,v))[0];s+=!w?-3:w.s==='p'?3:-4}
-      if(x.id==='echo')s+=g.turn>=maxT()-1?2:0;
-      if(['lsprite','stormcaller'].includes(x.id))s+=g.queue.filter(q=>q.s==='a').length*1.5;
-      if(x.id==='thunderbird')s+=e-xc===0?3:0;
-      if(x.id==='countess')s+=rv(li,'a').length?2:-4;
-      if(x.id==='raven')s+=(g.lost||{}).a?2:-3;
-      if(x.id==='ivy')s+=(cap(li)-L.cards.a.length-1)*1.2;
-      if(x.id==='elder')s+=rv(li,'a').filter(y=>pw(li,y)===1).length*1.5;
-      if(['gguard','wsprite','sage'].includes(x.id))s+=rv(li,'a').length?1:-1;
-      if(x.id==='coven')s+=(g.chg||0)*1.5;
-      if(x.id==='owl')s+=g.allRev?-1:2;
-      if(x.id==='dancer')s+=((g.dsc||{}).a||0)*1.5;
-      if(x.id==='squire')s+=g.hand.a.length>2?1:-2;
-      if(['merchant','stargazer','teller','eye','rogue','hare'].includes(x.id))s+=1;
-      if(x.id==='whalesong')s+=L.cards.p.length<cap(li)?2:0;
-      if(x.id==='petrel')s+=L.cards.p.length<cap(li)?1:-4;
-      if(x.id==='pearl')s+=(maxT()-g.turn)*.5;
-      if(x.id==='moonjelly')s+=rv(li,'a').some(y=>OR[y.id])?3:-4;
-      if(x.id==='ghostship')s+=(g.dest||0)*2-2;
-      if(['lurker','angler','clam','ray'].includes(x.id))s+=L.cards.p.length?2:-1;
-      if(['drake','bee','fox','whale','shark','squid','eel','parrot','monkey','wolf'].includes(x.id))s+=rv(li,'p').length*1.5;
-      if(s>bs){bs=s;best=li}
+      if(s>bs){bs=s;best=li;bp=pp+Math.max(-4,Math.min(6,sy))*.6}
     }
-    if(best>=0){g.hand.a.splice(g.hand.a.indexOf(x),1);x.pend=true;g.locs[best].cards.a.push(x);g.queue.push({k:x.k,s:'a',li:best});add[best]+=d.p;e-=xc}
+    if(best>=0){m.push({x,li:best});add[best]+=bp;cnt[best]++;e-=xc;q+=xc}
   }
-  g.en.a=e;
+  // how good the board looks after this plan: the chance to win two of the three places
+  const spread=2+(maxT()-g.turn)*1.6,w=base.map((b,i)=>1/(1+Math.exp(-(b+add[i])/spread))),[a,b,c]=w;
+  return{m,v:a*b*c+a*b*(1-c)+a*(1-b)*c+(1-a)*b*c+q*.004};
+}
+function botTurn(S,T,sk){
+  let best=null;for(let i=0;i<BSK[sk][2];i++){const p=botPlan(S,T,sk);if(!best||p.v>best.v)best=p}
+  for(const {x,li} of best.m){const c=cst(x,S);if(c>g.en[S])continue;g.hand[S].splice(g.hand[S].indexOf(x),1);x.pend=true;g.locs[li].cards[S].push(x);g.queue.push({k:x.k,s:S,li});g.en[S]-=c}
+}
+const aiTurn=()=>botTurn('a','p',g.sk|0);
+// the opponent calls High Tide: always shown big, because the pearls double
+function oppTide(){
+  const n=esc(g.who?.[O(ME)]?.n||'');
+  say(()=>tr('oppsnap'));setTimeout(()=>{if(!g||g.phase==='over')return;tip();
+    if(RM)return toast(tr('opptide',{n}));
+    fx('snap');banner(`${LI()?'¡MAREA ALTA!':'HIGH TIDE!'}<small>${tr('opptide',{n})}</small>`,1);snapFx();$('#banner').classList.add('long');clearTimeout(banner.t);banner.t=setTimeout(()=>$('#banner').className='',2500)},g.turn>=2&&g.phase==='play'?1500:0);
 }
 function aiStakes(){
-  if(g.turn<2)return false;
+  const sk=g.sk|0;if(g.turn<2||sk<1)return false;
   const l=leads(),adv=g.locs.reduce((s,L,i)=>s+tot(i,'a')-tot(i,'p'),0);
-  if(!g.snapped.a&&g.turn>=3&&l.a>=2&&adv>4&&Math.random()<.5){g.snapped.a=true;g.pend++;say(()=>tr('oppsnap'))}
-  else if(g.turn>=5&&l.p>=2&&adv<-10&&finalCubes()>=4&&Math.random()<.5){finish({ret:'a'});return true}
+  if(!g.snapped.a&&g.turn>=3&&l.a>=2&&adv>4&&Math.random()<.15+sk*.06){g.snapped.a=true;g.pend++;oppTide()}
+  else if(sk>=2&&g.turn>=5&&l.p>=2&&adv<-10&&finalCubes()>=4&&Math.random()<.5){finish({ret:'a'});return true}
   return false;
 }
 function snapClick(){
@@ -2066,8 +2161,8 @@ function snapClick(){
   if(mode==='online'&&ME==='a'){net?.send({t:'act',a:'snap'});return render()}
   if(mode==='solo'){
     const l=leads();
-    if(g.turn>=3&&l.p>=2&&l.p>l.a&&Math.random()<.55){render();return setTimeout(()=>finish({ret:'a'}),700)}
-    if(!g.snapped.a&&l.a>=2&&Math.random()<.4){g.snapped.a=true;g.pend++;say(()=>tr('oppsnap'))}
+    if(g.sk>=1&&g.turn>=3&&l.p>=2&&l.p>l.a&&Math.random()<.45){render();return setTimeout(()=>finish({ret:'a'}),700)}
+    if(!g.snapped.a&&g.sk>=1&&l.a>=2&&Math.random()<.4){g.snapped.a=true;g.pend++;oppTide()}
   }
   render();sendState();
 }
@@ -2096,7 +2191,7 @@ function reveal0(x,li){
 }
 async function endTurn(){
   if(!g||g.phase!=='play'||busy||waiting||g.pdraw)return;
-  sel=null;
+  sel=null;tip();
   if(mode==='solo'){aiTurn();return resolve()}
   waiting=true;
   if(ME==='a'){net?.send({t:'plays',plays:g.queue.filter(q=>q.s==='a').map(q=>({k:q.k,li:q.li,mv:q.mv?1:0}))});say(()=>tr('waitf'));return render()}
@@ -2138,7 +2233,7 @@ async function resolve(){
 }
 function revealMsg(){const f=g.first===ME;say(()=>tr(f?'youfirst':'theyfirst'))}
 function finish(r={}){
-  if(!g||g.phase==='over')return;
+  if(!g||g.phase==='over')return;tip();
   const rows=g.locs.map((L,li)=>({id:L.id,p:tot(li,'p'),a:tot(li,'a')}));
   const wp=rows.filter(x=>x.p>x.a).length,wa=rows.filter(x=>x.a>x.p).length;
   let win,cubes;
@@ -2333,7 +2428,7 @@ function render(flash){snapPrev(1);
   $('#energy b').textContent=g.en[ME];seeResUI();
   const end=$('#end');end.disabled=g.phase!=='play'||waiting||!!g.pdraw;$('#hand').classList.toggle('drawing',!!g.pdraw);timerUI();
   $('#retreat').disabled=g.phase!=='play'||busy;
-  $('#cn').textContent=g.cubes;$('#cf').textContent=tr('final',{n:g.phase==='over'?g.cubes:finalCubes()});
+  $('#cn').textContent=g.cubes;$('#cn').classList.toggle('w2',g.cubes>9);$('#cf').textContent=tr('final',{n:g.phase==='over'?g.cubes:finalCubes()});
   $('#cs').textContent=tr(g.snapped[ME]?'snapped':'snap');
   const cb=$('#cube');cb.disabled=g.phase==='over'||g.snapped[ME];cb.classList.toggle('pulse',g.pend>0&&!RM);
   const info=$('#info'),it=msg();
@@ -2524,17 +2619,17 @@ $('#retreat').addEventListener('click',retreatClick);
 let cur=null;
 function seeResUI(){const b=$('#seeres');b.textContent=tr('backres');b.hidden=!(cur==null&&g&&g.phase==='over'&&local&&doneGid===g.gid);document.body.classList.toggle('vres',!b.hidden)}
 $('#seeres').addEventListener('click',()=>{fx('tap');show('over')});
-function show(id){try{tbUI();if(id==='avs')nameUI()}catch(e){}
+function show(id){if(id)tip();try{tbUI();if(id==='avs')nameUI()}catch(e){}
   if(id!=='over')$('#gr').classList.remove('on','claim');
   document.body.classList.toggle('hasnav',['home','onl','coll','fr','rt','avs','shop','ms'].includes(id));$$('#nav [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===id||((id==='onl'||id==='avs')&&b.dataset.nav==='home')||(id==='ms'&&b.dataset.nav==='rt')));{const r=readyCount();$('#navb').textContent=r||'';$('#navb').hidden=!r}navR();
   cur=id;awaySync();roomUI();['home','onl','coll','over','fr','rt','avs','shop','ms'].forEach(s=>$('#'+s).classList.toggle('on',s===id));if(id==='shop')shopUI();if(id==='ms')msUI();
-  seeResUI();if(id==='home')homeUI();if(id==='coll')collUI();if(id==='over')overUI();if(id==='rt')rtUI();if(id==='avs')avsUI();if(id==='fr'){$('#frnote').hidden=!(window.claude&&!LOCAL);$('#frin').placeholder=tr('fph');frUI()}
+  seeResUI();if(id==='home'){homeUI();try{acAsk()}catch(e){}}if(id==='coll')collUI();if(id==='over')overUI();if(id==='rt')rtUI();if(id==='avs')avsUI();if(id==='fr'){$('#frnote').hidden=!(window.claude&&!LOCAL);$('#frin').placeholder=tr('fph');frUI()}
 }
 const readyCount=()=>IDS.filter(canUp).length;
 function applyLang(){
   document.documentElement.lang=lang;
   $$('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
-  $$('.lang').forEach(b=>{b.textContent=lang==='es'?'English':'Español'});
+  $$('.lang').forEach(b=>{b.textContent=lang==='es'?'English':'Español'});try{acSet()}catch(e){}
   if(cur)show(cur);render();
   if($('#cm').classList.contains('on'))cmUI();
 }
@@ -2982,7 +3077,7 @@ function onMsg(m){
   else if(m.t==='state'&&ME==='a')onState(m);
   else if(m.t==='plays'&&ME==='p'&&g){remote.plays=m.plays;if(waiting&&g.phase==='play')resolve()}
   else if(m.t==='act'&&ME==='p'&&g&&g.phase!=='over'){
-    if(m.a==='snap'&&!g.snapped.a){g.snapped.a=true;g.pend++;say(()=>tr('oppsnap'));render();sendState()}
+    if(m.a==='snap'&&!g.snapped.a){g.snapped.a=true;g.pend++;oppTide();render();sendState()}
     if(m.a==='retreat'&&g.phase!=='reveal'&&!busy)finish({ret:'a'});
   }
   else if(m.t==='again'){
@@ -3008,7 +3103,7 @@ function onState(m){
   if(g.phase==='play'&&newTurn){waiting=false;sel=null;turnMsg();armTimer();turnFx()}
   for(const q of keepPlays){if(q.mv){const f=findMine(q.k);if(f&&!f.x.mv&&canMove(q.li,f.li)){moveTo(f.x,f.li,q.li);f.x.mv=1;g.queue.push(q)}}else place(q.k,q.li,true)}
   if(g.phase==='reveal'&&old?.phase!=='reveal')revealMsg();
-  if(theySnapped)say(()=>tr('oppsnap'));
+  if(theySnapped)oppTide();
   if(g.phase==='over')finishLocal();
   render(m.flash);
   if(g.phase==='reveal'||g.phase==='play')g.locs.forEach((L,li)=>['p','a'].forEach(sd=>L.cards[sd].forEach(y=>{if(y.rev)seenWait(y,li)})));
@@ -3716,10 +3811,165 @@ if(!RM){addEventListener('deviceorientation',onOri);addEventListener('devicemoti
 function gyroStart(){if(gyroAsked||RM)return;gyroAsked=true;try{gyAsk().then(gyReset)}catch(e){}}
 document.addEventListener('click',gyroStart);
 
+
+/* ---------- first visit, saving your progress and accounts ---------- */
+// Accounts need a Firebase project (free). Fill in both values to switch them on; see README, "Turn on accounts".
+// Both are public by design. The database rules in the README are what keeps each save private.
+const FB={key:'',project:''};
+const CLOUD=()=>!!(FB.key&&FB.project)&&!(window.claude&&!LOCAL);
+const OBT={
+en:{hi:'Rule the sea in 3-minute card battles',start:'Start playing',haveA:'I already have an account',haveL:'I already play on another device',who:'Who are you?',play1:'Play my first game',nm:'Your name',dice:'Another name',
+ keepT:'Keep your progress',keepP:'Your cards are only saved in this browser right now.',keepA:'Create a free account to play on any phone and never lose a card.',keepL:'Save your private link. Opening it on another phone brings back everything you have at this moment.',
+ mail:'Email',pass:'Password (8 or more characters)',passI:'Password',create:'Create account',signin:'Sign in',have:'I already have an account',nohave:'Create a new account',forgot:'Forgot your password?',later:'Not now',close:'Close',
+ link:'Save my link',linkS:'Use a private link instead',linkOk:'Link copied. Keep it somewhere safe, like your notes.',linkN:'Keep it private: anyone with this link can load your progress.',linkT:'My Wild Tide progress',
+ fine:'Your email is only used to sign in.',acc:'Account',accL:'Save my progress',inT:'You’re signed in',inP:'Your progress is saved automatically.',out:'Sign out',del:'Delete account',del2:'Tap again to delete your account and online save',
+ loadT:'Load this progress?',loadP:'It replaces the progress on this device.',load:'Load it',keep:'Keep what I have',bothT:'Which progress do you want?',cloudB:'From my account',localB:'From this device',
+ otherT:'Welcome back',otherP:'On your other device, open Settings, tap “Save my progress” and send yourself the link. Then open the link here.',ok:'Got it',wins:'Games: {g} · Wins: {w}',
+ e_mail:'That email address doesn’t look right.',e_pass:'Use at least 8 characters.',e_exists:'There’s already an account with this email. Sign in instead.',e_cred:'That email or password isn’t right.',e_many:'Too many tries. Wait a few minutes.',e_net:'No connection. Check your internet and try again.',e_x:'Something went wrong. Please try again.',e_link:'This link is broken or incomplete.',sent:'If there’s an account with this email, a reset link is on its way.',made:'Your account is ready!',busy:'One moment…',names:['Marlin','Coralie','Kai','Pearl','Nami','Reef','Finley','Delta','Nerida','Drift','Misty','Salty']},
+es:{hi:'Domina el mar en batallas de cartas de 3 minutos',start:'Empezar a jugar',haveA:'Ya tengo una cuenta',haveL:'Ya juego en otro dispositivo',who:'¿Quién eres?',play1:'Mi primera partida',nm:'Tu nombre',dice:'Otro nombre',
+ keepT:'Guarda tu progreso',keepP:'Ahora mismo tus cartas solo están guardadas en este navegador.',keepA:'Crea una cuenta gratis para jugar en cualquier móvil y no perder ninguna carta.',keepL:'Guarda tu enlace privado. Al abrirlo en otro móvil recuperas todo lo que tienes en este momento.',
+ mail:'Correo',pass:'Contraseña (8 caracteres o más)',passI:'Contraseña',create:'Crear cuenta',signin:'Entrar',have:'Ya tengo una cuenta',nohave:'Crear una cuenta nueva',forgot:'¿Olvidaste tu contraseña?',later:'Ahora no',close:'Cerrar',
+ link:'Guardar mi enlace',linkS:'Usar un enlace privado',linkOk:'Enlace copiado. Guárdalo en un lugar seguro, como tus notas.',linkN:'No lo compartas: quien tenga este enlace puede cargar tu progreso.',linkT:'Mi progreso en Wild Tide',
+ fine:'Tu correo solo se usa para entrar.',acc:'Cuenta',accL:'Guardar mi progreso',inT:'Has entrado en tu cuenta',inP:'Tu progreso se guarda automáticamente.',out:'Cerrar sesión',del:'Eliminar cuenta',del2:'Toca otra vez para eliminar tu cuenta y tu progreso en línea',
+ loadT:'¿Cargar este progreso?',loadP:'Sustituye el progreso de este dispositivo.',load:'Cargar',keep:'Quedarme con el mío',bothT:'¿Qué progreso quieres?',cloudB:'El de mi cuenta',localB:'El de aquí',
+ otherT:'Hola de nuevo',otherP:'En tu otro dispositivo, abre Ajustes, toca «Guardar mi progreso» y envíate el enlace. Luego ábrelo aquí.',ok:'Entendido',wins:'Partidas: {g} · Victorias: {w}',
+ e_mail:'Ese correo no parece correcto.',e_pass:'Usa al menos 8 caracteres.',e_exists:'Ya hay una cuenta con este correo. Entra con ella.',e_cred:'El correo o la contraseña no son correctos.',e_many:'Demasiados intentos. Espera unos minutos.',e_net:'Sin conexión. Revisa tu internet e inténtalo de nuevo.',e_x:'Algo ha fallado. Inténtalo de nuevo.',e_link:'Este enlace está roto o incompleto.',sent:'Si hay una cuenta con este correo, te llegará un enlace para cambiar la contraseña.',made:'¡Tu cuenta está lista!',busy:'Un momento…',names:['Marlín','Coralina','Kai','Perlita','Nami','Arrecife','Delta','Nereida','Oleaje','Salada','Marea','Bruma']}};
+const ot=(k,v={})=>String(OBT[LI()?'es':'en'][k]??k).replace(/\{(\w)\}/g,(m,x)=>v[x]??m);
+
+// a save that comes from a link or the server is data from outside: keep only known fields, plain numbers and harmless text
+const SKEYS=['coins','games','wins','tut','cards','deck','deckAll','cubes','name','av','avs','unl','friends','fid','claimed','viewed','maxTier','tierCl','seeded','ms','planC','planA','rwlog','tlog','mute','nohap','ob','acAsk'];
+function scrub(v,d=0){
+  if(typeof v==='number')return Number.isFinite(v)?v:0;if(typeof v==='boolean')return v;
+  if(typeof v==='string')return v.replace(/[<>&"'`\\]/g,'').slice(0,60);
+  if(!v||typeof v!=='object'||d>5)return null;
+  if(Array.isArray(v))return v.slice(0,400).map(x=>scrub(x,d+1));
+  const o={};for(const k of Object.keys(v).slice(0,400))if(/^[\w-]{1,24}$/.test(k)&&!/^(__proto__|constructor|prototype)$/.test(k))o[k]=scrub(v[k],d+1);return o;
+}
+function safeSave(x){
+  if(!x||typeof x!=='object'||!x.cards||typeof x.cards!=='object')return null;const o={};
+  for(const k of SKEYS)if(k in x)o[k]=scrub(x[k]);
+  const c={};for(const id of ALLIDS){const y=o.cards[id];if(y)c[id]={lv:Math.max(1,Math.min(6,y.lv|0||1)),bo:Math.max(0,y.bo|0)}}o.cards=c;
+  for(const k of['coins','games','wins','cubes'])o[k]=Math.max(0,Math.min(1e7,o[k]|0));
+  if(!AVS.includes(o.av))o.av='fox';o.name=cleanName(o.name);
+  for(const k of['deck','deckAll','unl','planC','viewed'])if(k in o)o[k]=Array.isArray(o[k])?[...new Set(o[k])].filter(i=>ALLIDS.includes(i)):undefined;
+  if(!o.deck?.length)delete o.deck;
+  for(const k of['avs','planA'])if(k in o)o[k]=Array.isArray(o[k])?o[k].filter(i=>AVS.includes(i)):undefined;
+  if('friends' in o)o.friends=Array.isArray(o.friends)?o.friends.map(cleanInfo).filter(Boolean):[];
+  return o;
+}
+const slim=()=>{const o={};for(const k of SKEYS)if(save[k]!==undefined)o[k]=save[k];o.cards=Object.fromEntries(Object.entries(save.cards).filter(([,v])=>v.lv>1||v.bo>0));return o};
+function useSave(o){if(!o)return;o.ob=true;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}cloudOff=true;location.replace(location.origin+location.pathname+(LOCAL?'?local':''))}
+const saveCard=o=>`<div class="acw"><span class="av">${avH(o.av)}</span><div><b>${esc(cleanName(o.name)||tr('you'))}</b><small>${tierH(tierOf(o.cubes))}</small><small>${ot('wins',{w:o.wins|0,g:o.games|0})}</small></div></div>`;
+
+// private link: the whole save, compressed, in the part after # (that part is never sent to a server)
+const b64=u=>{let t='';u.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
+async function packSave(){const u=new TextEncoder().encode(JSON.stringify(slim()));try{return'z'+b64(await pipe(u,new CompressionStream('deflate-raw')))}catch(e){return'j'+b64(u)}}
+async function unpackSave(t){try{let u=ub64(t.slice(1));if(t[0]==='z')u=await pipe(u,new DecompressionStream('deflate-raw'));return safeSave(JSON.parse(new TextDecoder().decode(u)))}catch(e){return null}}
+let linkU='';
+const mkLink=async()=>{linkU=(window.claude&&!LOCAL?'https://rihuizinga.github.io/marea-salvaje/':location.origin+location.pathname)+'#save='+await packSave()};
+async function shareLink(){
+  if(!linkU)await mkLink();
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:ot('linkT'),url:linkU});return acMsg('linkN',1)}catch(e){if(e?.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(linkU);acMsg('linkOk',1)}catch(e){$('#acb').insertAdjacentHTML('beforeend',`<input readonly value="${esc(linkU)}">`);const i=$('#acb input[readonly]');i.focus();i.select()}
+}
+async function linkIn(){
+  const m=/^#save=([\w-]+)$/.exec(location.hash);if(!m)return false;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  const o=await unpackSave(m[1]);if(!o){toast(ot('e_link'));return false}
+  acOpen('load',o);return true;
+}
+
+// accounts: Firebase sign-in and one private document per player, over plain HTTPS (no extra library)
+const AK='tidewild-acc-v1';let acc=null,cloudOff=false,cloudT=0,cloudBusy=false;try{acc=JSON.parse(localStorage.getItem(AK))}catch(e){}
+const accSet=a=>{acc=a;try{a?localStorage.setItem(AK,JSON.stringify(a)):localStorage.removeItem(AK)}catch(e){}};
+const FBE={EMAIL_EXISTS:'e_exists',INVALID_EMAIL:'e_mail',MISSING_EMAIL:'e_mail',INVALID_LOGIN_CREDENTIALS:'e_cred',EMAIL_NOT_FOUND:'e_cred',INVALID_PASSWORD:'e_cred',WEAK_PASSWORD:'e_pass',TOO_MANY_ATTEMPTS_TRY_LATER:'e_many'};
+async function req(u,o){let r;try{r=await fetch(u,o)}catch(e){throw{k:'e_net'}}const j=await r.json().catch(()=>({}));if(!r.ok)throw{k:FBE[String(j.error?.message||'').split(' ')[0]]||'e_x',st:r.status};return j}
+const idt=(m,b)=>req(`https://identitytoolkit.googleapis.com/v1/accounts:${m}?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const accFrom=j=>accSet({uid:j.localId,mail:j.email,rt:j.refreshToken,it:j.idToken,ex:Date.now()+(+j.expiresIn-120)*1e3});
+async function token(){if(acc.ex>Date.now())return acc.it;
+  const j=await req(`https://securetoken.googleapis.com/v1/token?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(acc.rt)});
+  accSet({...acc,rt:j.refresh_token,it:j.id_token,ex:Date.now()+(+j.expires_in-120)*1e3});return acc.it}
+const docU=()=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/saves/${acc.uid}`;
+async function cloudGet(){try{const j=await req(docU(),{headers:{Authorization:'Bearer '+await token()}});return safeSave(JSON.parse(j.fields.data.stringValue))}catch(e){if(e?.st===404)return null;throw e?.k?e:{k:'e_x'}}}
+async function cloudPut(){await req(docU(),{method:'PATCH',keepalive:true,headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(slim())},at:{timestampValue:new Date().toISOString()}}})})}
+// ready is false until this device and the account agree, so a new phone can never overwrite an account
+let cloudReady=false;
+function cloudDirty(){if(!acc||cloudOff||!cloudReady||!CLOUD())return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,3000)}
+async function cloudPush(){clearTimeout(cloudT);cloudT=0;if(!acc||cloudOff||!cloudReady)return;if(cloudBusy)return cloudDirty();cloudBusy=true;try{await cloudPut()}catch(e){if(e.k==='e_net')cloudT=setTimeout(cloudPush,20000)}cloudBusy=false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cloudT)cloudPush()});
+const prog=o=>(o.games|0)*1e3+Object.values(o.cards||{}).reduce((a,c)=>a+c.lv-1,0);
+// after signing in: take the account's save, keep this one, or ask when both have progress
+async function cloudMeet(ask){
+  const r=await cloudGet();
+  if(!r||r.fid===save.fid&&prog(save)>=prog(r)){cloudReady=true;await cloudPut();return'same'}
+  if(r.fid===save.fid||!save.games){if(g&&g.phase!=='over'&&!$('#app').hidden&&!cur)return'later';useSave(r);return'load'}
+  if(ask)acOpen('both',r);return'ask';
+}
+async function cloudBoot(){if(!acc||!CLOUD())return;try{if(await cloudMeet(true)!=='load')acSet()}catch(e){if(e.st===400||e.st===401){accSet(null);acSet()}}}
+
+// the account window
+let acV='',acD=null,acNew=true;
+const acMsg=(k,ok)=>{const e=$('#acb .ace');if(e){e.textContent=k?ot(k):'';e.classList.toggle('ok',!!ok)}};
+const acShut=()=>$('#acm').classList.remove('on');
+function acOpen(v,d){$('#setm').classList.remove('on');acV=v||(CLOUD()?(acc?'in':'form'):'link');acD=d??null;if(v==='form')acNew=d!=='in';linkU='';acUI();$('#acm').classList.add('on');if(acV==='link'||acV==='form')mkLink().catch(()=>{})}
+function acUI(){
+  const B=(id,k,c='')=>`<button class="btn ${c}" type="button" data-ac="${id}">${ot(k)}</button>`,L=(id,k)=>`<button class="lk" type="button" data-ac="${id}">${ot(k)}</button>`,E='<div class="ace" role="status"></div>',H=k=>`<h3>${ot(k)}</h3>`,P=k=>`<p>${ot(k)}</p>`;
+  $('#acb').innerHTML=acV==='load'?H('loadT')+saveCard(acD)+(save.games?P('loadP'):'')+B('load','load')+L('shut',save.games?'keep':'later')
+  :acV==='both'?H('bothT')+saveCard(acD)+B('load','cloudB')+saveCard(save)+B('mine','localB','alt')
+  :acV==='other'?H('otherT')+P('otherP')+B('shut','ok')
+  :acV==='in'?H('inT')+saveCard(save)+`<p>${esc(acc?.mail||'')}</p>`+P('inP')+E+B('shut','close','alt')+L('out','out')+L('del','del')
+  :acV==='link'?H('keepT')+saveCard(save)+`<p>${ot('keepP')} ${ot('keepL')}</p>`+E+B('link','link')+L('shut','later')+`<p class="fine">${ot('linkN')}</p>`
+  :H(acNew?'keepT':'signin')+(acNew?saveCard(save)+P('keepA'):'')+`<form id="acf"><input type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="${ot('mail')}" aria-label="${ot('mail')}"><input type="password" name="password" autocomplete="${acNew?'new-password':'current-password'}" required placeholder="${ot(acNew?'pass':'passI')}" aria-label="${ot('passI')}">${E}<button class="btn" type="submit">${ot(acNew?'create':'signin')}</button></form>`
+   +(acNew?'':L('forgot','forgot'))+L('flip',acNew?'have':'nohave')+(acNew&&save.games?L('link','linkS'):'')+L('shut','later')+(acNew?`<p class="fine">${ot('fine')}</p>`:'');
+}
+const acSet=()=>{const e=$('#setac span');if(e)e.textContent=ot(CLOUD()?'acc':'accL')+(CLOUD()&&acc?' · '+acc.mail:'')};
+$('#acb').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,mail=f.email.value.trim(),pw=f.password.value,b=f.querySelector('.btn');
+  if(!/^\S+@\S+\.\S+$/.test(mail))return acMsg('e_mail');if(acNew&&pw.length<8)return acMsg('e_pass');
+  b.disabled=true;acMsg('busy',1);
+  try{accFrom(await idt(acNew?'signUp':'signInWithPassword',{email:mail,password:pw,returnSecureToken:true}));fx('unlock');const r=await cloudMeet(true);if(r==='same'||r==='later'){acShut();toast(ot(acNew?'made':'inT'));if($('#ob').classList.contains('on'))obStep(2)}acSet()}
+  catch(x){acMsg(x.k||'e_x');b.disabled=false}
+});
+$('#acb').addEventListener('click',async e=>{const a=e.target.closest('[data-ac]')?.dataset.ac;if(!a)return;fx('tap');
+  if(a==='shut')acShut();else if(a==='load')useSave(acD);
+  else if(a==='mine'){acShut();cloudReady=true;cloudPush()}
+  else if(a==='link')shareLink();else if(a==='flip'){acNew=!acNew;acUI()}
+  else if(a==='forgot'){const m=$('#acf').email.value.trim();if(!/^\S+@\S+\.\S+$/.test(m))return acMsg('e_mail');try{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:m});acMsg('sent',1)}catch(x){acMsg(x.k==='e_cred'?'sent':x.k,x.k==='e_cred')}}
+  else if(a==='out'){await cloudPush();accSet(null);cloudReady=false;acSet();acShut()}
+  else if(a==='del'){const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=ot('del2');return}
+    try{const t=await token();cloudOff=true;await req(docU(),{method:'DELETE',headers:{Authorization:'Bearer '+t}});await idt('delete',{idToken:t});accSet(null);cloudReady=false;acSet();acShut()}catch(x){acMsg(x.k||'e_x')}cloudOff=false}
+});
+$('#setac').addEventListener('click',()=>{fx('tap');acOpen()});
+// ask once, when a new player comes back to the home screen with something to lose; again after 10 games
+function acAsk(){if((acc&&CLOUD())||save.games<((save.acAsk|0)?10:1)||(save.acAsk|0)>=2)return;save.acAsk=(save.acAsk|0)+1;persist();setTimeout(()=>{if(cur==='home')acOpen(CLOUD()?'form':'link')},700)}
+
+// first visit
+let obA='fox';
+function obStep(n){$('#ob1').classList.toggle('on',n===1);$('#ob2').classList.toggle('on',n===2);if(n===2)$('#ob').scrollTop=0}
+function obUI(){
+  $$('[data-ob]').forEach(e=>e.textContent=ot(e.dataset.ob));$('#oblang').textContent=LI()?'English':'Español';$('#obhave').textContent=ot(CLOUD()?'haveA':'haveL');
+  $('#obfan').innerHTML=['fox','phoenix','drake'].map(i=>cardH(i,{lv:4})).join('');
+  $('#obname').placeholder=ot('nm');$('#obname').setAttribute('aria-label',ot('nm'));$('#obdice').setAttribute('aria-label',ot('dice'));
+  $('#obav').innerHTML=`<span class="av">${avH(obA)}</span>`;
+  $('#obpick').innerHTML=FREEAV.map(a=>`<button type="button" data-a="${a}" class="${a===obA?'on':''}" aria-pressed="${a===obA}" aria-label="${nm(a)}"><span class="av">${avH(a)}</span></button>`).join('');
+}
+const obName=()=>{const o=OBT[LI()?'es':'en'].names.filter(n=>n!==$('#obname').value);$('#obname').value=rnd(o)};
+const obNew=()=>!save.ob&&!save.games;
+function obStart(){obA=save.av;obUI();obName();obStep(1);$('#ob').classList.remove('out');$('#ob').classList.add('on')}
+function obEnd(){if(save.ob)return;save.name=cleanName($('#obname').value);save.av=obA;save.ob=true;save.tut=true;persist();$('#obname').blur();mode='solo';ME='p';newGame();$('#ob').classList.add('out');setTimeout(()=>$('#ob').classList.remove('on','out'),360)}
+$('#oblang').addEventListener('click',()=>{lang=LI()?'en':'es';try{localStorage.setItem('tidewild-lang',lang)}catch(e){}applyLang();obUI();obName()});
+$('#obgo').addEventListener('click',()=>{fx('tap');obStep(2)});
+$('#obhave').addEventListener('click',()=>{fx('tap');CLOUD()?acOpen('form','in'):acOpen('other')});
+$('#obpick').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;obA=b.dataset.a;fx('pick');obUI()});
+$('#obdice').addEventListener('click',()=>{fx('tap');obName()});
+$('#obname').addEventListener('keydown',e=>{if(e.key==='Enter')obEnd()});
+$('#obplay').addEventListener('click',()=>{fx('place');obEnd()});
+
 /* ---------- boot ---------- */
 window.claude?.hot?.snapshot?.(()=>mode==='solo'?{g:stable}:{});
 function start(data){
-  applyLang();
+  applyLang();acSet();
   presence();
   const fq=new URLSearchParams(location.search).get('friend');
   if(fq){setTimeout(()=>{addFriend(fq,{name:new URLSearchParams(location.search).get('n')||''});show('fr')},LOCAL?100:2500);try{history.replaceState(null,'',location.pathname)}catch(e){}}
@@ -3727,7 +3977,9 @@ function start(data){
   if(j){show('onl');$('#jc').value=j;joinGame(j);return}
   if(data?.g&&data.g.phase==='play'){g=data.g;turnMsg();render();show(null)}
   else show('home');
+  if(obNew())obStart();linkIn();cloudBoot();
 }
+addEventListener('hashchange',linkIn);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
