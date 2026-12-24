@@ -60,4 +60,4 @@ service cloud.firestore {
 ```
 
 5. **Project settings → General → Your apps → Web app**: register an app and copy `apiKey` and `projectId` into `const FB={key:'',project:''}` in `index.html`. Both values are public by design.
-6. Before you invite players, publish a short privacy note, because you will be storing email addresses.
+6. The privacy note is in `privacy.html` (English and Spanish), linked from Settings and the sign-up form. Update it, and its date, when the game starts storing or sharing anything new.

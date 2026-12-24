@@ -359,7 +359,7 @@ header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 #acm .acw{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1f;text-align:left}#acm .acw .av{width:64px;height:64px;flex:none}#acm .acw b{display:block;font-size:20px}#acm .acw small{display:block;color:#a9dff0;font-size:14px;margin-top:2px}
 #acm p{margin:0;max-width:340px;font-size:16px;line-height:1.4;color:#d8ecf6;text-wrap:balance}
 #acm form{display:flex;flex-direction:column;gap:10px;width:min(100%,320px)}#acm .btn{width:min(100%,320px);height:58px;font-size:22px;flex:none;align-self:center}
-#acm .ace{color:#ff9aa2;font-weight:700;min-height:20px;font-size:15px}#acm .ace.ok{color:#8dffb0}#acm .fine{font-size:13px;color:#9fb4c8}
+#acm .ace{color:#ff9aa2;font-weight:700;min-height:20px;font-size:15px}#acm .ace.ok{color:#8dffb0}#acm .fine{font-size:13px;color:#9fb4c8}#acm .fine a{color:#a9dff0;display:inline-block;padding:6px 4px}#setpr{text-decoration:none}
 @media (max-height:700px){#ob .obav{width:96px;height:96px}#ob .obs{gap:10px}}
 @media (prefers-reduced-motion:reduce){#ob .obfan .card,#ob .obs.on{animation:none}}
 #tip{position:fixed;left:50%;top:30%;z-index:44;width:max-content;max-width:min(84vw,420px);padding:11px 20px;border-radius:14px;background:#04101ff2;border:1px solid #33e1ff80;box-shadow:0 8px 26px #000b,0 0 18px #33e1ff40;color:#fff;font-weight:800;font-size:17px;line-height:1.25;text-align:center;text-wrap:balance;pointer-events:none;opacity:0;transform:translate(-50%,8px) scale(.96);transition:opacity .25s,transform .25s}
@@ -1327,6 +1327,7 @@ body:has(#home.on) #roomp{bottom:calc(env(safe-area-inset-bottom) + 200px)}
     <div class="setr"><span data-t="langl"></span><button class="ghost lang" type="button">ES</button></div>
     <button class="setr setb" id="setac" type="button"><span></span><b>›</b></button>
     <button class="setr setb" id="howo2" type="button"><span data-t="howto"></span><b>›</b></button>
+    <a class="setr setb" id="setpr" href="privacy.html" target="_blank" rel="noopener"><span></span><b>›</b></a>
   </div>
   <div class="row"><button class="btn alt" id="setx" type="button" data-t="close"></button></div>
 </div></div>
@@ -3822,7 +3823,7 @@ en:{hi:'Rule the sea in 3-minute card battles',start:'Start playing',haveA:'I al
  keepT:'Keep your progress',keepP:'Your cards are only saved in this browser right now.',keepA:'Create a free account to play on any phone and never lose a card.',keepL:'Save your private link. Opening it on another phone brings back everything you have at this moment.',
  mail:'Email',pass:'Password (8 or more characters)',passI:'Password',create:'Create account',signin:'Sign in',have:'I already have an account',nohave:'Create a new account',forgot:'Forgot your password?',later:'Not now',close:'Close',
  link:'Save my link',linkS:'Use a private link instead',linkOk:'Link copied. Keep it somewhere safe, like your notes.',linkN:'Keep it private: anyone with this link can load your progress.',linkT:'My Wild Tide progress',
- fine:'Your email is only used to sign in.',acc:'Account',accL:'Save my progress',inT:'You’re signed in',inP:'Your progress is saved automatically.',out:'Sign out',del:'Delete account',del2:'Tap again to delete your account and online save',
+ priv:'Privacy',fine:'Your email is only used for your account. Under 16? Ask a parent first.',acc:'Account',accL:'Save my progress',inT:'You’re signed in',inP:'Your progress is saved automatically.',out:'Sign out',del:'Delete account',del2:'Tap again to delete your account and online save',
  loadT:'Load this progress?',loadP:'It replaces the progress on this device.',load:'Load it',keep:'Keep what I have',bothT:'Which progress do you want?',cloudB:'From my account',localB:'From this device',
  otherT:'Welcome back',otherP:'On your other device, open Settings, tap “Save my progress” and send yourself the link. Then open the link here.',ok:'Got it',wins:'Games: {g} · Wins: {w}',
  e_mail:'That email address doesn’t look right.',e_pass:'Use at least 8 characters.',e_exists:'There’s already an account with this email. Sign in instead.',e_cred:'That email or password isn’t right.',e_many:'Too many tries. Wait a few minutes.',e_net:'No connection. Check your internet and try again.',e_x:'Something went wrong. Please try again.',e_link:'This link is broken or incomplete.',sent:'If there’s an account with this email, a reset link is on its way.',made:'Your account is ready!',busy:'One moment…',names:['Marlin','Coralie','Kai','Pearl','Nami','Reef','Finley','Delta','Nerida','Drift','Misty','Salty']},
@@ -3830,7 +3831,7 @@ es:{hi:'Domina el mar en batallas de cartas de 3 minutos',start:'Empezar a jugar
  keepT:'Guarda tu progreso',keepP:'Ahora mismo tus cartas solo están guardadas en este navegador.',keepA:'Crea una cuenta gratis para jugar en cualquier móvil y no perder ninguna carta.',keepL:'Guarda tu enlace privado. Al abrirlo en otro móvil recuperas todo lo que tienes en este momento.',
  mail:'Correo',pass:'Contraseña (8 caracteres o más)',passI:'Contraseña',create:'Crear cuenta',signin:'Entrar',have:'Ya tengo una cuenta',nohave:'Crear una cuenta nueva',forgot:'¿Olvidaste tu contraseña?',later:'Ahora no',close:'Cerrar',
  link:'Guardar mi enlace',linkS:'Usar un enlace privado',linkOk:'Enlace copiado. Guárdalo en un lugar seguro, como tus notas.',linkN:'No lo compartas: quien tenga este enlace puede cargar tu progreso.',linkT:'Mi progreso en Wild Tide',
- fine:'Tu correo solo se usa para entrar.',acc:'Cuenta',accL:'Guardar mi progreso',inT:'Has entrado en tu cuenta',inP:'Tu progreso se guarda automáticamente.',out:'Cerrar sesión',del:'Eliminar cuenta',del2:'Toca otra vez para eliminar tu cuenta y tu progreso en línea',
+ priv:'Privacidad',fine:'Tu correo solo se usa para tu cuenta. ¿Menos de 16 años? Pregunta antes en casa.',acc:'Cuenta',accL:'Guardar mi progreso',inT:'Has entrado en tu cuenta',inP:'Tu progreso se guarda automáticamente.',out:'Cerrar sesión',del:'Eliminar cuenta',del2:'Toca otra vez para eliminar tu cuenta y tu progreso en línea',
  loadT:'¿Cargar este progreso?',loadP:'Sustituye el progreso de este dispositivo.',load:'Cargar',keep:'Quedarme con el mío',bothT:'¿Qué progreso quieres?',cloudB:'El de mi cuenta',localB:'El de aquí',
  otherT:'Hola de nuevo',otherP:'En tu otro dispositivo, abre Ajustes, toca «Guardar mi progreso» y envíate el enlace. Luego ábrelo aquí.',ok:'Entendido',wins:'Partidas: {g} · Victorias: {w}',
  e_mail:'Ese correo no parece correcto.',e_pass:'Usa al menos 8 caracteres.',e_exists:'Ya hay una cuenta con este correo. Entra con ella.',e_cred:'El correo o la contraseña no son correctos.',e_many:'Demasiados intentos. Espera unos minutos.',e_net:'Sin conexión. Revisa tu internet e inténtalo de nuevo.',e_x:'Algo ha fallado. Inténtalo de nuevo.',e_link:'Este enlace está roto o incompleto.',sent:'Si hay una cuenta con este correo, te llegará un enlace para cambiar la contraseña.',made:'¡Tu cuenta está lista!',busy:'Un momento…',names:['Marlín','Coralina','Kai','Perlita','Nami','Arrecife','Delta','Nereida','Oleaje','Salada','Marea','Bruma']}};
@@ -3922,9 +3923,9 @@ function acUI(){
   :acV==='in'?H('inT')+saveCard(save)+`<p>${esc(acc?.mail||'')}</p>`+P('inP')+E+B('shut','close','alt')+L('out','out')+L('del','del')
   :acV==='link'?H('keepT')+saveCard(save)+`<p>${ot('keepP')} ${ot('keepL')}</p>`+E+B('link','link')+L('shut','later')+`<p class="fine">${ot('linkN')}</p>`
   :H(acNew?'keepT':'signin')+(acNew?saveCard(save)+P('keepA'):'')+`<form id="acf"><input type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="${ot('mail')}" aria-label="${ot('mail')}"><input type="password" name="password" autocomplete="${acNew?'new-password':'current-password'}" required placeholder="${ot(acNew?'pass':'passI')}" aria-label="${ot('passI')}">${E}<button class="btn" type="submit">${ot(acNew?'create':'signin')}</button></form>`
-   +(acNew?'':L('forgot','forgot'))+L('flip',acNew?'have':'nohave')+(acNew&&save.games?L('link','linkS'):'')+L('shut','later')+(acNew?`<p class="fine">${ot('fine')}</p>`:'');
+   +(acNew?'':L('forgot','forgot'))+L('flip',acNew?'have':'nohave')+(acNew&&save.games?L('link','linkS'):'')+L('shut','later')+(acNew?`<p class="fine">${ot('fine')} <a href="privacy.html" target="_blank" rel="noopener">${ot('priv')}</a></p>`:'');
 }
-const acSet=()=>{const e=$('#setac span');if(e)e.textContent=ot(CLOUD()?'acc':'accL')+(CLOUD()&&acc?' · '+acc.mail:'')};
+const acSet=()=>{const pr=$('#setpr span');if(pr)pr.textContent=ot('priv');const e=$('#setac span');if(e)e.textContent=ot(CLOUD()?'acc':'accL')+(CLOUD()&&acc?' · '+acc.mail:'')};
 $('#acb').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,mail=f.email.value.trim(),pw=f.password.value,b=f.querySelector('.btn');
   if(!/^\S+@\S+\.\S+$/.test(mail))return acMsg('e_mail');if(acNew&&pw.length<8)return acMsg('e_pass');
   b.disabled=true;acMsg('busy',1);
