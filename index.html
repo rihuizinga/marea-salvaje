@@ -1003,6 +1003,14 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 #cgrid{flex:none!important;overflow:visible!important;min-height:0}
 #dks .qa.rm{width:28px;height:28px}
 }
+.cmbt{align-items:stretch}
+.cmbt .btn.upb,.cmbt .btn.dkb{width:100%!important;max-width:420px!important;align-self:center;height:58px;min-height:0;margin:0!important}
+.cmbt .btn.dkb{font-size:22px}
+.cmbt .btn.upb:disabled{filter:none;opacity:.85}
+.cmlink{align-self:center;background:none;border:0;padding:10px 24px;margin-top:2px;color:#9fb3d1;font:400 19px/1 'Bebas Neue',sans-serif;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9fb3d155;cursor:pointer}
+.cmlink:active{color:#fff}
+.ucost .ubi{width:17px;height:17px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
+.ucost .uw{font-size:.8em;letter-spacing:.04em;margin-left:3px;opacity:.9}
 .qa,.qa.rm,.chk{background:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 3px #000a)}
 .qa img,.chk img{width:100%;height:100%;display:block;pointer-events:none}
 .qa{width:30px;height:30px}.qa.rm{width:24px;height:24px}.chk{width:26px;height:26px}
@@ -2660,7 +2668,7 @@ function ddDown(e){
 function ddGo(){if(!dd)return;dd.on=true;clearTimeout(dd.t);
   const r=dd.src.querySelector('.card').getBoundingClientRect(),g2=document.createElement('div');g2.id='ddg';g2.innerHTML=cardH(dd.id,{lv:save.cards[dd.id].lv,name:1});
   g2.style.width=Math.max(76,Math.min(120,r.width*1.15))+'px';document.body.append(g2);dd.g=g2;
-  dd.src.classList.add('dragsrc');$('#cgrid').classList.add('nos');$('#coll .pane').classList.add('nos');document.body.classList.add('dding',dd.from==='deck'?'ddout':'ddin');fx('pick');ddMove()}
+  dd.src.classList.add('dragsrc');$('#cgrid').classList.add('nos');$('#coll .pane').classList.add('nos');document.body.classList.add('dding',dd.from==='deck'?'ddout':'ddin');fx('pick');ddMove();dd.iv=setInterval(()=>{if(dd&&dd.on)ddMove();else if(!dd)clearInterval(this)},30);const iv=dd.iv;dd.clr=()=>clearInterval(iv)}
 function ddHit(){const el=document.elementFromPoint(dd.x,dd.y);return{deck:el&&el.closest('#dkw'),slot:el&&el.closest('#dks .dks[data-id]'),empty:el&&el.closest('#dks .dks.empty')}}
 function ddMove(){
   dd.g.style.left=dd.x+'px';dd.g.style.top=dd.y+'px';
@@ -2668,7 +2676,7 @@ function ddMove(){
   $('#dkw').classList.toggle('over',!!h.deck&&dd.from==='list');$('#cgrid').classList.toggle('over',!h.deck&&dd.from==='deck');
   if(dd.from==='list'&&h.deck){if(save.deck.length<12)($('#dks .dks.empty')||{classList:{add(){}}}).classList.add('hot');else if(h.slot)h.slot.classList.add('swap')}
   // scroll the list while dragging near its edges
-  const gr=$('#cgrid').getBoundingClientRect(),sc=$('#coll .pane'),one=sc.scrollHeight>sc.clientHeight+4,scr=one?sc:$('#cgrid');if(dd.from==='list'&&!h.deck){const bt=Math.min(gr.bottom,innerHeight-80);if(dd.y>bt-30)scr.scrollTop+=8;else if(one&&dd.y<sc.getBoundingClientRect().top+60)sc.scrollTop-=10}
+  const gr=$('#cgrid').getBoundingClientRect(),sc=$('#coll .pane'),one=sc.scrollHeight>sc.clientHeight+4,scr=one?sc:$('#cgrid');if(dd.from==='list'&&!h.deck){const bt=Math.min(gr.bottom,innerHeight-80);if(dd.y>bt-30)scr.scrollTop+=8;else{const zt=Math.max(0,sc.getBoundingClientRect().top)+innerHeight*.22;if(one&&dd.y<zt)sc.scrollTop-=Math.round(6+18*Math.min(1,(zt-dd.y)/(innerHeight*.22)))}}
 }
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')ddDown(e)},true);
 addEventListener('pointermove',e=>{if(!dd||e.pointerType!=='mouse')return;dd.x=e.clientX;dd.y=e.clientY;
@@ -2684,7 +2692,7 @@ addEventListener('touchmove',e=>{if(!dd)return;const t=e.touches[0];dd.x=t.clien
   if(e.cancelable)e.preventDefault();ddMove()},{passive:false,capture:true});
 addEventListener('touchend',()=>{if(dd)ddEnd(false)},{capture:true});
 addEventListener('touchcancel',()=>{if(dd)ddEnd(true)},{capture:true});
-function ddEnd(cancel){if(!dd)return;clearTimeout(dd.t);const d=dd;dd=null;if(!d.on)return;noTap=Date.now()+400;
+function ddEnd(cancel){if(dd&&dd.clr)dd.clr();if(!dd)return;clearTimeout(dd.t);const d=dd;dd=null;if(!d.on)return;noTap=Date.now()+400;
   d.g.remove();d.src.classList.remove('dragsrc','lift');$('#cgrid').classList.remove('nos');$('#coll .pane').classList.remove('nos');document.body.classList.remove('dding','ddout','ddin');$('#dkw').classList.remove('over');$('#cgrid').classList.remove('over');
   $$('#dks .dks.hot,#dks .dks.swap').forEach(e=>e.classList.remove('hot','swap'));
   if(cancel)return;dd={x:d.x,y:d.y};const h=ddHit();dd=null;
@@ -2705,13 +2713,13 @@ function cmUI(){
   const vs='';
   if(locked(id)){$('#cmb').innerHTML=`<div class="cmc"><div class="big lkd" id="bigc">${cardH(id,{lv:1,name:1})}<svg class="lk" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="#ffc233" stroke="#05060c" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#ffc233" stroke-width="3" fill="none"/><circle cx="12" cy="16" r="2" fill="#05060c"/></svg></div>
    <p class="cmt">${tx(id)}</p>
-   <p class="lockhow">${tr('lockhow')}</p></div><div class="cmbt"><div class="row"><button class="btn alt" id="cmx" type="button">${tr('close')}</button></div></div>${cmList?navH(cmList.indexOf(id),cmList.length):''}`;return}
+   <p class="lockhow">${tr('lockhow')}</p></div><div class="cmbt"><button class="cmlink" id="cmx" type="button">${tr('close')}</button></div>${cmList?navH(cmList.indexOf(id),cmList.length):''}`;return}
   $('#cmb').innerHTML=`<div class="cmc"><div class="big" id="bigc">${cardH(id,{lv,name:1})}</div>
    <p class="cmt">${tx(id)}</p>
    <div class="toast">${cmMsg}</div></div>
-   <div class="cmbt">${n?`<button class="btn upb" id="upg" type="button" ${canUp(id)?'':'disabled'}>${canUp(id)?UPS:''}${tr('upB')}<span class="ucost"><span class="${s.bo>=n.b?'ok':''}">${BOI}${s.bo}/${n.b}</span><span class="${save.coins>=n.c?'ok':''}"><i class="ci"></i>${n.c}</span></span></button>`
+   <div class="cmbt">${n?`<button class="btn upb" id="upg" type="button" ${canUp(id)?'':'disabled'}>${canUp(id)?UPS:''}${tr('upB')}<span class="ucost"><span class="${s.bo>=n.b?'ok':''}"><img class="ubi" src="art/ui/icon-boost.webp" alt="">${s.bo}/${n.b}<small class="uw">${LI()?'impulsos':'boosts'}</small></span><span class="${save.coins>=n.c?'ok':''}"><i class="ci"></i>${n.c}</span></span></button>`
    :`<p class="ready">${tr('fullup')}</p>`}
-   <div class="row"><button class="btn alt" id="cmx" type="button">${tr('close')}</button><button class="btn ${inD?'alt':''}" id="dk" type="button">${tr(inD?'remove':'add')}</button></div></div>${cmList?navH(cmList.indexOf(id),cmList.length):''}`;
+   <button class="btn ${inD?'dark':''} dkb" id="dk" type="button">${tr(inD?'remove':'add')}</button><button class="cmlink" id="cmx" type="button">${tr('close')}</button></div>${cmList?navH(cmList.indexOf(id),cmList.length):''}`;
   tiltOn($('#bigc .card'));
 }
 function tiltOn(card){
