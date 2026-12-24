@@ -799,7 +799,7 @@ body.ddin #dkw{border-color:var(--cyan);box-shadow:0 0 0 2px #33e1ff80,0 0 18px 
 .qa{position:absolute;right:-6px;bottom:-6px;z-index:6;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cyan);color:#03141c;font:800 22px/1 system-ui,sans-serif;box-shadow:0 2px 6px #000a;cursor:pointer}
 .qa.rm{width:20px;height:20px;right:-5px;bottom:-5px;background:#ff5a5a;color:#fff;font-size:15px}
 .chk{position:absolute;right:-6px;bottom:-6px;z-index:6;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#2fb75a;color:#fff;font:800 14px/1 system-ui,sans-serif;box-shadow:0 2px 6px #000a}
-.gi.ind .card{opacity:.45;filter:saturate(.6)}
+.gi.ind .card{opacity:1;filter:none}
 .dragsrc{opacity:.25}
 #ddg{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-62%) rotate(-5deg) scale(1.06);filter:drop-shadow(0 12px 16px #000b)}#ddg .card{width:100%}
 body.dding{cursor:grabbing}
@@ -996,6 +996,13 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 @keyframes tbub{from{transform:translateY(680px);opacity:0}10%{opacity:1}to{transform:translateY(-30px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.thv::before,.thv>*,.thc,.tme span,.tbub,.tfill::after,.tflow,.tcl,.tn.claim.in .tcard,.tn.big .tico::before,.thbar i::after{animation:none}.tcard{transition:none}}
 .ri.cq.cbk{background:none!important;border:0!important;box-shadow:none!important;padding:0}.ri.cq.cbk img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px #000a)}
+@media(max-width:719px){
+#dks{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 10px!important;max-width:none!important;padding:6px 4px 4px}
+#coll .pane{overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#coll .pane.nos{overflow:hidden!important;touch-action:none}
+#cgrid{flex:none!important;overflow:visible!important;min-height:0}
+#dks .qa.rm{width:28px;height:28px}
+}
 .qa,.qa.rm,.chk{background:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 3px #000a)}
 .qa img,.chk img{width:100%;height:100%;display:block;pointer-events:none}
 .qa{width:30px;height:30px}.qa.rm{width:24px;height:24px}.chk{width:26px;height:26px}
@@ -1061,10 +1068,11 @@ i.abi.num{font:400 20px/18px 'Bebas Neue',sans-serif;font-style:normal;width:16p
 .pill.coin i,.coins i,.gains i{background:url(art/ui/icon-coin.webp) center/contain no-repeat!important;box-shadow:none!important;border-radius:0!important;width:18px;height:18px}
 #tbcube::after{content:'';width:18px;height:18px;margin-left:2px;background:url(art/ui/icon-cube.webp) center/contain no-repeat}
 img.lk{object-fit:contain}
-.upa{width:28%;max-width:56px;aspect-ratio:1;background:url(art/ui/icon-boost.webp) center/contain no-repeat;animation:upbob 1s ease-in-out infinite alternate}
+.upa{width:28%;max-width:56px;aspect-ratio:1;background:url(art/ui/icon-boost.webp) center/contain no-repeat;animation:upbob 1.1s cubic-bezier(.3,0,.3,1) infinite}
 .upa i{display:none}
 .upa.sm{width:22px;height:22px;animation:none}
-@keyframes upbob{to{translate:0 -10%}}
+@keyframes upbob{0%,100%{translate:0 6%;scale:1;filter:drop-shadow(0 2px 2px #000a)}45%{translate:0 -26%;scale:1.12;filter:drop-shadow(0 2px 2px #000a) drop-shadow(0 0 10px #5ff08a) brightness(1.25)}65%{translate:0 -18%;scale:1.06}}
+@media (prefers-reduced-motion:reduce){.upa{animation:none}}
 .pack{background:none!important;clip-path:none!important;box-shadow:none!important;overflow:visible}
 .pack::before{content:'';position:absolute;inset:0;background:var(--pi) center/contain no-repeat;filter:drop-shadow(0 6px 8px #000a)}
 .pack .pkf{display:none}
@@ -2652,7 +2660,7 @@ function ddDown(e){
 function ddGo(){if(!dd)return;dd.on=true;clearTimeout(dd.t);
   const r=dd.src.querySelector('.card').getBoundingClientRect(),g2=document.createElement('div');g2.id='ddg';g2.innerHTML=cardH(dd.id,{lv:save.cards[dd.id].lv,name:1});
   g2.style.width=Math.max(76,Math.min(120,r.width*1.15))+'px';document.body.append(g2);dd.g=g2;
-  dd.src.classList.add('dragsrc');$('#cgrid').classList.add('nos');document.body.classList.add('dding',dd.from==='deck'?'ddout':'ddin');fx('pick');ddMove()}
+  dd.src.classList.add('dragsrc');$('#cgrid').classList.add('nos');$('#coll .pane').classList.add('nos');document.body.classList.add('dding',dd.from==='deck'?'ddout':'ddin');fx('pick');ddMove()}
 function ddHit(){const el=document.elementFromPoint(dd.x,dd.y);return{deck:el&&el.closest('#dkw'),slot:el&&el.closest('#dks .dks[data-id]'),empty:el&&el.closest('#dks .dks.empty')}}
 function ddMove(){
   dd.g.style.left=dd.x+'px';dd.g.style.top=dd.y+'px';
@@ -2660,7 +2668,7 @@ function ddMove(){
   $('#dkw').classList.toggle('over',!!h.deck&&dd.from==='list');$('#cgrid').classList.toggle('over',!h.deck&&dd.from==='deck');
   if(dd.from==='list'&&h.deck){if(save.deck.length<12)($('#dks .dks.empty')||{classList:{add(){}}}).classList.add('hot');else if(h.slot)h.slot.classList.add('swap')}
   // scroll the list while dragging near its edges
-  const gr=$('#cgrid').getBoundingClientRect();if(dd.from==='list'&&!h.deck){if(dd.y>gr.bottom-30)$('#cgrid').scrollTop+=8}
+  const gr=$('#cgrid').getBoundingClientRect(),sc=$('#coll .pane'),one=sc.scrollHeight>sc.clientHeight+4,scr=one?sc:$('#cgrid');if(dd.from==='list'&&!h.deck){const bt=Math.min(gr.bottom,innerHeight-80);if(dd.y>bt-30)scr.scrollTop+=8;else if(one&&dd.y<sc.getBoundingClientRect().top+60)sc.scrollTop-=10}
 }
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')ddDown(e)},true);
 addEventListener('pointermove',e=>{if(!dd||e.pointerType!=='mouse')return;dd.x=e.clientX;dd.y=e.clientY;
@@ -2677,7 +2685,7 @@ addEventListener('touchmove',e=>{if(!dd)return;const t=e.touches[0];dd.x=t.clien
 addEventListener('touchend',()=>{if(dd)ddEnd(false)},{capture:true});
 addEventListener('touchcancel',()=>{if(dd)ddEnd(true)},{capture:true});
 function ddEnd(cancel){if(!dd)return;clearTimeout(dd.t);const d=dd;dd=null;if(!d.on)return;noTap=Date.now()+400;
-  d.g.remove();d.src.classList.remove('dragsrc','lift');$('#cgrid').classList.remove('nos');document.body.classList.remove('dding','ddout','ddin');$('#dkw').classList.remove('over');$('#cgrid').classList.remove('over');
+  d.g.remove();d.src.classList.remove('dragsrc','lift');$('#cgrid').classList.remove('nos');$('#coll .pane').classList.remove('nos');document.body.classList.remove('dding','ddout','ddin');$('#dkw').classList.remove('over');$('#cgrid').classList.remove('over');
   $$('#dks .dks.hot,#dks .dks.swap').forEach(e=>e.classList.remove('hot','swap'));
   if(cancel)return;dd={x:d.x,y:d.y};const h=ddHit();dd=null;
   if(d.from==='list'){if(h.deck)deckAdd(d.id,save.deck.length>=12&&h.slot?h.slot.dataset.id:null)}
