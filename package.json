@@ -1,0 +1,11 @@
+{
+  "name": "wild-tide",
+  "private": true,
+  "scripts": {
+    "stamp": "node tools/stamp.js",
+    "golden": "node tests/golden.js",
+    "test": "node tools/stamp.js --check && node --test \"tests/*.test.js\"",
+    "test:rules": "node --test tests/cards.test.js tests/match.test.js"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}
